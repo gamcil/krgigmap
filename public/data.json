@@ -11078,7 +11078,22 @@
           "googleMaps": "https://maps.google.com/?cid=3096568105808171115",
           "naverMaps": "https://map.naver.com/p/entry/place/1904646029",
           "ra_id": 207587,
-          "events": []
+          "events": [
+            {
+              "date": "2026-12-11T00:00:00.000",
+              "startTime": "2026-12-11T22:00:00.000",
+              "endTime": "2026-12-12T04:00:00.000",
+              "eventUrl": "https://ra.co/events/2606748",
+              "title": "Friday SANBU",
+              "location": "Sanbu",
+              "artists": [
+                "Kyper",
+                "Jisang"
+              ],
+              "source": "ra",
+              "ra_id": 207587
+            }
+          ]
         }
       },
       {
@@ -15420,9 +15435,9 @@
           "ra_id": 224174,
           "events": [
             {
-              "date": "2026-12-12T00:00:00.000",
-              "startTime": "2026-12-12T23:00:00.000",
-              "endTime": "2026-12-13T06:00:00.000",
+              "date": "2026-12-13T00:00:00.000",
+              "startTime": "2026-12-13T14:00:00.000",
+              "endTime": "2026-12-13T23:00:00.000",
               "eventUrl": "https://ra.co/events/2605677",
               "title": "D.D.P (DESIGNER DJ PARTY) FDSC × KISEWA pres.",
               "location": "Lovehaus",
@@ -17248,6 +17263,23 @@
                 "D.E.F",
                 "KAAI",
                 "Rivako"
+              ],
+              "source": "ra",
+              "ra_id": 242471
+            },
+            {
+              "date": "2026-12-12T00:00:00.000",
+              "startTime": "2026-12-12T23:00:00.000",
+              "endTime": "2026-12-13T06:00:00.000",
+              "eventUrl": "https://ra.co/events/2606255",
+              "title": "HARDSTYLE IS BACK",
+              "location": "Luka",
+              "artists": [
+                "D.E.F",
+                "PONGPONG",
+                "Carbonatez",
+                "BASSKRAP",
+                "Pennywize"
               ],
               "source": "ra",
               "ra_id": 242471
@@ -24978,6 +25010,17 @@
               "ra_id": 306631
             },
             {
+              "date": "2026-12-16T00:00:00.000",
+              "startTime": "2026-12-16T21:30:00.000",
+              "endTime": "2026-12-17T06:00:00.000",
+              "eventUrl": "https://ra.co/events/2606741",
+              "title": "in BUSAN? It's GROOVE — DOONG2 & CHOPPER",
+              "location": "Groove & Spot",
+              "artists": [],
+              "source": "ra",
+              "ra_id": 306631
+            },
+            {
               "date": "2026-12-19T00:00:00.000",
               "startTime": "2026-12-19T21:00:00.000",
               "endTime": "2026-12-20T07:00:00.000",
@@ -26494,7 +26537,9 @@
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308654",
               "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/67540"
+                "http://www.ticketlink.co.kr/product/67540",
+                "https://booking.naver.com/booking/12/bizes/1798357",
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017409"
               ],
               "entry": "R석 165,000원, S석 143,000원, A석 110,000원",
               "stage": "오페라하우스"
@@ -26515,7 +26560,9 @@
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308654",
               "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/67540"
+                "http://www.ticketlink.co.kr/product/67540",
+                "https://booking.naver.com/booking/12/bizes/1798357",
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017409"
               ],
               "entry": "R석 165,000원, S석 143,000원, A석 110,000원",
               "stage": "오페라하우스"
@@ -27773,7 +27820,33 @@
           "phone": "052-266-8282",
           "seats": 2550,
           "kopisFacilityId": "FC000081",
-          "events": []
+          "events": [
+            {
+              "source": "kopis",
+              "kopisId": "PF308766",
+              "kopisFacilityId": "FC000081",
+              "kopisStageId": "FC000081-02",
+              "title": "뒤란 (12.16)",
+              "location": "울산문화예술회관 (소공연장)",
+              "date": "2026-12-16",
+              "showingTimes": [
+                "19:30"
+              ],
+              "artists": [
+                "한대규",
+                "조성모",
+                "이수진",
+                "박지현",
+                "김예찬"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308766",
+              "ticketUrls": [
+                "https://www.ulsan.go.kr/ucac/art/page.do?mnu_code=mnu001002"
+              ],
+              "entry": "전석 10,000원",
+              "stage": "소공연장"
+            }
+          ]
         }
       },
       {
@@ -29849,7 +29922,8 @@
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308438",
               "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/67524"
+                "http://www.ticketlink.co.kr/product/67524",
+                "https://booking.naver.com/booking/12/bizes/1798062"
               ],
               "entry": "R석 154,000원, S석 132,000원, A석 110,000원",
               "stage": "대극장"
@@ -30899,7 +30973,29 @@
           "phone": "044-301-3523",
           "seats": 830,
           "kopisFacilityId": "FC000433",
-          "events": []
+          "events": [
+            {
+              "source": "kopis",
+              "kopisId": "PF308787",
+              "kopisFacilityId": "FC000433",
+              "kopisStageId": "FC000433-01",
+              "title": "장범준 겨울 공연: 나의 정원 [세종]",
+              "location": "세종문화예술회관 (대공연장)",
+              "date": "2027-02-20",
+              "showingTimes": [
+                "15:00"
+              ],
+              "artists": [
+                "장범준"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308787",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017565"
+              ],
+              "entry": "전석 88,000원",
+              "stage": "대공연장"
+            }
+          ]
         }
       },
       {
@@ -32267,7 +32363,29 @@
           "phone": "055-580-3608",
           "seats": 650,
           "kopisFacilityId": "FC000584",
-          "events": []
+          "events": [
+            {
+              "source": "kopis",
+              "kopisId": "PF308790",
+              "kopisFacilityId": "FC000584",
+              "kopisStageId": "FC000584-01",
+              "title": "함안문화예술회관 송년기획 콘서트 시리즈 Ⅴ, 박창근 콘서트 [함안]",
+              "location": "함안문화예술회관 (대공연장)",
+              "date": "2026-12-19",
+              "showingTimes": [
+                "17:00"
+              ],
+              "artists": [
+                "박창근"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308790",
+              "ticketUrls": [
+                "https://haman.lodev.kr/eventView.do?group_id=2002459"
+              ],
+              "entry": "전석 50,000원",
+              "stage": "대공연장"
+            }
+          ]
         }
       },
       {
@@ -32669,8 +32787,7 @@
         },
         "properties": {
           "name_ko": "구로아트밸리",
-          "name": "Guroateubaelri",
-          "nameRomanized": true,
+          "name": "Guro Art Valley",
           "address_ko": "서울특별시 구로구 가마산로25길 9-24 (구로동)",
           "website": "http://www.guroartsvalley.or.kr/",
           "phone": "02-2029-1700",
@@ -34290,6 +34407,50 @@
                 "https://ticket.yes24.com/Perf/60806"
               ],
               "entry": "R석 143,000원, S석 132,000원",
+              "stage": "KBS홀 [부산]"
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF308780",
+              "kopisFacilityId": "FC001074",
+              "kopisStageId": "FC001074-01",
+              "title": "장민호 전국투어 콘서트, 호시절: 호 (好) 캉스 [부산]",
+              "location": "KBS홀 [부산] (KBS홀 [부산])",
+              "date": "2027-01-30",
+              "showingTimes": [
+                "17:00"
+              ],
+              "artists": [
+                "장호근"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308780",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/12/bizes/1799041",
+                "https://ticket.yes24.com/Perf/61487"
+              ],
+              "entry": "J석 154,000원, M석 143,000원, H석  132,000원",
+              "stage": "KBS홀 [부산]"
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF308780",
+              "kopisFacilityId": "FC001074",
+              "kopisStageId": "FC001074-01",
+              "title": "장민호 전국투어 콘서트, 호시절: 호 (好) 캉스 [부산]",
+              "location": "KBS홀 [부산] (KBS홀 [부산])",
+              "date": "2027-01-31",
+              "showingTimes": [
+                "16:00"
+              ],
+              "artists": [
+                "장호근"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308780",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/12/bizes/1799041",
+                "https://ticket.yes24.com/Perf/61487"
+              ],
+              "entry": "J석 154,000원, M석 143,000원, H석  132,000원",
               "stage": "KBS홀 [부산]"
             },
             {
@@ -37750,7 +37911,9 @@
               "ticketUrls": [
                 "http://www.ticketlink.co.kr/product/67124",
                 "https://booking.naver.com/booking/12/bizes/1783443",
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016685"
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016685",
+                "https://ticket.yes24.com/Perf/61505",
+                "https://ticket.clipservice.co.kr/Clipservice/Ticket/ShowDetail?playNum=79607"
               ],
               "entry": "R석 165,000원, S석 143,000원",
               "stage": "우리은행홀 (구. 신한카드홀)"
@@ -37773,7 +37936,9 @@
               "ticketUrls": [
                 "http://www.ticketlink.co.kr/product/67124",
                 "https://booking.naver.com/booking/12/bizes/1783443",
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016685"
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016685",
+                "https://ticket.yes24.com/Perf/61505",
+                "https://ticket.clipservice.co.kr/Clipservice/Ticket/ShowDetail?playNum=79607"
               ],
               "entry": "R석 165,000원, S석 143,000원",
               "stage": "우리은행홀 (구. 신한카드홀)"
@@ -38038,7 +38203,8 @@
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308712",
               "ticketUrls": [
-                "https://booking.naver.com/booking/12/bizes/1796443"
+                "https://booking.naver.com/booking/12/bizes/1796443",
+                "https://ticket.yes24.com/Perf/61454"
               ],
               "entry": "R석 154,000원, S석 143,000원",
               "stage": "글로벌플라자 대강당(공연장)"
@@ -40851,6 +41017,33 @@
           "seats": 1641,
           "kopisFacilityId": "FC001792",
           "events": [
+            {
+              "source": "kopis",
+              "kopisId": "PF308745",
+              "kopisFacilityId": "FC001792",
+              "kopisStageId": "FC001792-01",
+              "title": "CRAVITY CHRISTMAS FAN PARTY: Wish Upon A Star",
+              "location": "연세대학교 대강당 (연세대학교 대강당)",
+              "date": "2026-12-25",
+              "showingTimes": [
+                "18:00"
+              ],
+              "artists": [
+                "박세림",
+                "강민희",
+                "마시권",
+                "송형준",
+                "구정모",
+                "김태영",
+                "서우빈"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308745",
+              "ticketUrls": [
+                "http://www.ticketlink.co.kr/product/67523"
+              ],
+              "entry": "전석 143,000원",
+              "stage": "연세대학교 대강당"
+            },
             {
               "source": "kopis",
               "kopisId": "PF306800",
@@ -44327,10 +44520,11 @@
               "artists": [],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307620",
               "ticketUrls": [
+                "https://kream.co.kr/products/1213563",
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017196",
                 "https://ticket.melon.com/performance/index.htm?prodId=214426"
               ],
-              "entry": "1차 얼리버드 (스탠딩) 39,000원",
+              "entry": "1차 얼리버드 (스탠딩) 39,000원, 2차 얼리버드 (스탠딩) 49,000원",
               "stage": "2번 탱크 실내공연장"
             }
           ]
@@ -45856,6 +46050,27 @@
           "seats": 156,
           "kopisFacilityId": "FC002803",
           "events": [
+            {
+              "source": "kopis",
+              "kopisId": "PF308777",
+              "kopisFacilityId": "FC002803",
+              "kopisStageId": "FC002803-01",
+              "title": "류다빈 솔로 피아노 콘서트 [전주]",
+              "location": "로라뮤직-바인홀 (로라뮤직-바인홀)",
+              "date": "2026-12-29",
+              "showingTimes": [
+                "19:30"
+              ],
+              "artists": [
+                "류다빈"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308777",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/12/bizes/1761095"
+              ],
+              "entry": "전석 55,000원",
+              "stage": "로라뮤직-바인홀"
+            },
             {
               "source": "kopis",
               "kopisId": "PF307548",
