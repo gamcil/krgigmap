@@ -142,6 +142,11 @@ body,
     grid-column: 1 / -1;
 }
 
+.artist-alias {
+    font-size: 0.85em;
+    font-weight: 400;
+}
+
 .event-field-with-pagination {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1189,7 +1194,7 @@ span.flatpickr-weekday {
         margin: 0;
     }
 
-    .event-sheet-card-intro .event-artist {
+    .event-sheet-card-intro > .event-artist {
         font-size: 15px;
         font-weight: 600;
         line-height: 1.35;

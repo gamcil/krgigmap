@@ -531,13 +531,18 @@ function renderEvent(eventData, props, artists, includeFlyer = true) {
             }
 
             const artist = artists[value];
-            let name = artistDisplayName(artist);
-            if (typeof artist.country === 'string' && artist.country) {
-                name = `${name} ${countryEmojiFlag(artist.country)}`;
-            }
             const nameElement = document.createElement('span');
             nameElement.className = 'artist-name';
-            nameElement.textContent = name || '';
+            nameElement.textContent = artist.name || artist.name_en || '';
+            if (artist.name && artist.name_en && artist.name !== artist.name_en) {
+                const alias = document.createElement('span');
+                alias.className = 'artist-alias';
+                alias.textContent = ` (${artist.name_en})`;
+                nameElement.append(alias);
+            }
+            if (typeof artist.country === 'string' && artist.country) {
+                nameElement.append(' ', countryEmojiFlag(artist.country));
+            }
 
             const href = safeHttpUrl(artist.instagram);
             if (href) {
@@ -640,24 +645,27 @@ function addFlyerThumbnail(container, event, openFlyer) {
     else loadKopisPosters().then(paths => { if (container.isConnected) append(paths); });
 }
 
-function renderEventSheetIntro(props, event, artists, card, compact = false) {
+function renderEventSheetIntro(props, event, card, compact = false) {
     const intro = document.createElement('div');
     intro.className = 'event-sheet-card-intro';
     const title = document.createElement('h2');
     const when = document.createElement('p');
-    title.textContent = event ? eventPreview(event, props, artists).title : venueName(props);
+    const lineup = card?.querySelector('.event-artist');
+    title.textContent = event?.title || '';
+    if (!title.textContent) {
+        if (lineup) title.append(lineup);
+        else title.textContent = venueName(props);
+    }
+    intro.append(title);
     if (event) {
         const time = card.querySelector('.event-time');
         when.append(card.querySelector('.event-date'));
         if (time) when.append(' · ', time);
         if (compact) when.append(' · ', props.name || props.name_ko);
-        intro.append(...[title, card.querySelector('.event-artist'), when, card.querySelector('.event-booking')].filter(Boolean));
-    } else {
-        intro.append(title);
-        if (props.address_ko) {
-            when.textContent = props.address_ko;
-            intro.append(when);
-        }
+        intro.append(...[event.title && lineup, when, card.querySelector('.event-booking')].filter(Boolean));
+    } else if (props.address_ko) {
+        when.textContent = props.address_ko;
+        intro.append(when);
     }
     return intro;
 }
@@ -675,7 +683,7 @@ function renderMobileDetail(feature, event, artists, openFlyer) {
     card.classList.add('event-sheet-card');
     const header = document.createElement('div');
     header.className = 'event-sheet-card-header';
-    header.append(renderEventSheetIntro(props, event, artists, card));
+    header.append(renderEventSheetIntro(props, event, card));
     addFlyerThumbnail(header, event, openFlyer);
     const stage = card.querySelector('.event-stage')?.textContent;
     if (stage && stage !== props.name) {
@@ -877,7 +885,7 @@ function setUpEventSheet(map, artists, markerImages, features, today, maximumDat
         selectedEvent = event;
         const props = feature.properties;
         const card = event && renderEvent(event, props, artists, false).querySelector('.popup-event');
-        const intro = renderEventSheetIntro(props, event, artists, card, true);
+        const intro = renderEventSheetIntro(props, event, card, true);
         const open = document.createElement('button');
         open.type = 'button';
         open.className = 'event-sheet-preview-open';
