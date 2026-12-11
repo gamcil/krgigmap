@@ -12,62 +12,89 @@
  *       Events that could not be matched to venues.
  */
 
-const { fetchAllShowdeeEvents } = require('./showdee.js');
+const { loadShowdeeEvents } = require('./showdee.js');
 const { fetchRAEvents } = require('./ra.js');
+const { fetchKopisEvents, kopisPosterPath } = require('./kopis.js');
 const { matchEventsToVenues } = require('./venuematcher.js');
 const { matchEventsToArtists } = require('./artistmatcher.js');
 const fs = require('fs');
+const path = require('node:path');
 
-function addDays(date, days) {
-    const result = new Date(date);
-    result.setDate(result.getDate() + days);
-    return result;
-}
-
-function formatDateToYMD(date) {
-    const yyyy = date.getFullYear();
-    const mm = String(date.getMonth() + 1).padStart(2, '0');
-    const dd = String(date.getDate()).padStart(2, '0');
-    return `${yyyy}-${mm}-${dd}`;
+async function buildEventData(events, updateDate) {
+    const { geojson, unmatched, duplicateCount } = await matchEventsToVenues(events);
+    const artistEvents = [...geojson.features.flatMap(feature => feature.properties.events), ...unmatched]
+        .filter(event => event.source !== 'ra');
+    const { matchedEvents, matchedArtists, unmatchedArtists, artistReview } = await matchEventsToArtists(artistEvents);
+    matchedEvents.forEach((event, index) => {
+        artistEvents[index].artists = event.artists;
+    });
+    const kopisPosters = {};
+    let kopisEventCount = 0;
+    for (const feature of geojson.features) {
+        feature.properties.events = feature.properties.events.map(event => {
+            if (event.source !== 'kopis') return event;
+            kopisEventCount++;
+            const { imgSrc, ...listing } = event;
+            const poster = kopisPosterPath(imgSrc);
+            if (poster) kopisPosters[event.kopisId] = poster;
+            return listing;
+        });
+    }
+    return {
+        data: { geo: geojson, artists: matchedArtists },
+        unmatched: [unmatchedArtists, ...unmatched.map(event => {
+            if (event.source !== 'kopis') return event;
+            const { imgSrc, ...listing } = event;
+            return listing;
+        })],
+        kopisPosters,
+        artistReview,
+        metadata: {
+            updateDate,
+            eventCount: events.length - duplicateCount,
+            unmatchedCount: unmatched.length,
+            artistCount: matchedArtists.length + Object.keys(unmatchedArtists).length,
+            kopisEventCount
+        },
+        duplicateCount
+    };
 }
 
 async function main() {
-    const startDate = new Date();
-    const endDate = addDays(startDate, 365);
-    const startDateStr = formatDateToYMD(startDate);
-    const endDateStr = formatDateToYMD(endDate);
-    
+    const startDateStr = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
+    const endDate = new Date(startDateStr + 'T00:00:00Z');
+    endDate.setUTCDate(endDate.getUTCDate() + 365);
+    const endDateStr = endDate.toISOString().slice(0, 10);
+
     console.log(`Fetching events from ${startDateStr} to ${endDateStr}`);
-    console.log("Fetching Showdee events");
-    const showdeeLimit = 50;
-    const showdeeBatches = 10;
-    let showdeeEvents = await fetchAllShowdeeEvents(showdeeBatches, showdeeLimit);
-
-    console.log("Fetching RA events");
-    const raEvents = await fetchRAEvents(startDateStr, endDateStr);
-
-    console.log("Matching artists to events");
-    const { matchedEvents, matchedArtists, unmatchedArtists } = await matchEventsToArtists(showdeeEvents);
-    showdeeEvents = matchedEvents;
-
-    console.log("Matching events to venues");
-    const events = [...showdeeEvents, ...raEvents];
-    const { geojson, unmatched } = await matchEventsToVenues(events);
-    unmatched.unshift(unmatchedArtists);
-    const meta = {
-        updateDate: startDateStr,  // startDate.toISOString() for time as well
-        eventCount: events.length,
-        unmatchedCount: unmatched.length - 1,
-        artistCount: matchedArtists.length + Object.keys(unmatchedArtists).length
+    const kopisKey = process.env.KOPIS_SERVICE_KEY?.trim();
+    const previousMetadata = path.resolve(__dirname, '../public/metadata.json');
+    if (!kopisKey && fs.existsSync(previousMetadata) && JSON.parse(fs.readFileSync(previousMetadata)).kopisEventCount) {
+        throw new Error('KOPIS_SERVICE_KEY is required to refresh data that already includes KOPIS');
     }
-    console.log(`Matched ${events.length - unmatched.length}/${events.length} events to venues`);
-    console.log(`Matched ${matchedArtists.length}/${matchedArtists.length + Object.keys(unmatchedArtists).length} artists to events`);
-    fs.writeFileSync('../public/data.json', JSON.stringify({ geo: geojson, artists: matchedArtists }, null, 2))
-    fs.writeFileSync('../public/unmatched.json', JSON.stringify(unmatched, null, 2))
-    fs.writeFileSync('../public/metadata.json', JSON.stringify(meta, null, 2))
+    // Validate KOPIS first so that an authentication failure does not fetch Showdee.
+    const kopisEvents = kopisKey ? await fetchKopisEvents(startDateStr, endDateStr, kopisKey) : [];
+    const showdeeSnapshot = process.env.SHOWDEE_SNAPSHOT ||
+        path.join(__dirname, '.cache', 'showdee-' + startDateStr + '.json');
+    const showdeeEvents = await loadShowdeeEvents(showdeeSnapshot);
+    const raEvents = await fetchRAEvents(startDateStr, endDateStr);
+    const { data, unmatched, metadata, duplicateCount, kopisPosters, artistReview } = await buildEventData(
+        [...kopisEvents, ...showdeeEvents, ...raEvents], startDateStr
+    );
+    console.log('Matched ' + (metadata.eventCount - metadata.unmatchedCount) + '/' + metadata.eventCount +
+        ' events to venues; preferred KOPIS for ' + duplicateCount + ' duplicate listings');
+    for (const [file, value] of Object.entries({ data, unmatched, metadata })) {
+        fs.writeFileSync(path.resolve(__dirname, '../public', file + '.json'), JSON.stringify(value, null, 2));
+    }
+    fs.writeFileSync(path.resolve(__dirname, '../public/kopis-posters.json'), JSON.stringify(kopisPosters));
+    fs.writeFileSync(path.resolve(__dirname, '../public/artist-review.json'), JSON.stringify(artistReview, null, 2));
 }
 
-main().catch(error => {
-    console.error('Update failed; generated data was not written.', error);
-    process.exitCode = 1;
-});
+if (require.main === module) {
+    main().catch(error => {
+        console.error('Update failed.', error);
+        process.exitCode = 1;
+    });
+}
+
+module.exports = { buildEventData };

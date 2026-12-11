@@ -77,73 +77,80 @@ function getArtistList() {
 }
 
 
-async function matchEventsToArtists(events) {
-    const artists = getArtistList();
-    const index = buildFuseIndex(artists);
-
-    const uniqueArtists = new Set();
-    for (const event of events) {
-        for (const name of event.artists || []) {
-            const artistName = String(name).replaceAll('내한', '').trim();
-            if (artistName) uniqueArtists.add(artistName);
-        }
-    }
-
-    const matchedArtists = [];
-    const unmatchedArtists = Object.create(null);
-    const artistNameToId = new Map();
-    const masterArtistToId = new Map();
-
-    for (const artistName of uniqueArtists) {
-        const artistKey = normalizeLatin(artistName);
-        if (!artistKey) continue;
-
-        const latinMatch = index.search(artistKey)[0];
-        const matchResult = latinMatch || index.search(normalize(artistName))[0];
-        if (!matchResult) continue;
-
-        const masterArtistId = matchResult.item.id;
-        let outputArtistId = masterArtistToId.get(masterArtistId);
-        if (outputArtistId === undefined) {
-            const masterArtist = artists[masterArtistId];
-            const outputArtist = {
-                name: masterArtist.name_ko,
-                name_en: masterArtist.name_en,
-                instagram: masterArtist.instagram
-            };
-            if (Object.prototype.hasOwnProperty.call(masterArtist, 'country')) {
-                outputArtist.country = masterArtist.country;
-            }
-            outputArtistId = matchedArtists.length;
-            matchedArtists.push(outputArtist);
-            masterArtistToId.set(masterArtistId, outputArtistId);
-        }
-        artistNameToId.set(artistKey, outputArtistId);
-    }
-    
-    for (const event of events) {
-        for (const name of event.artists || []) {
-            const artistName = String(name).replaceAll('내한', '').trim();
-            const artistKey = normalizeLatin(artistName);
-            if (!artistName || artistNameToId.has(artistKey)) continue;
-            if (!Object.prototype.hasOwnProperty.call(unmatchedArtists, artistName)) {
-                unmatchedArtists[artistName] = [];
-            }
-            unmatchedArtists[artistName].push(event.eventUrl);
-        }
-    }
-   
-    const matchedEvents = events.map(event => ({ 
-        ...event,
-        artists: [...new Set((event.artists || []).map(name => {
-            const artistName = String(name).replaceAll('내한', '').trim();
-            const artistKey = normalizeLatin(artistName);
-            return artistNameToId.has(artistKey) ? artistNameToId.get(artistKey) : artistName;
-        }).filter(Boolean))]
-    }));
-
-    return { matchedEvents, matchedArtists, unmatchedArtists };
+function exactNameKey(value) {
+    return typeof value === 'string' ? value.normalize('NFC').toLowerCase().trim().replace(/\s+/g, ' ') : '';
 }
 
+function buildExactIndex(artists) {
+    const index = new Map();
+    artists.forEach((artist, id) => {
+        const keys = new Set([artist.name_ko, artist.name_en, ...(artist.alias || [])].map(exactNameKey).filter(Boolean));
+        for (const key of keys) {
+            if (!index.has(key)) index.set(key, []);
+            index.get(key).push(id);
+        }
+    });
+    return index;
+}
+
+async function matchEventsToArtists(events, artists = getArtistList()) {
+    const exactIndex = buildExactIndex(artists);
+    const matchedArtists = [];
+    const unmatchedArtists = Object.create(null);
+    const masterArtistToId = new Map();
+
+    function publishArtist(masterArtistId) {
+        if (masterArtistToId.has(masterArtistId)) return masterArtistToId.get(masterArtistId);
+        const artist = artists[masterArtistId];
+        const outputArtist = { name: artist.name_ko, name_en: artist.name_en, instagram: artist.instagram };
+        if (Object.hasOwn(artist, 'country')) outputArtist.country = artist.country;
+        const id = matchedArtists.length;
+        matchedArtists.push(outputArtist);
+        masterArtistToId.set(masterArtistId, id);
+        return id;
+    }
+
+    const matchedEvents = events.map(event => {
+        const credits = [];
+        for (const credit of event.artists || []) {
+            const key = exactNameKey(credit);
+            if (!key) continue;
+            const matches = exactIndex.get(key) || [];
+            if (matches.length === 1) {
+                credits.push(publishArtist(matches[0]));
+            } else {
+                const links = unmatchedArtists[credit] ||= [];
+                if (event.eventUrl && !links.includes(event.eventUrl)) links.push(event.eventUrl);
+                credits.push(credit);
+            }
+        }
+        return { ...event, artists: [...new Set(credits)] };
+    });
+
+    // Fuzzy results are review suggestions only.
+    const fuzzyIndex = Object.keys(unmatchedArtists).length ? buildFuseIndex(artists) : null;
+    const artistReview = Object.entries(unmatchedArtists).map(([credit, eventUrls]) => {
+        const exact = exactIndex.get(exactNameKey(credit)) || [];
+        const suggestions = new Set(exact);
+        if (!suggestions.size) {
+            for (const key of new Set([normalizeLatin(credit), normalize(credit)])) {
+                if (!key) continue;
+                for (const { item } of fuzzyIndex.search(key, { limit: 3 })) suggestions.add(item.id);
+                if (suggestions.size >= 3) break;
+            }
+        }
+        return {
+            credit,
+            reason: exact.length ? 'ambiguous exact match' : 'no exact match',
+            eventUrls,
+            suggestions: [...suggestions].slice(0, exact.length || 3).map(id => {
+                const { name_ko, name_en, instagram } = artists[id];
+                return { name_ko, name_en, instagram };
+            })
+        };
+    }).sort((a, b) => b.eventUrls.length - a.eventUrls.length || a.credit.localeCompare(b.credit, 'ko'));
+
+    return { matchedEvents, matchedArtists, unmatchedArtists, artistReview };
+}
 
 module.exports = { matchEventsToArtists, normalize };

@@ -1,0 +1,195 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const os = require('node:os');
+const path = require('node:path');
+const { fetchKopisEvents, normalizePerformance } = require('./kopis');
+const { matchEventsToVenues } = require('./venuematcher');
+const { reconcileVenues } = require('./import-kopis-venues');
+const { loadShowdeeEvents } = require('./showdee');
+const { buildEventData } = require('./update');
+const { venueDisplayName, kopisVenueDetails } = require('./venue-details');
+
+const date = '2027-01-09';
+const booking = 'https://nol.yanolja.com/ticket/products/26016745';
+
+test('KOPIS detail fields produce one event per scheduled day with booking links', () => {
+    const first = { mt20id: 'PF1', prfnm: 'Fixture', prfpdfrom: '2027.01.08', prfpdto: '2027.01.10' };
+    const detail = {
+        mt10id: 'FC001910', mt13id: 'FC001910-04', dtguidance: '금요일(19:00), 토요일 ~ 일요일(17:00,20:00)',
+        prfcast: '밴드A, 밴드B 등', relates: { relate: { relateurl: booking } }
+    };
+    const shows = normalizePerformance(first, detail, date, '2027-01-10');
+    assert.deepEqual(shows.map(show => show.date), [date, '2027-01-10']);
+    assert.deepEqual(shows[0].showingTimes, ['17:00', '20:00']);
+    assert.deepEqual(shows[0].artists, ['밴드A', '밴드B']);
+    assert.deepEqual(shows[0].ticketUrls, [booking]);
+    assert.equal(shows[0].kopisStageId, 'FC001910-04');
+});
+
+test('a run with explicit weekdays leaves unstated dates out of the map', () => {
+    const listing = { mt20id: 'PF1', prfnm: 'Fixture', prfpdfrom: '2027.01.08', prfpdto: '2027.01.10' };
+    const shown = normalizePerformance(listing, { dtguidance: '금요일(19:00), 일요일(17:00)' }, '2027-01-08', '2027-01-10');
+    assert.deepEqual(shown.map(event => event.date), ['2027-01-08', '2027-01-10']);
+});
+
+test('an HTTP 200 service-key error stops the KOPIS fetch without exposing the key', async t => {
+    t.mock.method(globalThis, 'fetch', async () => new Response(
+        '<dbs><db><returncode>02</returncode><errmsg>Invalid key</errmsg></db></dbs>'
+    ));
+    await assert.rejects(fetchKopisEvents(date, date, 'private-test-key'), error => {
+        assert.match(error.message, /service error 02/);
+        assert.doesNotMatch(error.message, /private-test-key/);
+        return true;
+    });
+});
+
+test('the fetcher reads the list and detail XML and keeps the hall and ticket IDs', async t => {
+    const requests = [];
+    t.mock.method(globalThis, 'fetch', async url => {
+        requests.push(url.pathname);
+        const row = url.pathname.endsWith('/PF1')
+            ? '<mt20id>PF1</mt20id><mt10id>FC001910</mt10id><mt13id>FC001910-04</mt13id><dtguidance>토요일(19:00)</dtguidance>' +
+              '<relates><relate><relateurl>https://example.com/show?id=1&amp;ref=abc</relateurl></relate></relates>'
+            : '<mt20id>PF1</mt20id><prfnm>Fixture</prfnm><prfpdfrom>2027.01.09</prfpdfrom><prfpdto>2027.01.09</prfpdto>';
+        return new Response('<dbs><db>' + row + '</db></dbs>');
+    });
+    const [event] = await fetchKopisEvents(date, date, 'test-key');
+    assert.deepEqual(requests, ['/openApi/restful/pblprfr', '/openApi/restful/pblprfr/PF1']);
+    assert.equal(event.kopisStageId, 'FC001910-04');
+    assert.deepEqual(event.ticketUrls, ['https://example.com/show?id=1&ref=abc']);
+    assert.deepEqual(event.showingTimes, ['19:00']);
+});
+
+test('KOPIS wins duplicate listings while Hall 9 and Hall 10 keep their identities on the shared pin', async () => {
+    const kopis = {
+        date, source: 'kopis', title: '쏜애플 콘서트 디오라마', kopisFacilityId: 'FC001910', kopisStageId: 'FC001910-04',
+        ticketUrls: [booking], showingTimes: ['17:00'], artists: ['쏜애플']
+    };
+    const duplicate = {
+        date, source: 'showdee', location: '킨텍스 제2전시장 9홀', eventUrl: booking + '?utm_source=showdee',
+        startTime: date + 'T17:00:00+09:00', artists: ['쏜애플']
+    };
+    const otherStage = { ...duplicate, location: '킨텍스 제2전시장 10홀', eventUrl: 'https://example.com/other-show' };
+    const nativeRa = { ...duplicate, source: 'ra', title: kopis.title };
+    const result = await matchEventsToVenues([duplicate, kopis, otherStage, nativeRa]);
+    assert.equal(result.duplicateCount, 2);
+    const feature = result.geojson.features.find(pin => pin.properties.name_ko === '킨텍스 제2전시장');
+    assert.equal(feature.properties.name, 'KINTEX Exhibition Center 2');
+    assert.equal(feature.properties.nameRomanized, undefined);
+    assert.deepEqual(feature.properties.events.map(event => [event.source, event.stage]), [
+        ['kopis', '제2전시장 9홀'],
+        ['showdee', '제2전시장 10홀']
+    ]);
+});
+
+test('WeSA consolidates each festival date with both source and booking links', async () => {
+    const dates = ['2026-12-11', '2026-12-12', '2026-12-13'];
+    const naver = 'https://booking.naver.com/booking/5/bizes/1527839';
+    const ra = 'https://ra.co/events/2578812';
+    const performances = dates.flatMap((day, index) => [
+        {
+            source: 'kopis', date: day, kopisFacilityId: 'FC003760', kopisStageId: 'FC003760-01',
+            title: 'WeSA Festival: UnTamed Sound', showingTimes: [index === 0 ? '19:30' : '19:00'],
+            eventUrl: 'https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304508', ticketUrls: [naver], entry: '일반 44,000원'
+        },
+        {
+            source: 'ra', date: day + 'T00:00:00.000', ra_id: 245277,
+            title: 'WeSA Festival 2026: UnTamed Sound', startTime: '2026-12-11T19:30:00.000',
+            endTime: '2026-12-13T19:00:00.000', eventUrl: ra, artists: ['Ytem']
+        }
+    ]);
+    const result = await matchEventsToVenues(performances);
+    const shows = result.geojson.features.flatMap(feature => feature.properties.events);
+    assert.equal(result.duplicateCount, 3);
+    assert.deepEqual(shows.map(show => show.date), dates);
+    for (const show of shows) {
+        assert.equal(show.source, 'kopis');
+        assert.deepEqual(show.ticketUrls, [naver, ra]);
+        assert.deepEqual(show.additionalSources, [{ source: 'ra', url: ra }]);
+        assert.deepEqual(show.artists, ['Ytem']);
+        assert.equal(show.entry, '일반 44,000원');
+    }
+});
+
+test('the daily build keeps a matching Showdee stage name alongside the KOPIS cast credit', async () => {
+    const showDate = '2026-12-12';
+    const ticket = 'https://ticket.melon.com/performance/index.htm?prodId=214201';
+    const { data, duplicateCount } = await buildEventData([
+        {
+            source: 'kopis', date: showDate, kopisFacilityId: 'FC004506', kopisStageId: 'FC004506-01',
+            title: '김뜻돌 클럽 투어: 하나에게 [대구]', showingTimes: ['18:00'], ticketUrls: [ticket],
+            artists: ['김지민']
+        },
+        {
+            source: 'showdee', date: showDate, location: '제임스레코드', eventUrl: ticket,
+            startTime: showDate + 'T18:00:00+09:00', artists: ['김뜻돌']
+        }
+    ], showDate);
+    assert.equal(duplicateCount, 1);
+    const [event] = data.geo.features.flatMap(venue => venue.properties.events);
+    assert.equal(event.source, 'kopis');
+    assert.deepEqual(event.artists, ['김지민', 0]);
+    assert.equal(data.artists[0].name_en, 'Meaningful Stone');
+});
+
+test('bulk import requires independent location evidence and remains repeatable', () => {
+    const existing = [{
+        name_ko: '예시홀', address_ko: '서울 마포구 토정로 20', lat: 37.55, lng: 126.92
+    }, {
+        name_ko: '예시점', address_ko: '서울 마포구 토정로 20', lat: 37.55, lng: 126.92
+    }];
+    const fixture = {
+        complete: true,
+        activity: { FC000010: 'PF1', FC000011: 'PF2' },
+        facilities: {
+            FC000010: {
+                fcltynm: '예시홀', adres: '서울특별시 마포구 토정로 20', la: '37.55', lo: '126.92',
+                halls: [{ mt13id: 'FC000010-01', prfplcnm: '메인홀' }]
+            },
+            FC000011: {
+                fcltynm: '새공연장', adres: '서울특별시 마포구 토정로 50', la: '37.54', lo: '126.93',
+                halls: []
+            }
+        }
+    };
+    const first = reconcileVenues(existing, fixture);
+    assert.equal(first.stats.added, 1);
+    assert.equal(first.venues[0].kopis_id, 'FC000010');
+    assert.equal(first.venues[1].kopis_id, undefined);
+    assert.equal(first.venues[0].stages[0].kopis_id, 'FC000010-01');
+    assert.equal(first.venues[2].kopis_id, 'FC000011');
+    assert.deepEqual(reconcileVenues(first.venues, fixture).venues, first.venues);
+});
+
+test('an existing Showdee snapshot performs no HTTP requests', async t => {
+    const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'gigmap-showdee-'));
+    t.after(() => fs.rm(directory, { recursive: true, force: true }));
+    t.mock.method(globalThis, 'fetch', () => assert.fail('Snapshot reuse requested Showdee again'));
+    const event = { showdeeId: 11, source: 'showdee', location: '예시홀' };
+    const filename = path.join(directory, 'saved.json');
+    await fs.writeFile(filename, JSON.stringify([event]));
+    assert.deepEqual(await loadShowdeeEvents(filename), [event]);
+});
+
+test('multiple dates share one KOPIS flyer without a URL in the map event data', async () => {
+    const event = {
+        source: 'kopis', kopisId: 'PF123', kopisFacilityId: 'FC001910', kopisStageId: 'FC001910-04',
+        title: 'Concert', date, imgSrc: 'http://www.kopis.or.kr/upload/pfmPoster/PF123.jpg', entry: '전석 50,000원'
+    };
+    const built = await buildEventData([event, { ...event, date: '2027-01-10' }], date);
+    assert.deepEqual(built.kopisPosters, { PF123: '/upload/pfmPoster/PF123.jpg' });
+    const results = built.data.geo.features.flatMap(feature => feature.properties.events);
+    assert.equal(results.length, 2);
+    assert(results.every(listing => !Object.hasOwn(listing, 'imgSrc') && listing.entry === '전석 50,000원'));
+});
+
+test('the venue label preserves curated or bilingual names and generates a readable fallback', () => {
+    assert.deepEqual(venueDisplayName('벨르', 'Vel.R'), { name: 'Vel.R' });
+    assert.deepEqual(venueDisplayName('세티 라이브홀 (SETI LIVE HALL)'), { name: 'SETI LIVE HALL' });
+    assert.deepEqual(venueDisplayName('태백문화예술회관'), { name: 'Taebaek Culture and Arts Center', nameRomanized: true });
+    assert.deepEqual(venueDisplayName('킨텍스 제2전시장'), { name: 'KINTEX Exhibition Center 2', nameRomanized: true });
+    assert.deepEqual(kopisVenueDetails({ telno: '02-1234-5678', seatscale: '1,500', relateurl: 'https://example.com' }), {
+        phone: '02-1234-5678', seats: 1500, website: 'https://example.com'
+    });
+});

@@ -4,7 +4,7 @@
 <head>
   <!-- <meta content="text/html;charset=utf-8" http-equiv="Content-Type"> -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Korea Gigmap</title>
   
   <script src="https://cdn.jsdelivr.net/npm/pmtiles@4.4.1/dist/pmtiles.min.js"></script>
@@ -19,33 +19,42 @@
 
   <!-- Local CSS-->
   <link rel="stylesheet" href="./icons.lucide.css">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=30">
 
   <!-- App -->
-  <script type="module" src="./script.js"></script>
+  <script type="module" src="./script.js?v=28"></script>
 
   <template id="popup-event-template">
     <div class="popup-event">
       <span class="event-label">Title</span><span class="event-title"></span>
       <span class="event-label">Artist</span><span class="event-artist"></span>
+      <span class="event-label">Stage</span><span class="event-stage"></span>
       <span class="event-label">Date</span><span class="event-date"></span>
       <span class="event-label">Time</span><span class="event-time"></span>
-      <span class="event-label">Ticket</span><a class="event-ticket" target="_blank" rel="noopener noreferrer"></a>
-      <!-- <hr> -->
+      <span class="event-label">Tickets</span><div class="event-booking"></div>
+      <span class="event-label">Source</span><span class="event-source"></span>
     </div>
   </template>
 
   <template id="popup-template">
-    <div class="popup-event"></div>
+    <div class="popup-events"></div>
     <div class="popup-content">
       <div><strong class="place-name"></strong></div>
-      <a class="place-link place-instagram-link" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a class="place-link place-facebook-link" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a class="place-link place-website-link" target="_blank" rel="noopener noreferrer">Website</a>
       <span class="road-address"></span>
-      <div class="map-links">
-        <!-- <a class="place-link kakao-map" target="_blank" rel="noopener noreferrer">Kakao</a> -->
-        <!-- <a class="place-link naver-map" target="_blank" rel="noopener noreferrer">Naver</a> -->
+      <div class="venue-actions" role="group" aria-label="Venue links">
+        <a class="place-link venue-icon-link place-instagram-link" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="place-link venue-icon-link place-facebook-link" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8h3l.5-3H15V7.5c0-1 .3-1.5 1.7-1.5H19V3.3c-.5-.2-1.5-.3-2.5-.3C13.6 3 12 4.7 12 7.5V10H9v3h3v8Z" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="place-link venue-icon-link place-website-link" aria-label="Venue website" title="Website" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        </a>
+        <a class="place-link venue-icon-link place-phone-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 3 5-2 2c1 2.2 2.9 4.1 5 5l2-2 5 3v2a3 3 0 0 1-3 3C10.2 21 3 13.8 3 6a3 3 0 0 1 3-3z"/></svg>
+        </a>
+        <a class="place-link place-kopis-link" aria-label="KOPIS venue page" target="_blank" rel="noopener noreferrer">KOPIS</a>
       </div>
     </div>
   </template>
@@ -53,25 +62,102 @@
 
 <body>
   <div id="map">
-    <button id="event-info-toggle" class="mobile-only">📅 <span id="calendar-date-label">Calendar</span></button>
+    <button id="event-info-toggle" class="mobile-only" type="button" aria-label="Open calendar" aria-controls="event-inline-calendar" aria-expanded="false">📅 <span id="calendar-date-label">Calendar</span></button>
     <div id="event-info">
-      <div id="event-info-header">
-        <h3 id="event-info-header-title">Korea Gig Map</h3>
+      <h3 id="event-info-header-title">Korea Gig Map</h3>
+      <div id="event-info-summary">
         <span id="event-info-last-update">Last update: <span id="event-info-last-update-date"></span></span>
         <div>
           Displaying <span class="event-info-number" id="event-info-event-count">X</span> events
           with <span class="event-info-number" id="event-info-artist-count">X</span> artists
           across <span class="event-info-number" id="event-info-venue-count">Z</span> venues
           on <span class="event-info-number" id="event-info-date-count">Y</span> dates
-          (until <span class="event-info-number" id="event-info-end-date"></span>).
-          <br><br>
-          <span class="source-tag-indie">Indie show data sourced from <b><a href="https://showdeerocks.com/">쇼디락스</a></b></span>
-          <br>
-          <span class="source-tag-ra">Electronic music events sourced from <b><a href="https://ra.co">RA</a></b></span>
+          <span id="event-info-date-range">(until <span class="event-info-number" id="event-info-end-date"></span>)</span>.
         </div>
       </div>
+      <div id="event-info-header">
+        <span class="source-tag-indie">Indie show data sourced from <b><a href="https://showdeerocks.com/">쇼디락스</a></b></span>
+        <br>
+        <span class="source-tag-ra">Electronic music events sourced from <b><a href="https://ra.co">RA</a></b></span>
+        <br>
+        <span class="source-tag-kopis"><b><a href="https://kopis.or.kr/">KOPIS</a></b> · (재)예술경영지원센터 공연예술통합전산망</span>
+        <fieldset id="map-filters">
+          <legend>Show on map</legend>
+          <label class="filter-showdee"><input type="checkbox" name="event-source" value="showdee" checked> 쇼디락스</label>
+          <label class="filter-ra"><input type="checkbox" name="event-source" value="ra" checked> RA</label>
+          <label class="filter-kopis"><input type="checkbox" name="event-source" value="kopis" checked> KOPIS</label>
+          <label class="filter-inactive"><input type="checkbox" id="show-inactive" checked> Inactive venues</label>
+        </fieldset>
+      </div>
+      <button type="button" class="event-calendar-today" data-calendar-today>Today</button>
       <div id="event-calendar"></div>
     </div>
+    <section id="event-sheet" aria-label="Events" data-view="closed" hidden>
+      <div class="event-sheet-header">
+        <button id="event-sheet-back" type="button" hidden>‹ Events</button>
+        <h2 id="event-sheet-heading" tabindex="-1" hidden></h2>
+        <div id="event-calendar-header" hidden>
+          <button type="button" id="event-calendar-back" aria-label="Back to events">‹ Events</button>
+          <h2 id="event-calendar-title" tabindex="-1">Calendar</h2>
+          <button type="button" class="event-calendar-today" data-calendar-today>Today</button>
+        </div>
+        <button type="button" id="event-browser-today" data-calendar-today hidden>Today</button>
+        <button type="button" id="event-inline-calendar-toggle" aria-controls="event-inline-calendar" aria-expanded="false" hidden>Calendar</button>
+        <button id="event-sheet-browse" type="button" aria-controls="event-sheet-list" aria-expanded="false">Browse events <span id="event-sheet-count"></span> <span aria-hidden="true">⌃</span></button>
+        <button id="event-nearby-active" type="button" aria-label="Clear Near me filter" hidden>Near me ×</button>
+        <button id="event-sheet-expand" type="button" aria-label="Show event details" aria-controls="event-sheet-detail" aria-expanded="false" hidden><span class="event-sheet-expand-label">Details</span> <span class="event-sheet-chevron" aria-hidden="true">⌃</span></button>
+        <button id="event-sheet-close" type="button" aria-label="Close event panel" hidden>×</button>
+      </div>
+      <div id="event-week-picker" hidden>
+        <button id="event-week-prev" type="button" aria-label="Previous week">‹</button>
+        <div id="event-week-days" role="group" aria-label="Dates in this week"></div>
+        <button id="event-week-next" type="button" aria-label="Next week">›</button>
+      </div>
+      <div id="event-inline-calendar" class="event-sheet-scroll" role="region" aria-labelledby="event-calendar-title" hidden>
+        <div id="event-inline-calendar-grid"></div>
+      </div>
+      <div id="event-browser-controls" hidden>
+        <div class="event-search-row">
+          <div class="event-search-field">
+            <input id="event-search" type="search" aria-label="Search by artist, venue, or event title" placeholder="Artist, venue or event">
+            <button id="event-clear-search" type="button" aria-label="Clear search" hidden>×</button>
+          </div>
+          <button id="event-near-me" type="button" aria-pressed="false">Near me</button>
+        </div>
+        <div class="event-filter-row">
+          <fieldset id="event-list-sources" aria-label="Sources">
+            <label class="filter-showdee"><input type="checkbox" value="showdee" checked> 쇼디락스</label>
+            <label class="filter-ra"><input type="checkbox" value="ra" checked> RA</label>
+            <label class="filter-kopis"><input type="checkbox" value="kopis" checked> KOPIS</label>
+          </fieldset>
+          <select id="event-list-time" aria-label="Start time">
+            <option value="">Any time</option>
+            <option value="after-five">5 pm or later</option>
+            <option value="daytime">Before 6 pm</option>
+            <option value="evening">6–9 pm</option>
+            <option value="late">9 pm or later</option>
+          </select>
+        </div>
+        <div class="event-results-bar">
+          <h3 id="event-list-date" hidden></h3>
+          <div class="event-result-summary">
+            <label id="event-search-dates" hidden><input id="event-search-all-dates" type="checkbox" checked> All dates</label>
+            <span id="event-results-count" role="status"></span>
+          </div>
+        </div>
+        <p id="event-discover-status" role="status" hidden></p>
+      </div>
+      <div id="event-sheet-list" class="event-sheet-scroll" hidden></div>
+      <div id="event-sheet-preview" class="event-sheet-scroll" hidden></div>
+      <div id="event-sheet-detail" class="event-sheet-scroll" hidden></div>
+    </section>
+    <dialog id="event-flyer-viewer" aria-label="Event flyer">
+      <div class="event-flyer-viewer-controls">
+        <a id="event-flyer-original" target="_blank" rel="noopener noreferrer">Open original</a>
+        <form method="dialog"><button type="submit" aria-label="Close flyer" autofocus>×</button></form>
+      </div>
+      <div id="event-flyer-viewer-image"></div>
+    </dialog>
   </div>
 </body>
 

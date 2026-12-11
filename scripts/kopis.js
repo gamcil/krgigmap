@@ -1,0 +1,162 @@
+const { XMLParser, XMLValidator } = require('fast-xml-parser');
+
+const BASE_URL = 'https://kopis.or.kr/openApi/restful/';
+const PAGE_SIZE = 100;
+const parser = new XMLParser({ parseTagValue: false });
+const weekdays = '일월화수목금토';
+
+function addDays(date, days) {
+    const result = new Date(date + 'T00:00:00Z');
+    result.setUTCDate(result.getUTCDate() + days);
+    return result.toISOString().slice(0, 10);
+}
+
+async function requestKopis(endpoint, key, parameters = {}) {
+    const url = new URL(endpoint, BASE_URL);
+    url.search = new URLSearchParams({ service: key, ...parameters });
+    let response;
+    try {
+        response = await fetch(url, {
+            headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/xml,text/xml,*/*' },
+            redirect: 'error',
+            signal: AbortSignal.timeout(20000)
+        });
+    } catch {
+        throw new Error('KOPIS request failed for ' + endpoint);
+    }
+    if (!response.ok) throw new Error('KOPIS HTTP ' + response.status + ' for ' + endpoint);
+    const xml = await response.text();
+    if (XMLValidator.validate(xml) !== true || /<!DOCTYPE/i.test(xml)) {
+        throw new Error('Invalid KOPIS XML for ' + endpoint);
+    }
+    const { dbs } = parser.parse(xml);
+    if (dbs === undefined || (dbs && !Object.hasOwn(dbs, 'db'))) {
+        throw new Error('Invalid KOPIS response for ' + endpoint);
+    }
+    const rows = Array.isArray(dbs?.db) ? dbs.db : dbs?.db ? [dbs.db] : [];
+    const error = rows.find(row => row.errmsg || row.returncode);
+    if (error) throw new Error('KOPIS service error ' + (error.returncode || 'unknown') + ' for ' + endpoint);
+    return rows;
+}
+
+async function listPerformances(start, end, key) {
+    const performances = new Map();
+    for (let first = start; first <= end; first = addDays(first, 31)) {
+        const last = [addDays(first, 30), end].sort()[0];
+        const seenPages = new Set();
+        for (let page = 1; page <= 999; page++) {
+            const rows = await requestKopis('pblprfr', key, {
+                stdate: first.replaceAll('-', ''),
+                eddate: last.replaceAll('-', ''),
+                shcate: 'CCCD',
+                cpage: page,
+                rows: PAGE_SIZE
+            });
+            const ids = rows.map(row => row.mt20id);
+            const signature = JSON.stringify(ids);
+            if (ids.some(id => !/^PF\d+$/.test(id)) || seenPages.has(signature) || rows.length > PAGE_SIZE) {
+                throw new Error('Invalid KOPIS performance page for ' + first + ', page ' + page);
+            }
+            seenPages.add(signature);
+            rows.forEach(row => performances.set(row.mt20id, row));
+            if (rows.length < PAGE_SIZE) break;
+            if (page === 999) throw new Error('KOPIS pagination limit reached for ' + first);
+            await new Promise(resolve => setTimeout(resolve, 160));
+        }
+        await new Promise(resolve => setTimeout(resolve, 160));
+    }
+    return [...performances.values()];
+}
+
+function showings(first, last, guidance) {
+    const times = text => [...new Set(text.match(/\b(?:[01]\d|2[0-3]):[0-5]\d\b/g) || [])];
+    if (first === last) return [{ date: first, times: times(guidance) }];
+    const weekly = new Map();
+    for (const match of guidance.matchAll(/([일월화수목금토])요일(?:\s*[~∼–-]\s*([일월화수목금토])요일)?\s*\(([^)]*)\)/g)) {
+        const start = weekdays.indexOf(match[1]);
+        const end = weekdays.indexOf(match[2] || match[1]);
+        for (let day = start; ; day = (day + 1) % 7) {
+            weekly.set(day, times(match[3]));
+            if (day === end) break;
+        }
+    }
+    const daily = guidance.match(/매일\s*\(([^)]*)\)/);
+    const holiday = guidance.match(/(?:HOL|공휴일)\s*\(([^)]*)\)/);
+    const dates = [];
+    const unscheduled = [];
+    for (let date = first; date <= last; date = addDays(date, 1)) {
+        const weekDay = new Date(date + 'T00:00:00Z').getUTCDay();
+        const dayTimes = daily ? times(daily[1]) : weekly.get(weekDay);
+        if (dayTimes) dates.push({ date, times: dayTimes });
+        else unscheduled.push(date);
+    }
+    if (holiday && weekly.size && unscheduled.length === 1) {
+        dates.push({ date: unscheduled[0], times: times(holiday[1]) });
+    }
+    if (!dates.length) return [{ date: first, times: [] }];
+    return dates.sort((left, right) => left.date.localeCompare(right.date));
+}
+
+function normalizePerformance(listing, detail, start, end) {
+    if (/취소|공연완료/.test(detail.prfstate || listing.prfstate || '')) return [];
+    const performance = { ...listing, ...detail };
+    const first = performance.prfpdfrom?.replaceAll('.', '-');
+    const last = performance.prfpdto?.replaceAll('.', '-');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(first) || !/^\d{4}-\d{2}-\d{2}$/.test(last) || first > last) {
+        throw new Error('Invalid performance dates for ' + listing.mt20id);
+    }
+    const eventUrl = 'https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=' + listing.mt20id;
+    const schedule = performance.dtguidance?.trim() || '';
+    const related = performance.relates?.relate;
+    const ticketUrls = (Array.isArray(related) ? related : related ? [related] : [])
+        .map(link => link.relateurl).filter(url => /^https?:\/\//i.test(url || ''));
+    return showings(first, last, schedule).filter(show => show.date >= start && show.date <= end).map(show => ({
+        source: 'kopis',
+        kopisId: listing.mt20id,
+        kopisFacilityId: performance.mt10id,
+        kopisStageId: performance.mt13id,
+        title: performance.prfnm,
+        location: performance.fcltynm,
+        date: show.date,
+        showingTimes: show.times,
+        schedule: show.times.length ? undefined : schedule || undefined,
+        artists: (performance.prfcast || '').replace(/\s+등\s*$/, '').split(/[,，]/).map(name => name.trim()).filter(Boolean),
+        eventUrl,
+        ticketUrls,
+        entry: performance.pcseguidance?.trim(),
+        imgSrc: performance.poster
+    }));
+}
+
+function kopisPosterPath(value) {
+    if (!value) return undefined;
+    try {
+        const url = new URL(value, BASE_URL);
+        if (['http:', 'https:'].includes(url.protocol) && ['kopis.or.kr', 'www.kopis.or.kr'].includes(url.hostname) &&
+            url.pathname.startsWith('/upload/')) {
+            return url.pathname + url.search;
+        }
+    } catch {
+        return undefined;
+    }
+}
+
+async function fetchKopisEvents(start, end, key) {
+    const listings = await listPerformances(start, end, key);
+    const events = [];
+    for (let offset = 0; offset < listings.length; offset += 4) {
+        const batch = await Promise.all(listings.slice(offset, offset + 4).map(async listing => {
+            if (/취소|공연완료/.test(listing.prfstate || '')) return [];
+            const [detail] = await requestKopis('pblprfr/' + listing.mt20id, key);
+            if (!detail || detail.mt20id !== listing.mt20id) {
+                throw new Error('Missing KOPIS detail for ' + listing.mt20id);
+            }
+            return normalizePerformance(listing, detail, start, end);
+        }));
+        events.push(...batch.flat());
+        if (offset + 4 < listings.length) await new Promise(resolve => setTimeout(resolve, 560));
+    }
+    return events;
+}
+
+module.exports = { fetchKopisEvents, normalizePerformance, listPerformances, requestKopis, kopisPosterPath };

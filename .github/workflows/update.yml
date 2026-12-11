@@ -24,6 +24,8 @@ jobs:
         run: npm install
 
       - name: Run update script
+        env:
+          KOPIS_SERVICE_KEY: ${{ secrets.KOPIS_SERVICE_KEY }}
         run: cd scripts && node update.js
 
       - name: Configure Git
@@ -34,6 +36,6 @@ jobs:
       - name: Commit updated files
         run: |
           DATE=$(date +'%Y-%m-%d')
-          git add public/metadata.json public/data.json public/unmatched.json
+          git add public/metadata.json public/data.json public/unmatched.json public/kopis-posters.json public/artist-review.json
           git commit -m "update $DATE" || echo "No changes to commit"
           git push

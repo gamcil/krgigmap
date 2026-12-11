@@ -2,6 +2,9 @@
  * Fetch event data from 쇼디락스 (Showdee Rocks)
  */
 
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { randomUUID } = require('node:crypto');
 
 // DEPRECATED: old JSON endpoint no longer updated
 async function fetchShowdeeEventsOld(date) {
@@ -56,6 +59,8 @@ async function fetchShowdeeEvents(limit = 50, cursor = null) {
         source: 'showdee',
         artists: event.bands.map(artist => artist.name),
         location: event.location.name,
+        region: event.location.region,
+        title: typeof event.title === 'string' ? event.title.trim() : undefined,
         date: event.startTime.split('T')[0],
         startTime: event.startTime,
         eventUrl: event.ticket.link,
@@ -97,4 +102,23 @@ async function fetchAllShowdeeEvents(batches = 10, limit = 50) {
     return [...eventsById.values()];
 }
 
-module.exports = { fetchShowdeeEvents, fetchAllShowdeeEvents };
+async function loadShowdeeEvents(snapshotPath) {
+    if (!snapshotPath) return fetchAllShowdeeEvents();
+    try {
+        const events = JSON.parse(await fs.readFile(snapshotPath, 'utf8'));
+        if (!Array.isArray(events) || events.some(event => event?.source !== 'showdee' || event.showdeeId == null)) {
+            throw new Error('Invalid Showdee snapshot');
+        }
+        return events;
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+    }
+    const events = await fetchAllShowdeeEvents();
+    const temporary = snapshotPath + '.' + randomUUID() + '.tmp';
+    await fs.mkdir(path.dirname(snapshotPath), { recursive: true });
+    await fs.writeFile(temporary, JSON.stringify(events));
+    await fs.rename(temporary, snapshotPath);
+    return events;
+}
+
+module.exports = { fetchShowdeeEvents, fetchAllShowdeeEvents, loadShowdeeEvents };

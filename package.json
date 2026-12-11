@@ -7,10 +7,12 @@
   "type": "commonjs",
   "main": "build_sqlite_db.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test scripts/*.test.js"
   },
   "dependencies": {
+    "@romanize/korean": "^0.1.3",
     "es-hangul": "^2.3.4",
+    "fast-xml-parser": "^5.12.1",
     "fuse.js": "^7.1.0"
   }
 }
