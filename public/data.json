@@ -316,23 +316,6 @@
           "ra_id": 198937,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T22:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2603655",
-              "title": "Bolero: BRIDGE presents 'Contemporary Seoul Sounds'",
-              "location": "Bolero",
-              "artists": [
-                "Apachi",
-                "VECSILLE",
-                "Juuno",
-                "YENN (2)",
-                "SEOL"
-              ],
-              "source": "ra",
-              "ra_id": 198937
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T22:00:00.000",
               "endTime": "2026-12-13T06:00:00.000",
@@ -585,38 +568,6 @@
             },
             {
               "source": "kopis",
-              "kopisId": "PF307914",
-              "kopisFacilityId": "FC000082",
-              "kopisStageId": "FC000082-01",
-              "title": "TUNE UP MEETS FRESH FINDS VOL.4",
-              "location": "CJ아지트 광흥창 (CJ아지트 광흥창)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "신온유",
-                "하형언",
-                "문정환",
-                "이문환",
-                "무난",
-                9
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307914",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214430"
-              ],
-              "entry": "전석 44,000원",
-              "additionalSources": [
-                {
-                  "source": "showdee",
-                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214430"
-                }
-              ],
-              "stage": "CJ아지트 광흥창"
-            },
-            {
-              "source": "kopis",
               "kopisId": "PF307494",
               "kopisFacilityId": "FC000082",
               "kopisStageId": "FC000082-01",
@@ -690,7 +641,7 @@
                 "17:00"
               ],
               "artists": [
-                10
+                9
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306060",
               "ticketUrls": [
@@ -849,8 +800,8 @@
               "showdeeId": 862910,
               "source": "showdee",
               "artists": [
-                11,
-                12
+                10,
+                11
               ],
               "location": "카페 언플러그드 홍대",
               "region": "hongdae",
@@ -877,27 +828,11 @@
               "imgSrc": null
             },
             {
-              "showdeeId": 862945,
-              "source": "showdee",
-              "artists": [
-                13,
-                "치기",
-                "인센스"
-              ],
-              "location": "카페 언플러그드 홍대",
-              "region": "hongdae",
-              "date": "2026-12-13",
-              "startTime": "2026-12-13T19:00:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/DgWslnnHQQq/",
-              "entry": "예매 정보 링크",
-              "imgSrc": null
-            },
-            {
               "showdeeId": 862961,
               "source": "showdee",
               "artists": [
-                14,
-                15,
+                12,
+                13,
                 "공토끼"
               ],
               "location": "카페 언플러그드 홍대",
@@ -942,8 +877,8 @@
               "showdeeId": 863079,
               "source": "showdee",
               "artists": [
-                16,
-                17
+                14,
+                15
               ],
               "location": "카페 언플러그드 홍대",
               "region": "hongdae",
@@ -984,9 +919,9 @@
               "showdeeId": 862918,
               "source": "showdee",
               "artists": [
-                18,
-                19,
-                20
+                16,
+                17,
+                18
               ],
               "location": "언플러그드 라운지",
               "region": "hongdae",
@@ -1000,8 +935,8 @@
               "showdeeId": 862917,
               "source": "showdee",
               "artists": [
-                21,
-                16,
+                19,
+                14,
                 "물결"
               ],
               "location": "언플러그드 라운지",
@@ -1016,8 +951,8 @@
               "showdeeId": 862952,
               "source": "showdee",
               "artists": [
-                22,
-                23
+                20,
+                21
               ],
               "location": "언플러그드 라운지",
               "region": "hongdae",
@@ -1031,8 +966,8 @@
               "showdeeId": 862962,
               "source": "showdee",
               "artists": [
-                24,
-                25
+                22,
+                23
               ],
               "location": "언플러그드 라운지",
               "region": "hongdae",
@@ -1047,8 +982,8 @@
               "source": "showdee",
               "artists": [
                 "오예본",
-                26,
-                27
+                24,
+                25
               ],
               "location": "언플러그드 라운지",
               "region": "hongdae",
@@ -1062,9 +997,9 @@
               "showdeeId": 863010,
               "source": "showdee",
               "artists": [
+                26,
+                27,
                 28,
-                29,
-                30,
                 "차동훈"
               ],
               "location": "언플러그드 라운지",
@@ -1079,9 +1014,9 @@
               "showdeeId": 863012,
               "source": "showdee",
               "artists": [
-                31,
-                32,
                 29,
+                30,
+                27,
                 "서브마린블루"
               ],
               "location": "언플러그드 라운지",
@@ -1096,8 +1031,8 @@
               "showdeeId": 863042,
               "source": "showdee",
               "artists": [
-                33,
-                34,
+                31,
+                32,
                 "에디앤더브릭스"
               ],
               "location": "언플러그드 라운지",
@@ -1112,8 +1047,8 @@
               "showdeeId": 863057,
               "source": "showdee",
               "artists": [
-                35,
-                36
+                33,
+                34
               ],
               "location": "언플러그드 라운지",
               "region": "hongdae",
@@ -1127,7 +1062,7 @@
               "showdeeId": 863083,
               "source": "showdee",
               "artists": [
-                37,
+                35,
                 "스원"
               ],
               "location": "언플러그드 라운지",
@@ -1142,9 +1077,9 @@
               "showdeeId": 863087,
               "source": "showdee",
               "artists": [
-                21,
-                38,
-                17
+                19,
+                36,
+                15
               ],
               "location": "언플러그드 라운지",
               "region": "hongdae",
@@ -1362,7 +1297,7 @@
               "source": "showdee",
               "artists": [
                 "민물결",
-                39,
+                37,
                 "오뮤오",
                 "BluJin",
                 "소라",
@@ -1561,7 +1496,7 @@
                 "19:30"
               ],
               "artists": [
-                40,
+                38,
                 "이원주"
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307375",
@@ -1646,32 +1581,14 @@
           "ra_id": null,
           "events": [
             {
-              "showdeeId": 862896,
-              "source": "showdee",
-              "artists": [
-                41,
-                22,
-                42,
-                43,
-                "사카린코스모스"
-              ],
-              "location": "클럽빵",
-              "region": "hongdae",
-              "date": "2026-12-11",
-              "startTime": "2026-12-11T19:30:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/Dgq-8nkhr1H/",
-              "entry": "현장 예매",
-              "imgSrc": null
-            },
-            {
               "showdeeId": 862923,
               "source": "showdee",
               "artists": [
-                44,
-                45,
-                46,
-                47,
-                48,
+                39,
+                40,
+                41,
+                42,
+                43,
                 "웤우웤"
               ],
               "location": "클럽빵",
@@ -1687,7 +1604,7 @@
               "source": "showdee",
               "artists": [
                 "피카",
-                49,
+                44,
                 "화원",
                 "정연택"
               ],
@@ -1727,30 +1644,12 @@
           "ra_id": 280748,
           "events": [
             {
-              "showdeeId": 862897,
-              "source": "showdee",
-              "artists": [
-                50,
-                51,
-                52,
-                "핍핍",
-                "시저"
-              ],
-              "location": "클럽 FF",
-              "region": "hongdae",
-              "date": "2026-12-11",
-              "startTime": "2026-12-11T18:30:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/DgkE1-mPAfQ/",
-              "entry": "현장 예매",
-              "imgSrc": null
-            },
-            {
               "showdeeId": 862925,
               "source": "showdee",
               "artists": [
-                53,
-                54,
-                55,
+                45,
+                46,
+                47,
                 "울"
               ],
               "location": "클럽 FF",
@@ -1765,11 +1664,11 @@
               "showdeeId": 863031,
               "source": "showdee",
               "artists": [
-                56,
-                34,
-                57,
-                58,
-                59
+                48,
+                32,
+                49,
+                50,
+                51
               ],
               "location": "클럽 FF",
               "region": "hongdae",
@@ -1783,9 +1682,9 @@
               "showdeeId": 863080,
               "source": "showdee",
               "artists": [
-                60,
-                61,
-                62,
+                52,
+                53,
+                54,
                 "보이드",
                 "백결"
               ],
@@ -1924,9 +1823,9 @@
               "showdeeId": 862901,
               "source": "showdee",
               "artists": [
-                63,
-                64,
-                65,
+                55,
+                56,
+                57,
                 "DUSTPAN",
                 "TONEDEAF"
               ],
@@ -1942,10 +1841,10 @@
               "showdeeId": 862985,
               "source": "showdee",
               "artists": [
-                66,
-                67,
-                68,
-                69,
+                58,
+                59,
+                60,
+                61,
                 "WWA"
               ],
               "location": "클럽 샤프",
@@ -1960,11 +1859,11 @@
               "showdeeId": 863005,
               "source": "showdee",
               "artists": [
-                70,
-                71,
-                72,
-                73,
-                74,
+                62,
+                63,
+                64,
+                65,
+                66,
                 "론울프엘리지"
               ],
               "location": "클럽 샤프",
@@ -1979,9 +1878,9 @@
               "showdeeId": 863068,
               "source": "showdee",
               "artists": [
-                75,
-                76,
-                77,
+                67,
+                68,
+                69,
                 1
               ],
               "location": "클럽 샤프",
@@ -2141,7 +2040,7 @@
                 "20:00"
               ],
               "artists": [
-                78
+                70
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306979",
               "ticketUrls": [
@@ -2160,7 +2059,7 @@
               "showdeeId": 862920,
               "source": "showdee",
               "artists": [
-                79
+                71
               ],
               "location": "베이비돌",
               "region": "hongdae",
@@ -2174,9 +2073,9 @@
               "showdeeId": 862947,
               "source": "showdee",
               "artists": [
-                80,
-                69,
-                62,
+                72,
+                61,
+                54,
                 "낙타야도망가",
                 "moreru 내한"
               ],
@@ -2192,8 +2091,8 @@
               "showdeeId": 863056,
               "source": "showdee",
               "artists": [
-                81,
-                82
+                73,
+                74
               ],
               "location": "베이비돌",
               "region": "hongdae",
@@ -2701,7 +2600,7 @@
               "artists": [
                 "이성우",
                 "황현성",
-                83
+                75
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306401",
               "ticketUrls": [
@@ -2717,30 +2616,14 @@
               "stage": "클럽헤비"
             },
             {
-              "showdeeId": 862946,
-              "source": "showdee",
-              "artists": [
-                84,
-                85,
-                86
-              ],
-              "location": "대구 클럽 헤비",
-              "region": null,
-              "date": "2026-12-13",
-              "startTime": "2026-12-13T19:00:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/DgXZSMgEjkG/",
-              "entry": "예매 정보 링크",
-              "imgSrc": null
-            },
-            {
               "showdeeId": 863095,
               "source": "showdee",
               "artists": [
-                87,
-                88,
-                89,
+                76,
+                77,
+                78,
                 "민우석",
-                90,
+                79,
                 "무단출항",
                 "황달추태"
               ],
@@ -2824,32 +2707,14 @@
           "ra_id": null,
           "events": [
             {
-              "showdeeId": 862887,
-              "source": "showdee",
-              "artists": [
-                91,
-                92,
-                93,
-                "SHUDO",
-                "벙커프로덕션"
-              ],
-              "location": "클럽 빅팀",
-              "region": "hongdae",
-              "date": "2026-12-11",
-              "startTime": "2026-12-11T18:30:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/DfrU44KI-EY/",
-              "entry": "현장 예매",
-              "imgSrc": null
-            },
-            {
               "showdeeId": 862927,
               "source": "showdee",
               "artists": [
-                94,
-                95,
-                96,
-                97,
-                98,
+                80,
+                81,
+                82,
+                83,
+                84,
                 "SHUDO"
               ],
               "location": "클럽 빅팀",
@@ -2864,10 +2729,10 @@
               "showdeeId": 862936,
               "source": "showdee",
               "artists": [
-                99,
-                100,
+                85,
+                86,
                 "사생악단",
-                101
+                87
               ],
               "location": "클럽 빅팀",
               "region": "hongdae",
@@ -2881,7 +2746,7 @@
               "showdeeId": 862971,
               "source": "showdee",
               "artists": [
-                102,
+                88,
                 "키티문",
                 "콘트레잘리",
                 "더맨즈"
@@ -2898,9 +2763,9 @@
               "showdeeId": 863008,
               "source": "showdee",
               "artists": [
-                103,
-                104,
-                105,
+                89,
+                90,
+                91,
                 "동굴벽화"
               ],
               "location": "클럽 빅팀",
@@ -2915,8 +2780,8 @@
               "showdeeId": 863069,
               "source": "showdee",
               "artists": [
-                33,
-                106,
+                31,
+                92,
                 "Sacred Fleramo"
               ],
               "location": "클럽 빅팀",
@@ -2981,8 +2846,8 @@
               "showdeeId": 862995,
               "source": "showdee",
               "artists": [
-                87,
-                107,
+                76,
+                93,
                 "매듭"
               ],
               "location": "대구 꼬뮨",
@@ -3675,23 +3540,6 @@
           "ra_id": 106806,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T05:00:00.000",
-              "eventUrl": "https://ra.co/events/2595202",
-              "title": "PARISH INVITES: Haumea (NL) ꧁The Second Ritual꧂",
-              "location": "Faust",
-              "artists": [
-                "Haumea",
-                "NUSNOOM",
-                "Haeterna",
-                "JAEHAN (2)",
-                "Acidwork"
-              ],
-              "source": "ra",
-              "ra_id": 106806
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
               "endTime": "2026-12-13T06:00:00.000",
@@ -3769,7 +3617,7 @@
               "artists": [
                 "Stann Lumo",
                 "Kim Bo Yeon",
-                "ROS3",
+                "Peace Keeper",
                 "Suman",
                 "Marcus L"
               ],
@@ -3996,7 +3844,7 @@
                 "18:00"
               ],
               "artists": [
-                108
+                94
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308018",
               "ticketUrls": [
@@ -4017,7 +3865,7 @@
                 "18:00"
               ],
               "artists": [
-                108
+                94
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308018",
               "ticketUrls": [
@@ -4038,7 +3886,7 @@
                 "17:00"
               ],
               "artists": [
-                108
+                94
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308018",
               "ticketUrls": [
@@ -4236,7 +4084,7 @@
               ],
               "artists": [
                 "여민환",
-                109
+                95
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307170",
               "ticketUrls": [
@@ -4255,8 +4103,8 @@
               "showdeeId": 862926,
               "source": "showdee",
               "artists": [
-                110,
-                111
+                96,
+                97
               ],
               "location": "공상온도",
               "region": "hongdae",
@@ -4270,7 +4118,7 @@
               "showdeeId": 862979,
               "source": "showdee",
               "artists": [
-                112,
+                98,
                 "코스모너트"
               ],
               "location": "공상온도",
@@ -4285,7 +4133,7 @@
               "showdeeId": 863081,
               "source": "showdee",
               "artists": [
-                113
+                99
               ],
               "location": "공상온도",
               "region": "hongdae",
@@ -4411,7 +4259,7 @@
               "showdeeId": 862941,
               "source": "showdee",
               "artists": [
-                114
+                100
               ],
               "location": "고요의 방",
               "region": "hongdae",
@@ -4474,10 +4322,10 @@
               "showdeeId": 862929,
               "source": "showdee",
               "artists": [
-                115,
-                116,
-                87,
-                117,
+                101,
+                102,
+                76,
+                103,
                 "Ilker Aydin"
               ],
               "location": "대전 그린빈버찌라이브하우스",
@@ -4572,8 +4420,8 @@
               ],
               "artists": [
                 "김현민",
-                118,
-                119
+                104,
+                105
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307800",
               "ticketUrls": [
@@ -4600,7 +4448,7 @@
                 "17:00"
               ],
               "artists": [
-                111
+                97
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307733",
               "ticketUrls": [
@@ -4702,27 +4550,6 @@
             },
             {
               "source": "kopis",
-              "kopisId": "PF305018",
-              "kopisFacilityId": "FC002033",
-              "kopisStageId": "FC002033-01",
-              "title": "최정철 연말콘서트, EPIC: A Night to Remember",
-              "location": "구름아래소극장 (구름아래소극장)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                "최정철"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305018",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015745"
-              ],
-              "entry": "VIP석 119,000원, S석 109,000원",
-              "stage": "구름아래소극장"
-            },
-            {
-              "source": "kopis",
               "kopisId": "PF307827",
               "kopisFacilityId": "FC002033",
               "kopisStageId": "FC002033-01",
@@ -4767,7 +4594,7 @@
               "showdeeId": 863014,
               "source": "showdee",
               "artists": [
-                120
+                106
               ],
               "location": "구름아래소극장",
               "region": "hongdae",
@@ -4879,7 +4706,7 @@
               ],
               "artists": [
                 "여민환",
-                109
+                95
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307104",
               "ticketUrls": [
@@ -5163,10 +4990,10 @@
                 "18:00"
               ],
               "artists": [
-                121,
-                122,
-                123,
-                73
+                107,
+                108,
+                109,
+                65
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306901",
               "ticketUrls": [
@@ -5185,10 +5012,10 @@
               "showdeeId": 862948,
               "source": "showdee",
               "artists": [
-                124,
-                125,
+                110,
+                111,
                 "서브마린블루",
-                126
+                112
               ],
               "location": "문래동 후케즈",
               "region": null,
@@ -5314,10 +5141,10 @@
               "showdeeId": 862913,
               "source": "showdee",
               "artists": [
-                127,
-                128,
-                129,
-                130
+                113,
+                114,
+                115,
+                116
               ],
               "location": "인천 맥주 호랑이",
               "region": null,
@@ -5444,9 +5271,9 @@
               "showdeeId": 862986,
               "source": "showdee",
               "artists": [
-                131,
-                132,
-                133,
+                117,
+                118,
+                119,
                 "루즌도어즈"
               ],
               "location": "인피니티클럽",
@@ -5525,9 +5352,9 @@
               "showdeeId": 862955,
               "source": "showdee",
               "artists": [
-                134,
-                135,
-                136,
+                120,
+                121,
+                122,
                 "점과선",
                 "임가영",
                 "나랑"
@@ -5608,17 +5435,6 @@
           "naverMaps": "https://map.naver.com/p/entry/place/19882507",
           "ra_id": 105806,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2605661",
-              "title": "360Sounds 21st Anniversary @360sounds",
-              "location": "J.J. Mahoney's Bar",
-              "artists": [],
-              "source": "ra",
-              "ra_id": 105806
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
@@ -5727,7 +5543,7 @@
               ],
               "artists": [
                 "김지민",
-                137
+                123
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304980",
               "ticketUrls": [
@@ -5746,9 +5562,9 @@
               "showdeeId": 862942,
               "source": "showdee",
               "artists": [
-                87,
-                138,
-                139,
+                76,
+                124,
+                125,
                 "기오 더 기간티아"
               ],
               "location": "대구 제임스레코드 소리정원",
@@ -5951,7 +5767,7 @@
                 "19:30"
               ],
               "artists": [
-                140,
+                126,
                 "김수아",
                 "박예승",
                 "박진서",
@@ -5979,7 +5795,7 @@
                 "18:00"
               ],
               "artists": [
-                140,
+                126,
                 "김수아",
                 "박예승",
                 "박진서",
@@ -6006,7 +5822,7 @@
                 "16:00"
               ],
               "artists": [
-                140,
+                126,
                 "김수아",
                 "박예승",
                 "박진서",
@@ -6046,24 +5862,10 @@
           "ra_id": null,
           "events": [
             {
-              "showdeeId": 862888,
-              "source": "showdee",
-              "artists": [
-                "죽은깨트리오"
-              ],
-              "location": "제비다방",
-              "region": "hongdae",
-              "date": "2026-12-11",
-              "startTime": "2026-12-11T20:00:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/DgoY6dSPq1v/",
-              "entry": "무료입장 자율페이",
-              "imgSrc": null
-            },
-            {
               "showdeeId": 862924,
               "source": "showdee",
               "artists": [
-                141
+                127
               ],
               "location": "제비다방",
               "region": "hongdae",
@@ -6207,24 +6009,10 @@
           "ra_id": null,
           "events": [
             {
-              "showdeeId": 862892,
-              "source": "showdee",
-              "artists": [
-                142
-              ],
-              "location": "KT&G 상상마당 부산",
-              "region": null,
-              "date": "2026-12-11",
-              "startTime": "2026-12-11T19:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214324",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
               "showdeeId": 862906,
               "source": "showdee",
               "artists": [
-                143
+                128
               ],
               "location": "KT&G 상상마당 부산",
               "region": null,
@@ -6238,7 +6026,7 @@
               "showdeeId": 862973,
               "source": "showdee",
               "artists": [
-                144
+                129
               ],
               "location": "KT&G 상상마당 부산",
               "region": null,
@@ -6252,10 +6040,10 @@
               "showdeeId": 863035,
               "source": "showdee",
               "artists": [
-                145,
-                83,
-                146,
-                147
+                130,
+                75,
+                131,
+                132
               ],
               "location": "KT&G 상상마당 부산",
               "region": null,
@@ -6304,27 +6092,13 @@
           "ra_id": null,
           "events": [
             {
-              "showdeeId": 862891,
-              "source": "showdee",
-              "artists": [
-                148
-              ],
-              "location": "KT&G 상상마당 홍대",
-              "region": "hongdae",
-              "date": "2026-12-11",
-              "startTime": "2026-12-11T20:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214331",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
               "showdeeId": 862967,
               "source": "showdee",
               "artists": [
-                149,
-                143,
-                150,
-                151
+                133,
+                128,
+                134,
+                135
               ],
               "location": "KT&G 상상마당 홍대",
               "region": "hongdae",
@@ -6338,7 +6112,7 @@
               "showdeeId": 862991,
               "source": "showdee",
               "artists": [
-                152
+                136
               ],
               "location": "KT&G 상상마당 홍대",
               "region": "hongdae",
@@ -6366,27 +6140,13 @@
               "showdeeId": 863029,
               "source": "showdee",
               "artists": [
-                153
+                137
               ],
               "location": "KT&G 상상마당 홍대",
               "region": "hongdae",
               "date": "2026-12-24",
               "startTime": "2026-12-24T20:00:00.000+09:00",
               "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214464",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 863059,
-              "source": "showdee",
-              "artists": [
-                "이고도"
-              ],
-              "location": "KT&G 상상마당 홍대",
-              "region": "hongdae",
-              "date": "2026-12-26",
-              "startTime": "2026-12-26T18:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214412",
               "entry": "예매 링크",
               "imgSrc": null
             },
@@ -6408,7 +6168,7 @@
               "showdeeId": 863085,
               "source": "showdee",
               "artists": [
-                154
+                138
               ],
               "location": "KT&G 상상마당 홍대",
               "region": "hongdae",
@@ -6422,7 +6182,7 @@
               "showdeeId": 863088,
               "source": "showdee",
               "artists": [
-                154
+                138
               ],
               "location": "KT&G 상상마당 홍대",
               "region": "hongdae",
@@ -6436,7 +6196,7 @@
               "showdeeId": 863092,
               "source": "showdee",
               "artists": [
-                155
+                139
               ],
               "location": "KT&G 상상마당 홍대",
               "region": "hongdae",
@@ -6843,26 +6603,7 @@
           "googleMaps": "https://maps.google.com/?cid=16383130378110450541",
           "naverMaps": "https://map.naver.com/p/entry/place/1215598695",
           "ra_id": null,
-          "events": [
-            {
-              "showdeeId": 862898,
-              "source": "showdee",
-              "artists": [
-                "구릉열차",
-                "Motomu Miura",
-                "VOQ",
-                "Kill me elk",
-                "pAdma with Jin & Tsumuraya"
-              ],
-              "location": "공중캠프",
-              "region": "hongdae",
-              "date": "2026-12-11",
-              "startTime": "2026-12-11T20:00:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/DghPMkimFkl/",
-              "entry": "예매 정보 링크",
-              "imgSrc": null
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -6922,7 +6663,7 @@
                 "17:00"
               ],
               "artists": [
-                155
+                139
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308721",
               "ticketUrls": [
@@ -6969,7 +6710,7 @@
               ],
               "artists": [
                 "김지민",
-                137
+                123
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304930",
               "ticketUrls": [
@@ -7229,7 +6970,7 @@
               ],
               "artists": [
                 "여민환",
-                109
+                95
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307119",
               "ticketUrls": [
@@ -7316,22 +7057,6 @@
           "naverMaps": "https://map.naver.com/p/entry/place/1008218783",
           "ra_id": 140937,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T22:00:00.000",
-              "endTime": "2026-12-12T05:00:00.000",
-              "eventUrl": "https://ra.co/events/2599306",
-              "title": "Tommy Pickles (Faciendo / UK)",
-              "location": "Modeci",
-              "artists": [
-                "Kyuchan",
-                "chani",
-                "Yoel",
-                ".2ndfloor"
-              ],
-              "source": "ra",
-              "ra_id": 140937
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T22:00:00.000",
@@ -7432,7 +7157,7 @@
               "showdeeId": 862965,
               "source": "showdee",
               "artists": [
-                156
+                140
               ],
               "location": "엠피엠지 2층 LOUNGE M.",
               "region": "hongdae",
@@ -7655,7 +7380,7 @@
               "showdeeId": 863064,
               "source": "showdee",
               "artists": [
-                127,
+                113,
                 "여섯개의달"
               ],
               "location": "몬스터펍",
@@ -7758,7 +7483,7 @@
               "showdeeId": 862911,
               "source": "showdee",
               "artists": [
-                157,
+                141,
                 "바보"
               ],
               "location": "모래내극락",
@@ -7773,8 +7498,8 @@
               "showdeeId": 862940,
               "source": "showdee",
               "artists": [
-                158,
-                159,
+                142,
+                143,
                 "마이바이"
               ],
               "location": "모래내극락",
@@ -8130,28 +7855,6 @@
             },
             {
               "source": "kopis",
-              "kopisId": "PF301636",
-              "kopisFacilityId": "FC002949",
-              "kopisStageId": "FC002949-01",
-              "title": "Jane Remover: Live Exhibit in Seoul",
-              "location": "무신사 개러지 (구. 왓챠홀) (무신사 개러지 (구. 왓챠홀) )",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "제인 리무버"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF301636",
-              "ticketUrls": [
-                "https://ticket.29cm.co.kr/catalog/4209721",
-                "https://ticket.yes24.com/Perf/60113"
-              ],
-              "entry": "전석 99,000원",
-              "stage": "무신사 개러지 (구. 왓챠홀)"
-            },
-            {
-              "source": "kopis",
               "kopisId": "PF301059",
               "kopisFacilityId": "FC002949",
               "kopisStageId": "FC002949-01",
@@ -8260,7 +7963,7 @@
               "showdeeId": 863024,
               "source": "showdee",
               "artists": [
-                160
+                144
               ],
               "location": "무신사 개러지",
               "region": "hongdae",
@@ -8274,7 +7977,7 @@
               "showdeeId": 863038,
               "source": "showdee",
               "artists": [
-                160
+                144
               ],
               "location": "무신사 개러지",
               "region": "hongdae",
@@ -8693,20 +8396,6 @@
           "naverMaps": "https://map.naver.com/p/entry/place/1366856505",
           "ra_id": 227077,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T20:00:00.000",
-              "endTime": "2026-12-12T04:00:00.000",
-              "eventUrl": "https://ra.co/events/2605817",
-              "title": "Nue with Raputji",
-              "location": "Nué Seoul",
-              "artists": [
-                "aso (1)",
-                "Sunday Lee"
-              ],
-              "source": "ra",
-              "ra_id": 227077
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T22:00:00.000",
@@ -9143,9 +8832,9 @@
               "showdeeId": 862903,
               "source": "showdee",
               "artists": [
-                161,
-                162,
-                151
+                145,
+                146,
+                135
               ],
               "location": "부산 오방가르드",
               "region": "hongdae",
@@ -9159,7 +8848,7 @@
               "showdeeId": 863084,
               "source": "showdee",
               "artists": [
-                163
+                147
               ],
               "location": "부산 오방가르드",
               "region": "hongdae",
@@ -9193,22 +8882,6 @@
           "naverMaps": "https://map.naver.com/p/entry/place/1670538107",
           "ra_id": 194402,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T05:00:00.000",
-              "eventUrl": "https://ra.co/events/2602277",
-              "title": "Passar_Paper Seoul",
-              "location": "Paper",
-              "artists": [
-                "Justruud",
-                "RTRP",
-                "Oviduct",
-                "Cozyhoon"
-              ],
-              "source": "ra",
-              "ra_id": 194402
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
@@ -9673,16 +9346,16 @@
                 "21:00"
               ],
               "artists": [
-                164,
+                148,
                 "양승연",
                 "신유동",
-                165,
+                149,
                 "안정준",
                 "이승민",
                 "최준영",
-                166,
-                167,
-                168,
+                150,
+                151,
+                152,
                 "페이퍼뷰"
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308448",
@@ -9733,13 +9406,20 @@
                 "강산터",
                 "김민수",
                 "남건욱",
-                "남유식"
+                "남유식",
+                153
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307885",
               "ticketUrls": [
                 "https://ticket.melon.com/performance/index.htm?prodId=214377"
               ],
               "entry": "현장판매 66,000원, 사전예약 55,000원",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214377"
+                }
+              ],
               "stage": "프리즘홀 (프리즘플러스)"
             },
             {
@@ -10017,7 +9697,7 @@
               "source": "showdee",
               "artists": [
                 "거니앤건즈",
-                169,
+                154,
                 "돌격! 밤꽃부대",
                 "hill"
               ],
@@ -10033,8 +9713,8 @@
               "showdeeId": 862956,
               "source": "showdee",
               "artists": [
-                170,
-                171
+                155,
+                156
               ],
               "location": "록집",
               "region": "hongdae",
@@ -10049,7 +9729,7 @@
               "source": "showdee",
               "artists": [
                 "벤더씨",
-                172
+                157
               ],
               "location": "록집",
               "region": "hongdae",
@@ -10186,6 +9866,25 @@
           "events": [
             {
               "source": "kopis",
+              "kopisId": "PF308757",
+              "kopisFacilityId": "FC000073",
+              "kopisStageId": "FC000073-01",
+              "title": "롤링32주년 기념공연, Hi-Fi Un!corn LIVE: TURN THE PAGE",
+              "location": "롤링홀 (롤링홀)",
+              "date": "2027-01-10",
+              "showingTimes": [
+                "17:00"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308757",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214473"
+              ],
+              "entry": "스탠딩 99,000원",
+              "stage": "롤링홀"
+            },
+            {
+              "source": "kopis",
               "kopisId": "PF308568",
               "kopisFacilityId": "FC000073",
               "kopisStageId": "FC000073-01",
@@ -10198,9 +9897,9 @@
               "artists": [
                 "구현우",
                 "민태준",
-                25,
+                23,
                 "윤병준",
-                173
+                158
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308568",
               "ticketUrls": [
@@ -10251,7 +9950,7 @@
                 "김병규",
                 "김영석",
                 "김지성",
-                61
+                53
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307702",
               "ticketUrls": [
@@ -10300,8 +9999,8 @@
                 "17:00"
               ],
               "artists": [
-                146,
-                174,
+                131,
+                159,
                 "양동훈",
                 "한효빈",
                 "이동민",
@@ -10353,7 +10052,7 @@
                 "18:00"
               ],
               "artists": [
-                175
+                160
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306028",
               "ticketUrls": [
@@ -10366,27 +10065,6 @@
                   "url": "https://ticket.melon.com/performance/index.htm?prodId=214229"
                 }
               ],
-              "stage": "롤링홀"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF305243",
-              "kopisFacilityId": "FC000073",
-              "kopisStageId": "FC000073-01",
-              "title": "박학기 콘서트: 계절학기",
-              "location": "롤링홀 (롤링홀)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "박학기"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305243",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015676"
-              ],
-              "entry": "전석 88,000원",
               "stage": "롤링홀"
             },
             {
@@ -10472,7 +10150,7 @@
               "showdeeId": 863099,
               "source": "showdee",
               "artists": [
-                176
+                161
               ],
               "location": "롤링홀",
               "region": "hongdae",
@@ -10525,9 +10203,9 @@
               "showdeeId": 863002,
               "source": "showdee",
               "artists": [
-                135,
-                177,
-                178
+                121,
+                162,
+                163
               ],
               "location": "울산 로얄앵커",
               "region": null,
@@ -10635,43 +10313,11 @@
               "stage": "생기 스튜디오"
             },
             {
-              "showdeeId": 862886,
-              "source": "showdee",
-              "artists": [
-                179,
-                180,
-                "오티스림"
-              ],
-              "location": "생기 스튜디오",
-              "region": "hongdae",
-              "date": "2026-12-11",
-              "startTime": "2026-12-11T20:00:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/Df1e_p7sC4Q/",
-              "entry": "예매 정보 링크",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 862943,
-              "source": "showdee",
-              "artists": [
-                181,
-                182,
-                "이상온실"
-              ],
-              "location": "생기 스튜디오",
-              "region": "hongdae",
-              "date": "2026-12-13",
-              "startTime": "2026-12-13T19:00:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/DgWdsdhEuXM/",
-              "entry": "예매 정보 링크",
-              "imgSrc": null
-            },
-            {
               "showdeeId": 863073,
               "source": "showdee",
               "artists": [
-                183,
-                184,
+                164,
+                165,
                 "라티오프"
               ],
               "location": "생기 스튜디오",
@@ -10720,7 +10366,7 @@
                 "18:00"
               ],
               "artists": [
-                185
+                166
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306649",
               "ticketUrls": [
@@ -10806,44 +10452,6 @@
           "naverMaps": "https://map.naver.com/p/entry/place/1195670464",
           "ra_id": 204286,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-07T20:00:00.000",
-              "endTime": "2026-12-13T03:00:00.000",
-              "eventUrl": "https://ra.co/events/2602209",
-              "title": "7 Dec - 13 Dec",
-              "location": "Stoked&stoned",
-              "artists": [
-                "Jucid",
-                "Sebibadboy",
-                "Mignon (2)",
-                "Justruud",
-                "Nolove",
-                "Dakim",
-                "Doyeon",
-                "bumv",
-                "Youngseok",
-                "Daul",
-                "NO.LINK"
-              ],
-              "source": "ra",
-              "ra_id": 204286
-            },
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T20:00:00.000",
-              "endTime": "2026-12-12T04:00:00.000",
-              "eventUrl": "https://ra.co/events/2602211",
-              "title": "Friday Stoked&stoned",
-              "location": "Stoked&stoned",
-              "artists": [
-                "Nolove",
-                "Doyeon",
-                "bumv"
-              ],
-              "source": "ra",
-              "ra_id": 204286
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-07T20:00:00.000",
@@ -10978,27 +10586,6 @@
             },
             {
               "source": "kopis",
-              "kopisId": "PF307728",
-              "kopisFacilityId": "FC002040",
-              "kopisStageId": "FC002040-01",
-              "title": "이동현 단독콘서트: 내가 이렇게 너에게 약해",
-              "location": "살롱 문보우 (살롱 문보우)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                186
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307728",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214401"
-              ],
-              "entry": "전석 55,000원",
-              "stage": "살롱 문보우"
-            },
-            {
-              "source": "kopis",
               "kopisId": "PF306228",
               "kopisFacilityId": "FC002040",
               "kopisStageId": "FC002040-01",
@@ -11022,7 +10609,7 @@
               "showdeeId": 862933,
               "source": "showdee",
               "artists": [
-                187
+                167
               ],
               "location": "살롱문보우",
               "region": "hongdae",
@@ -11078,22 +10665,7 @@
           "googleMaps": "https://maps.google.com/?cid=3096568105808171115",
           "naverMaps": "https://map.naver.com/p/entry/place/1904646029",
           "ra_id": 207587,
-          "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T22:00:00.000",
-              "endTime": "2026-12-12T04:00:00.000",
-              "eventUrl": "https://ra.co/events/2606748",
-              "title": "Friday SANBU",
-              "location": "Sanbu",
-              "artists": [
-                "Kyper",
-                "Jisang"
-              ],
-              "source": "ra",
-              "ra_id": 207587
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -11182,10 +10754,10 @@
               "showdeeId": 862914,
               "source": "showdee",
               "artists": [
-                188,
-                189,
-                132,
-                190,
+                168,
+                169,
+                118,
+                170,
                 "은하",
                 "Glassbirl"
               ],
@@ -11434,22 +11006,6 @@
           "ra_id": 195346,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T05:00:00.000",
-              "eventUrl": "https://ra.co/events/2602282",
-              "title": "Davotab Records Label Night_Shelter Seoul",
-              "location": "Shelter",
-              "artists": [
-                "voidrover",
-                "PIERRE BLANCHE",
-                "Bagagee Viphex13",
-                "Honn"
-              ],
-              "source": "ra",
-              "ra_id": 195346
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
               "endTime": "2026-12-13T05:00:00.000",
@@ -11494,7 +11050,7 @@
               "showdeeId": 863100,
               "source": "showdee",
               "artists": [
-                191
+                171
               ],
               "location": "NOL 씨어터 합정 동양생명홀",
               "region": null,
@@ -11508,7 +11064,7 @@
               "showdeeId": 863101,
               "source": "showdee",
               "artists": [
-                191
+                171
               ],
               "location": "NOL 씨어터 합정 동양생명홀",
               "region": null,
@@ -11753,7 +11309,7 @@
                 "박승현",
                 "오제경",
                 "주영준",
-                192
+                172
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307634",
               "ticketUrls": [
@@ -11987,7 +11543,7 @@
               ],
               "artists": [
                 "황인경",
-                193
+                173
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307332",
               "ticketUrls": [
@@ -12006,8 +11562,8 @@
               "showdeeId": 862968,
               "source": "showdee",
               "artists": [
-                194,
-                195
+                174,
+                175
               ],
               "location": "스트레인지 프룻",
               "region": "hongdae",
@@ -12036,10 +11592,10 @@
               "showdeeId": 862999,
               "source": "showdee",
               "artists": [
-                145,
-                196,
-                197,
-                198
+                130,
+                176,
+                177,
+                178
               ],
               "location": "스트레인지 프룻",
               "region": "hongdae",
@@ -12143,7 +11699,7 @@
               "showdeeId": 862978,
               "source": "showdee",
               "artists": [
-                199
+                179
               ],
               "location": "재미공작소",
               "region": "hongdae",
@@ -12265,20 +11821,6 @@
           "naverMaps": "https://map.naver.com/p/entry/place/1421929019",
           "ra_id": 244076,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2605653",
-              "title": "CLUB NIGHT",
-              "location": "TCC Seoul",
-              "artists": [
-                "DARIMI TABLE",
-                "Jetset Trash"
-              ],
-              "source": "ra",
-              "ra_id": 244076
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
@@ -12538,17 +12080,6 @@
           ],
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2605629",
-              "title": "MEDIA GUERRILLA WITH STAREX",
-              "location": "The Henz Club",
-              "artists": [],
-              "source": "ra",
-              "ra_id": 128746
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
               "endTime": "2026-12-13T06:00:00.000",
@@ -12598,7 +12129,7 @@
               ],
               "artists": [
                 "김지민",
-                137
+                123
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304949",
               "ticketUrls": [
@@ -12719,7 +12250,7 @@
                 "19:00"
               ],
               "artists": [
-                200
+                180
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308577",
               "ticketUrls": [
@@ -12746,7 +12277,7 @@
                 "19:00"
               ],
               "artists": [
-                201
+                181
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308454",
               "ticketUrls": [
@@ -12773,9 +12304,9 @@
                 "16:00"
               ],
               "artists": [
-                202,
-                28,
-                203
+                182,
+                26,
+                183
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307912",
               "ticketUrls": [
@@ -12804,7 +12335,7 @@
               "artists": [
                 "황동규",
                 "박설빈",
-                204
+                184
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307905",
               "ticketUrls": [
@@ -12863,7 +12394,7 @@
                 "정환규",
                 "서민광",
                 "박상규",
-                205
+                185
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307326",
               "ticketUrls": [
@@ -13246,7 +12777,7 @@
               ],
               "artists": [
                 "서석우",
-                206
+                186
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308668",
               "ticketUrls": [
@@ -13274,7 +12805,7 @@
               ],
               "artists": [
                 "오한철",
-                207
+                187
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308203",
               "ticketUrls": [
@@ -13301,7 +12832,7 @@
                 "18:00"
               ],
               "artists": [
-                208
+                188
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307813",
               "ticketUrls": [
@@ -13328,7 +12859,7 @@
                 "20:00"
               ],
               "artists": [
-                209
+                189
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307419",
               "ticketUrls": [
@@ -13355,7 +12886,7 @@
                 "17:00"
               ],
               "artists": [
-                209
+                189
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307419",
               "ticketUrls": [
@@ -13368,27 +12899,6 @@
                   "url": "https://ticket.melon.com/performance/index.htm?prodId=214333"
                 }
               ],
-              "stage": "Vel.R 벨르 (구. 벨로주 [홍대])"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF307328",
-              "kopisFacilityId": "FC002035",
-              "kopisStageId": "FC002035-01",
-              "title": "Vel.R 기획공연, HANZ: 화답",
-              "location": "Vel.R 벨르 (구. 벨로주 [홍대]) (Vel.R 벨르 (구. 벨로주 [홍대]))",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "김두한"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307328",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214348"
-              ],
-              "entry": "전석 55,000원",
               "stage": "Vel.R 벨르 (구. 벨로주 [홍대])"
             },
             {
@@ -13431,7 +12941,7 @@
                 "18:00"
               ],
               "artists": [
-                210
+                190
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306386",
               "ticketUrls": [
@@ -13462,7 +12972,7 @@
                 "주준규",
                 "이충희",
                 "신예찬",
-                60
+                52
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305730",
               "ticketUrls": [
@@ -13489,7 +12999,7 @@
                 "19:00"
               ],
               "artists": [
-                34
+                32
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305045",
               "ticketUrls": [
@@ -13562,7 +13072,7 @@
               "showdeeId": 862930,
               "source": "showdee",
               "artists": [
-                211
+                191
               ],
               "location": "벨로주 망원",
               "region": null,
@@ -13816,8 +13326,8 @@
               "showdeeId": 863019,
               "source": "showdee",
               "artists": [
-                157,
-                212,
+                141,
+                192,
                 "야생마"
               ],
               "location": "웨스트브릿지",
@@ -14322,7 +13832,7 @@
               ],
               "artists": [
                 "나상현",
-                213
+                193
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307202",
               "ticketUrls": [
@@ -14408,7 +13918,7 @@
                 "18:00"
               ],
               "artists": [
-                214,
+                194,
                 "이상면",
                 "한경록",
                 "이상혁",
@@ -14440,27 +13950,6 @@
                 "https://ticket.yes24.com/Perf/60839"
               ],
               "entry": "전석 99,000원",
-              "stage": "예스24 원더로크홀"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF304549",
-              "kopisFacilityId": "FC003954",
-              "kopisStageId": "FC003954-01",
-              "title": "꽃다지 콘서트 Vol.01, 정혜윤",
-              "location": "예스24 원더로크홀 (예스24 원더로크홀)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                "정혜윤"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304549",
-              "ticketUrls": [
-                "https://ticket.yes24.com/Perf/60795"
-              ],
-              "entry": "전석 50,000원",
               "stage": "예스24 원더로크홀"
             },
             {
@@ -14863,7 +14352,7 @@
               "showdeeId": 862980,
               "source": "showdee",
               "artists": [
-                215
+                195
               ],
               "location": "작은물",
               "region": "hongdae",
@@ -14898,19 +14387,6 @@
           "naverMaps": "https://map.naver.com/p/entry/place/1725686392",
           "ra_id": 196474,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T22:00:00.000",
-              "endTime": "2026-12-12T04:00:00.000",
-              "eventUrl": "https://ra.co/events/2594506",
-              "title": "Sima, VVAIN, Mean, Keemeensuh",
-              "location": "Atdge Seoul",
-              "artists": [
-                "VVAIN"
-              ],
-              "source": "ra",
-              "ra_id": 196474
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T22:00:00.000",
@@ -15099,7 +14575,7 @@
               "showdeeId": 862966,
               "source": "showdee",
               "artists": [
-                216,
+                196,
                 "Glide!"
               ],
               "location": "채널 1969",
@@ -15114,7 +14590,7 @@
               "showdeeId": 862976,
               "source": "showdee",
               "artists": [
-                150,
+                134,
                 "코가손"
               ],
               "location": "채널 1969",
@@ -15129,7 +14605,7 @@
               "showdeeId": 863027,
               "source": "showdee",
               "artists": [
-                217,
+                197,
                 "그늘춤",
                 "과카몰리"
               ],
@@ -15187,32 +14663,14 @@
               "stage": "클럽 A.O.R(All Of Rock)"
             },
             {
-              "showdeeId": 862893,
-              "source": "showdee",
-              "artists": [
-                38,
-                218,
-                219,
-                220,
-                "The VV"
-              ],
-              "location": "클럽 A.O.R",
-              "region": "hongdae",
-              "date": "2026-12-11",
-              "startTime": "2026-12-11T19:30:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/DgEup6-tkd5/",
-              "entry": "예매 정보 링크",
-              "imgSrc": null
-            },
-            {
               "showdeeId": 863030,
               "source": "showdee",
               "artists": [
-                221,
-                222,
-                223,
-                224,
-                225
+                198,
+                199,
+                200,
+                201,
+                202
               ],
               "location": "클럽 A.O.R",
               "region": "hongdae",
@@ -15261,7 +14719,7 @@
               ],
               "artists": [
                 "여민환",
-                109
+                95
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307062",
               "ticketUrls": [
@@ -15394,22 +14852,7 @@
           "googleMaps": "https://maps.google.com/?cid=15913036927945592824",
           "naverMaps": "https://map.naver.com/p/entry/place/1354473852",
           "ra_id": null,
-          "events": [
-            {
-              "showdeeId": 862899,
-              "source": "showdee",
-              "artists": [
-                226
-              ],
-              "location": "KIFF",
-              "region": null,
-              "date": "2026-12-11",
-              "startTime": "2026-12-11T20:00:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/Dgkk93zI6T2/",
-              "entry": "예매 정보 링크",
-              "imgSrc": null
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -15523,21 +14966,6 @@
           "naverMaps": "https://map.naver.com/p/entry/place/1258486747",
           "ra_id": 220595,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2595653",
-              "title": "Invites Don Chich",
-              "location": "teller",
-              "artists": [
-                "Don Chich",
-                "Young Sun",
-                "Lyumin"
-              ],
-              "source": "ra",
-              "ra_id": 220595
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
@@ -15772,24 +15200,7 @@
           "googleMaps": "https://maps.google.com/?cid=16781130234346560515",
           "naverMaps": "https://map.naver.com/p/entry/place/1069707700",
           "ra_id": 263368,
-          "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T19:00:00.000",
-              "endTime": "2026-12-12T00:00:00.000",
-              "eventUrl": "https://ra.co/events/2598853",
-              "title": "GLOW - Concrete Forest",
-              "location": "Objktt Record Bar",
-              "artists": [
-                "Minish",
-                "Dadachoe",
-                "Ginger (KR)",
-                "Zion"
-              ],
-              "source": "ra",
-              "ra_id": 263368
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -15879,8 +15290,8 @@
                 "이준오",
                 "윤철승",
                 "김윤환",
-                21,
-                227,
+                19,
+                203,
                 "스타트라인"
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307660",
@@ -15900,10 +15311,10 @@
               "showdeeId": 862912,
               "source": "showdee",
               "artists": [
-                228,
-                224,
-                229,
-                230,
+                204,
+                201,
+                205,
+                206,
                 "보이드"
               ],
               "location": "프리버드",
@@ -15918,10 +15329,10 @@
               "showdeeId": 862939,
               "source": "showdee",
               "artists": [
-                38,
-                173,
-                231,
-                62,
+                36,
+                158,
+                207,
+                54,
                 "오아"
               ],
               "location": "프리버드",
@@ -15936,8 +15347,8 @@
               "showdeeId": 862987,
               "source": "showdee",
               "artists": [
-                232,
-                233,
+                208,
+                209,
                 "Denny Frust",
                 "Metis",
                 "맹그로브",
@@ -15956,10 +15367,10 @@
               "showdeeId": 863011,
               "source": "showdee",
               "artists": [
-                16,
-                58,
-                218,
-                234,
+                14,
+                50,
+                210,
+                211,
                 "최춘목밴드",
                 "모로우"
               ],
@@ -15968,24 +15379,6 @@
               "date": "2026-12-20",
               "startTime": "2026-12-20T18:00:00.000+09:00",
               "eventUrl": "https://www.instagram.com/p/DgMeAgmChHy/",
-              "entry": "현장 예매",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 863062,
-              "source": "showdee",
-              "artists": [
-                235,
-                31,
-                123,
-                "정홍일밴드",
-                "래깅불스"
-              ],
-              "location": "프리버드",
-              "region": "hongdae",
-              "date": "2026-12-26",
-              "startTime": "2026-12-26T18:00:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/DgpaLXvvV16/",
               "entry": "현장 예매",
               "imgSrc": null
             }
@@ -16038,25 +15431,6 @@
           "ra_id": 70614,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T22:00:00.000",
-              "endTime": "2026-12-12T05:00:00.000",
-              "eventUrl": "https://ra.co/events/2576095",
-              "title": "Raw Hearts presents: PETERBLUE",
-              "location": "Cakeshop",
-              "artists": [
-                "PETERBLUE",
-                "KISEWA",
-                "bojvck",
-                "August (3)",
-                "KoiKoi",
-                "MAZE (KR)",
-                "MOHO (1)"
-              ],
-              "source": "ra",
-              "ra_id": 70614
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T22:00:00.000",
               "endTime": "2026-12-13T05:00:00.000",
@@ -16100,6 +15474,17 @@
                 "MOONICE",
                 "untitled (2)"
               ],
+              "source": "ra",
+              "ra_id": 70614
+            },
+            {
+              "date": "2026-12-24T00:00:00.000",
+              "startTime": "2026-12-24T22:00:00.000",
+              "endTime": "2026-12-25T04:00:00.000",
+              "eventUrl": "https://ra.co/events/2607489",
+              "title": "Phantom Pain: Special Edition",
+              "location": "Cakeshop",
+              "artists": [],
               "source": "ra",
               "ra_id": 70614
             },
@@ -16174,21 +15559,6 @@
           "naverMaps": "https://map.naver.com/p/entry/place/35575164",
           "ra_id": 101673,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T05:30:00.000",
-              "eventUrl": "https://ra.co/events/2591743",
-              "title": "vurtnight F-on",
-              "location": "vurt.",
-              "artists": [
-                "F-on",
-                "Jama (2)",
-                "SUNA"
-              ],
-              "source": "ra",
-              "ra_id": 101673
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
@@ -16381,23 +15751,12 @@
               "showingTimes": [
                 "19:00"
               ],
-              "artists": [
-                "우드",
-                "오렌지섬",
-                230,
-                "미스치퍼스"
-              ],
+              "artists": [],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307653",
               "ticketUrls": [
                 "https://ticket.melon.com/performance/index.htm?prodId=214413"
               ],
               "entry": "스탠딩(예매가) 30,000원, 스탠딩(현매가) 33,000원",
-              "additionalSources": [
-                {
-                  "source": "showdee",
-                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214413"
-                }
-              ],
               "stage": "우무지"
             },
             {
@@ -16412,7 +15771,7 @@
                 "19:30"
               ],
               "artists": [
-                236
+                212
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307182",
               "ticketUrls": [
@@ -16425,25 +15784,6 @@
                   "url": "https://ticket.melon.com/performance/index.htm?prodId=214355"
                 }
               ],
-              "stage": "우무지"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF307039",
-              "kopisFacilityId": "FC004500",
-              "kopisStageId": "FC004500-01",
-              "title": "1415 단독 공연: ROOM TO BLOOM",
-              "location": "우무지 (우무지)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307039",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214351"
-              ],
-              "entry": "전석 77,000원",
               "stage": "우무지"
             }
           ]
@@ -16632,21 +15972,6 @@
           "naverMaps": "https://map.naver.com/p/entry/place/2074498239",
           "ra_id": 262068,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:59:00.000",
-              "endTime": "2026-12-12T07:00:00.000",
-              "eventUrl": "https://ra.co/events/2600525",
-              "title": "Hertz 헤르츠: *Posture Club* with Samuel Jabba (Follow Your Mind, CO)",
-              "location": "Hertz",
-              "artists": [
-                "Samuel Jabba",
-                "Hansy",
-                "Jesse You"
-              ],
-              "source": "ra",
-              "ra_id": 262068
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:59:00.000",
@@ -16838,21 +16163,6 @@
           "ra_id": 133352,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T05:00:00.000",
-              "eventUrl": "https://ra.co/events/2596558",
-              "title": "Volnost Night",
-              "location": "Volnost",
-              "artists": [
-                "Ininin",
-                "E3",
-                "odkis"
-              ],
-              "source": "ra",
-              "ra_id": 133352
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
               "endTime": "2026-12-13T06:00:00.000",
@@ -16993,17 +16303,6 @@
           "ra_id": 257133,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2605643",
-              "title": "RUSSELL ATHLETIC POP-UP After Party",
-              "location": "Rosso",
-              "artists": [],
-              "source": "ra",
-              "ra_id": 257133
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
               "endTime": "2026-12-13T06:00:00.000",
@@ -17097,19 +16396,6 @@
           "ra_id": 268468,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T19:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2605597",
-              "title": "CUL SEC",
-              "location": "Cul Sec",
-              "artists": [
-                "Closet Yi"
-              ],
-              "source": "ra",
-              "ra_id": 268468
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T19:00:00.000",
               "endTime": "2026-12-13T23:00:00.000",
@@ -17159,17 +16445,6 @@
           "ra_id": 257968,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T21:00:00.000",
-              "endTime": "2026-12-12T01:00:00.000",
-              "eventUrl": "https://ra.co/events/2605603",
-              "title": "BAR PIMENT",
-              "location": "Bar Piment",
-              "artists": [],
-              "source": "ra",
-              "ra_id": 257968
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T21:00:00.000",
               "endTime": "2026-12-13T01:00:00.000",
@@ -17204,17 +16479,6 @@
           "kakaoMaps": "http://place.map.kakao.com/1413392414",
           "ra_id": 218481,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T22:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2605634",
-              "title": "TIMES",
-              "location": "Times",
-              "artists": [],
-              "source": "ra",
-              "ra_id": 218481
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T22:00:00.000",
@@ -17252,22 +16516,6 @@
           "ra_id": 242471,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T07:00:00.000",
-              "eventUrl": "https://ra.co/events/2602794",
-              "title": "HARD TECHNO SPECIAL INVITE: KAAI",
-              "location": "Luka",
-              "artists": [
-                "PONGPONG",
-                "D.E.F",
-                "KAAI",
-                "Rivako"
-              ],
-              "source": "ra",
-              "ra_id": 242471
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
               "endTime": "2026-12-13T06:00:00.000",
@@ -17296,6 +16544,23 @@
                 "Kataploks",
                 "Casepeat",
                 "Scalar"
+              ],
+              "source": "ra",
+              "ra_id": 242471
+            },
+            {
+              "date": "2026-12-25T00:00:00.000",
+              "startTime": "2026-12-25T21:00:00.000",
+              "endTime": "2026-12-26T06:00:00.000",
+              "eventUrl": "https://ra.co/events/2607528",
+              "title": "UNCHAINED XMAS RAVE: CHRISTMAS IN THE CAGE W/ Moji",
+              "location": "Luka",
+              "artists": [
+                "Moji",
+                "VERSION 34",
+                "PONGPONG",
+                "D.E.F",
+                "Rivako"
               ],
               "source": "ra",
               "ra_id": 242471
@@ -17392,17 +16657,6 @@
           "googleMaps": "https://maps.app.goo.gl/6JKbzBmdsZjViK9cA",
           "ra_id": 268137,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2605609",
-              "title": "Evening",
-              "location": "Evening",
-              "artists": [],
-              "source": "ra",
-              "ra_id": 268137
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T21:00:00.000",
@@ -17580,20 +16834,6 @@
           "kakaoMaps": "http://place.map.kakao.com/1974912405",
           "ra_id": 177268,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T18:00:00.000",
-              "endTime": "2026-12-12T03:00:00.000",
-              "eventUrl": "https://ra.co/events/2605761",
-              "title": "The Social Club with Special Guest DJ KEN from Ulaanbaatar",
-              "location": "Casa Corona Seoul",
-              "artists": [
-                "Pingpong (KR)",
-                "Better"
-              ],
-              "source": "ra",
-              "ra_id": 177268
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T18:00:00.000",
@@ -17847,7 +17087,22 @@
           "kakaoMaps": "http://place.map.kakao.com/26825771",
           "googleMaps": "https://maps.google.com/?cid=11213427731252273279&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQABgEIAA",
           "naverMaps": "https://naver.me/G0DXWlzL",
-          "events": []
+          "events": [
+            {
+              "showdeeId": 863044,
+              "source": "showdee",
+              "artists": [
+                213
+              ],
+              "location": "사운드시티 라이브홀",
+              "region": null,
+              "date": "2026-12-25",
+              "startTime": "2026-12-25T18:00:00.000+09:00",
+              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214493",
+              "entry": "예매 링크",
+              "imgSrc": null
+            }
+          ]
         }
       },
       {
@@ -18292,20 +17547,6 @@
           "ra_id": 202409,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T21:00:00.000",
-              "endTime": "2026-12-12T04:00:00.000",
-              "eventUrl": "https://ra.co/events/2605639",
-              "title": "CARNE BOLLENTE X TOPOLOGIE",
-              "location": "Kockiri",
-              "artists": [
-                "range vak",
-                "DSKE"
-              ],
-              "source": "ra",
-              "ra_id": 202409
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T21:00:00.000",
               "endTime": "2026-12-13T05:00:00.000",
@@ -18385,28 +17626,6 @@
           "naverMaps": "https://naver.me/F1rYAsuN",
           "ra_id": 286387,
           "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF304150",
-              "kopisFacilityId": "FC003893",
-              "kopisStageId": "FC003893-01",
-              "title": "SAEM: Chapter of love",
-              "location": "BRST STUDIO (공연장(B1))",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "17:00",
-                "20:00"
-              ],
-              "artists": [
-                "정한샘"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304150",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015238"
-              ],
-              "entry": "R석 69,000원, S석 49,000원",
-              "stage": "공연장(B1)"
-            },
             {
               "source": "kopis",
               "kopisId": "PF304150",
@@ -18926,21 +18145,6 @@
           "ra_id": 220279,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T07:00:00.000",
-              "eventUrl": "https://ra.co/events/2596698",
-              "title": "Ring invites Onur Özer",
-              "location": "Ring",
-              "artists": [
-                "Hakim.",
-                "Onur Özer",
-                "Mihak"
-              ],
-              "source": "ra",
-              "ra_id": 220279
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
               "endTime": "2026-12-13T07:00:00.000",
@@ -19142,19 +18346,6 @@
           "ra_id": 241823,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2605646",
-              "title": "FREE & EASY",
-              "location": "Lowkey Seoul",
-              "artists": [
-                "Jamflat"
-              ],
-              "source": "ra",
-              "ra_id": 241823
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
               "endTime": "2026-12-13T06:00:00.000",
@@ -19233,8 +18424,8 @@
               "showdeeId": 862922,
               "source": "showdee",
               "artists": [
-                237,
-                238
+                214,
+                215
               ],
               "location": "전조",
               "region": null,
@@ -19600,19 +18791,6 @@
           "ra_id": 272983,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2605671",
-              "title": "FFF",
-              "location": "FFF",
-              "artists": [
-                "DJ Jinwook"
-              ],
-              "source": "ra",
-              "ra_id": 272983
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
               "endTime": "2026-12-13T06:00:00.000",
@@ -19850,21 +19028,6 @@
           "ra_id": 272985,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2605649",
-              "title": "PUBLIC",
-              "location": "Public Seoul",
-              "artists": [
-                "Bolm",
-                "MORAE",
-                "DAEGARI"
-              ],
-              "source": "ra",
-              "ra_id": 272985
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T22:00:00.000",
               "endTime": "2026-12-13T05:30:00.000",
@@ -20002,10 +19165,10 @@
               "showdeeId": 862954,
               "source": "showdee",
               "artists": [
-                239,
-                240,
-                241,
-                242
+                216,
+                217,
+                218,
+                219
               ],
               "location": "아지토 라이브홀",
               "region": null,
@@ -20066,7 +19229,7 @@
               "showdeeId": 863090,
               "source": "showdee",
               "artists": [
-                243
+                220
               ],
               "location": "EBS 스페이스 홀",
               "region": null,
@@ -20081,7 +19244,7 @@
               "source": "showdee",
               "artists": [
                 "리치맨과 그루브나이스",
-                244
+                221
               ],
               "location": "EBS 스페이스 홀",
               "region": null,
@@ -20095,7 +19258,7 @@
               "showdeeId": 863098,
               "source": "showdee",
               "artists": [
-                245
+                222
               ],
               "location": "EBS 스페이스 홀",
               "region": null,
@@ -20109,7 +19272,7 @@
               "showdeeId": 863102,
               "source": "showdee",
               "artists": [
-                89
+                78
               ],
               "location": "EBS 스페이스 홀",
               "region": null,
@@ -20700,19 +19863,7 @@
           "googleMaps": "https://maps.google.com/?cid=6639447820584072599&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
           "naverMaps": "https://naver.me/Gj6XujAB",
           "ra_id": 272984,
-          "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2605675",
-              "title": "M+MS — THE ART OF GLOW",
-              "location": "MMS",
-              "artists": [],
-              "source": "ra",
-              "ra_id": 272984
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -20880,7 +20031,7 @@
               "showdeeId": 863046,
               "source": "showdee",
               "artists": [
-                246
+                223
               ],
               "location": "세종문화회관 S씨어터",
               "region": null,
@@ -20894,7 +20045,7 @@
               "showdeeId": 863067,
               "source": "showdee",
               "artists": [
-                246
+                223
               ],
               "location": "세종문화회관 S씨어터",
               "region": null,
@@ -20908,7 +20059,7 @@
               "showdeeId": 863082,
               "source": "showdee",
               "artists": [
-                247
+                224
               ],
               "location": "세종문화회관 S씨어터",
               "region": null,
@@ -21932,7 +21083,7 @@
               ],
               "artists": [
                 "이윤준",
-                248
+                225
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306966",
               "ticketUrls": [
@@ -21959,7 +21110,7 @@
                 "17:00"
               ],
               "artists": [
-                249
+                226
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306965",
               "ticketUrls": [
@@ -22020,9 +21171,9 @@
               "showdeeId": 863104,
               "source": "showdee",
               "artists": [
-                250,
-                36,
-                105,
+                227,
+                34,
+                91,
                 "본하"
               ],
               "location": "연남스페이스",
@@ -22190,17 +21341,6 @@
           ],
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T22:00:00.000",
-              "endTime": "2026-12-12T04:00:00.000",
-              "eventUrl": "https://ra.co/events/2601869",
-              "title": "Club Nasub Party: Mrock",
-              "location": "ClubNasub",
-              "artists": [],
-              "source": "ra",
-              "ra_id": 287079
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T22:00:00.000",
               "endTime": "2026-12-13T04:00:00.000",
@@ -22210,6 +21350,28 @@
               "artists": [
                 "Radio Revolution"
               ],
+              "source": "ra",
+              "ra_id": 287079
+            },
+            {
+              "date": "2026-12-18T00:00:00.000",
+              "startTime": "2026-12-18T22:00:00.000",
+              "endTime": "2026-12-19T04:00:00.000",
+              "eventUrl": "https://ra.co/events/2607515",
+              "title": "Club Nasub Invites: Hugo LX & Esarneri (paris)",
+              "location": "ClubNasub",
+              "artists": [],
+              "source": "ra",
+              "ra_id": 287079
+            },
+            {
+              "date": "2026-12-19T00:00:00.000",
+              "startTime": "2026-12-19T22:00:00.000",
+              "endTime": "2026-12-20T04:30:00.000",
+              "eventUrl": "https://ra.co/events/2607517",
+              "title": "Club Nasub Party: 1st anniversary",
+              "location": "ClubNasub",
+              "artists": [],
               "source": "ra",
               "ra_id": 287079
             }
@@ -22266,17 +21428,6 @@
                 }
               ],
               "stage": "라이언슈퍼클럽(1F)"
-            },
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T06:00:00.000",
-              "eventUrl": "https://ra.co/events/2602674",
-              "title": "LION presents TiXX",
-              "location": "Lion Super Club",
-              "artists": [],
-              "source": "ra",
-              "ra_id": 285391
             }
           ]
         }
@@ -22522,26 +21673,7 @@
             285985,
             132403
           ],
-          "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T22:00:00.000",
-              "endTime": "2026-12-12T05:00:00.000",
-              "eventUrl": "https://ra.co/events/2597737",
-              "title": "Moodymann (KDJ, Mahogani Music - From Detroit)",
-              "location": "Soap Seoul.",
-              "artists": [
-                "Moodymann",
-                "DJ Soulscape",
-                "DJ Jinwook",
-                ".2ndfloor",
-                "Oldshoes",
-                "denny"
-              ],
-              "source": "ra",
-              "ra_id": 285985
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -22631,23 +21763,6 @@
           "naverMaps": "https://naver.me/5ow5ItCz",
           "ra_id": 284350,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T22:00:00.000",
-              "endTime": "2026-12-12T05:00:00.000",
-              "eventUrl": "https://ra.co/events/2602539",
-              "title": "Flac: Residency Program",
-              "location": "Flac",
-              "artists": [
-                "Onizmik",
-                "DARIMI TABLE",
-                "Departs",
-                "Davico",
-                "Demuk"
-              ],
-              "source": "ra",
-              "ra_id": 284350
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
@@ -22893,24 +22008,6 @@
           "ra_id": 288423,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T21:00:00.000",
-              "endTime": "2026-12-12T07:00:00.000",
-              "eventUrl": "https://ra.co/events/2603765",
-              "title": "𝐖𝐀𝐈𝐊𝐈𝐊𝐈 𝐔𝐓𝐎𝐏𝐈𝐀 𝐑𝐄𝐓𝐑𝐎 𝐄𝐃𝐌 𝐍𝐈𝐆𝐇𝐓",
-              "location": "Waikiki Utopia",
-              "artists": [
-                "TERRA (KR)",
-                "NEO KR",
-                "H93 (KR)",
-                "HADO (KR)",
-                "SELL (KR)",
-                "W33KEE"
-              ],
-              "source": "ra",
-              "ra_id": 288423
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T21:00:00.000",
               "endTime": "2026-12-13T07:00:00.000",
@@ -23029,7 +22126,7 @@
               "showdeeId": 862997,
               "source": "showdee",
               "artists": [
-                251,
+                228,
                 "김부민"
               ],
               "location": "페어링",
@@ -23392,26 +22489,12 @@
               "showdeeId": 863040,
               "source": "showdee",
               "artists": [
-                252
+                229
               ],
               "location": "서보아트스페이스 보이드홀",
               "region": null,
               "date": "2026-12-25",
               "startTime": "2026-12-25T18:00:00.000+09:00",
-              "eventUrl": "https://nol.yanolja.com/ticket/products/26015922",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 863055,
-              "source": "showdee",
-              "artists": [
-                252
-              ],
-              "location": "서보아트스페이스 보이드홀",
-              "region": null,
-              "date": "2026-12-26",
-              "startTime": "2026-12-26T18:00:00.000+09:00",
               "eventUrl": "https://nol.yanolja.com/ticket/products/26015922",
               "entry": "예매 링크",
               "imgSrc": null
@@ -23475,7 +22558,7 @@
                 "17:30"
               ],
               "artists": [
-                253
+                230
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306840",
               "ticketUrls": [
@@ -23554,7 +22637,7 @@
               "showdeeId": 862915,
               "source": "showdee",
               "artists": [
-                254
+                231
               ],
               "location": "서울마포음악창작소",
               "region": null,
@@ -23741,8 +22824,8 @@
               "showdeeId": 863045,
               "source": "showdee",
               "artists": [
-                107,
-                142,
+                93,
+                232,
                 "912B",
                 "경수"
               ],
@@ -24252,7 +23335,7 @@
               "source": "showdee",
               "artists": [
                 0,
-                251
+                228
               ],
               "location": "트리라이크스워터",
               "region": null,
@@ -24676,35 +23759,6 @@
           "ra_id": 304681,
           "events": [
             {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-09T16:00:00.000",
-              "endTime": "2026-12-13T22:00:00.000",
-              "eventUrl": "https://ra.co/events/2604705",
-              "title": "Second Week of December",
-              "location": "Graphic Hangang",
-              "artists": [
-                "Haemi Park",
-                "Yeonju",
-                "Kibum",
-                "Hwiah",
-                "AL.P0",
-                "Gamma Vibes",
-                "Yeji",
-                "Pyramid of Knowledge",
-                "Andriy K.",
-                "Chae",
-                "Slowmouth",
-                "Lyumin",
-                "Hogun",
-                "Deekay",
-                "VENEBOE",
-                "WEEUN KIM",
-                "Mimiq (2)"
-              ],
-              "source": "ra",
-              "ra_id": 304681
-            },
-            {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-09T16:00:00.000",
               "endTime": "2026-12-13T22:00:00.000",
@@ -24902,19 +23956,6 @@
           "naverMaps": "https://naver.me/xWIY27V6",
           "ra_id": 305362,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T23:00:00.000",
-              "endTime": "2026-12-12T07:00:00.000",
-              "eventUrl": "https://ra.co/events/2604936",
-              "title": "Authentic Techno at HORN, Hongdae 몰입 (das Eintauchen)",
-              "location": "Club Horn",
-              "artists": [
-                "DJ Roem"
-              ],
-              "source": "ra",
-              "ra_id": 305362
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T23:00:00.000",
@@ -25169,7 +24210,22 @@
           "kakaoMaps": "http://place.map.kakao.com/1823147091",
           "googleMaps": "https://maps.google.com/?cid=4798471846798202049&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
           "naverMaps": "https://naver.me/Fk7gd5KL",
-          "events": []
+          "events": [
+            {
+              "showdeeId": 862950,
+              "source": "showdee",
+              "artists": [
+                "UMAKA"
+              ],
+              "location": "수원 딩깅프렌즈",
+              "region": null,
+              "date": "2026-12-13",
+              "startTime": "2026-12-13T17:00:00.000+09:00",
+              "eventUrl": "https://docs.google.com/forms/d/1JLZWzUOLS7B_lmM2YMsyhY_XQixoU05BrZQMoIaQhJQ/viewform?edit_requested=true",
+              "entry": "예매 링크",
+              "imgSrc": null
+            }
+          ]
         }
       },
       {
@@ -25271,19 +24327,13 @@
                 "18:00"
               ],
               "artists": [
-                255
+                233
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308209",
               "ticketUrls": [
                 "https://ticket.melon.com/performance/index.htm?prodId=214449"
               ],
               "entry": "전석 66,000원",
-              "additionalSources": [
-                {
-                  "source": "showdee",
-                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214449"
-                }
-              ],
               "stage": "숲세권 라이브 카인드스퀘어점"
             },
             {
@@ -25309,37 +24359,6 @@
             },
             {
               "source": "kopis",
-              "kopisId": "PF307047",
-              "kopisFacilityId": "FC005062",
-              "kopisStageId": "FC005062-01",
-              "title": "숲세권 라이브, 소년: 달 단독 공연, 깽깽이풀",
-              "location": "숲세권 라이브 카인드스퀘어점  (숲세권 라이브 카인드스퀘어점 )",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "김종원",
-                "정세영",
-                "박주선",
-                "한이진",
-                "소년:달"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307047",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214337"
-              ],
-              "entry": "전석 44,000원",
-              "additionalSources": [
-                {
-                  "source": "showdee",
-                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214337"
-                }
-              ],
-              "stage": "숲세권 라이브 카인드스퀘어점"
-            },
-            {
-              "source": "kopis",
               "kopisId": "PF306981",
               "kopisFacilityId": "FC005062",
               "kopisStageId": "FC005062-01",
@@ -25349,12 +24368,20 @@
               "showingTimes": [
                 "17:00"
               ],
-              "artists": [],
+              "artists": [
+                234
+              ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306981",
               "ticketUrls": [
                 "https://ticket.melon.com/performance/index.htm?prodId=214320"
               ],
               "entry": "현장판매 50,000원, 사전예약 44,000원",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214320"
+                }
+              ],
               "stage": "숲세권 라이브 카인드스퀘어점"
             },
             {
@@ -25369,7 +24396,7 @@
                 "19:00"
               ],
               "artists": [
-                256
+                235
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306969",
               "ticketUrls": [
@@ -25407,36 +24434,7 @@
           "kakaoMaps": "http://place.map.kakao.com/9568435",
           "googleMaps": "https://maps.google.com/?cid=13882652574070428133&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
           "naverMaps": "https://naver.me/GaldeOco",
-          "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF307061",
-              "kopisFacilityId": "FC005211",
-              "kopisStageId": "FC005211-01",
-              "title": "사뮈 10주년 기념: 진심 투어 [대구]",
-              "location": "하이마트음악감상실 (하이마트음악감상실)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:30"
-              ],
-              "artists": [
-                "여민환",
-                109
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307061",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214338"
-              ],
-              "entry": "전석 32,000원",
-              "additionalSources": [
-                {
-                  "source": "showdee",
-                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214338"
-                }
-              ],
-              "stage": "하이마트음악감상실"
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -25459,21 +24457,6 @@
           "naverMaps": "https://naver.me/5Xc3eMrr",
           "ra_id": 294165,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T19:30:00.000",
-              "endTime": "2026-12-12T02:30:00.000",
-              "eventUrl": "https://ra.co/events/2603548",
-              "title": "MUA HAUS: Your Night Starts Here — Deep House in Itaewon • Free Entry",
-              "location": "MUA Haus Seoul",
-              "artists": [
-                "Nawn",
-                "G-FLOW",
-                "Adroit Joe"
-              ],
-              "source": "ra",
-              "ra_id": 294165
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-12T19:00:00.000",
@@ -25540,11 +24523,11 @@
                 "19:30"
               ],
               "artists": [
-                257,
+                236,
                 "류지현",
                 "김잔디",
                 "문동혁",
-                258
+                237
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307032",
               "ticketUrls": [
@@ -25571,16 +24554,23 @@
                 "18:00"
               ],
               "artists": [
-                257,
+                236,
                 "류지현",
                 "김잔디",
-                "문동혁"
+                "문동혁",
+                237
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307032",
               "ticketUrls": [
                 "https://ticket.melon.com/performance/index.htm?prodId=214357"
               ],
               "entry": "전석 88,000원",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214357"
+                }
+              ],
               "stage": "큐브컨벤션센터(CCC)"
             },
             {
@@ -25595,11 +24585,11 @@
                 "18:00"
               ],
               "artists": [
-                257,
+                236,
                 "류지현",
                 "김잔디",
                 "문동혁",
-                258
+                237
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307032",
               "ticketUrls": [
@@ -25678,30 +24668,6 @@
           "naverMaps": "https://naver.me/xpjMKBmU",
           "ra_id": 308375,
           "events": [
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-10T19:00:00.000",
-              "endTime": "2026-12-13T02:00:00.000",
-              "eventUrl": "https://ra.co/events/2602686",
-              "title": "2nd week of December",
-              "location": "Panoroom",
-              "artists": [],
-              "source": "ra",
-              "ra_id": 308375
-            },
-            {
-              "date": "2026-12-11T00:00:00.000",
-              "startTime": "2026-12-11T20:00:00.000",
-              "endTime": "2026-12-12T02:00:00.000",
-              "eventUrl": "https://ra.co/events/2602691",
-              "title": "STEREO SPECIAL",
-              "location": "Panoroom",
-              "artists": [
-                "Yangbong"
-              ],
-              "source": "ra",
-              "ra_id": 308375
-            },
             {
               "date": "2026-12-12T00:00:00.000",
               "startTime": "2026-12-10T19:00:00.000",
@@ -25803,7 +24769,7 @@
               ],
               "artists": [
                 "김민수",
-                251
+                228
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307861",
               "ticketUrls": [
@@ -25858,7 +24824,7 @@
               ],
               "artists": [
                 "김민수",
-                251
+                228
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307829",
               "ticketUrls": [
@@ -25892,24 +24858,7 @@
           "address": "32-1, Yonsei-ro, Seodaemun-gu, Seoul, Republic of Korea",
           "address_jibun": "서울 서대문구 창천동 31-14",
           "kakaoMaps": "http://place.map.kakao.com/1494266261",
-          "events": [
-            {
-              "showdeeId": 862895,
-              "source": "showdee",
-              "artists": [
-                259,
-                159,
-                260
-              ],
-              "location": "신촌청년창작랩 SYNC-X",
-              "region": "hongdae",
-              "date": "2026-12-11",
-              "startTime": "2026-12-11T18:00:00.000+09:00",
-              "eventUrl": "https://www.instagram.com/p/DgKEIDuEiIp/?img_index=1",
-              "entry": "예매 정보 링크",
-              "imgSrc": null
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -25980,7 +24929,7 @@
               "showdeeId": 863001,
               "source": "showdee",
               "artists": [
-                261
+                238
               ],
               "location": "신촌 드림합주실 V룸",
               "region": null,
@@ -26028,7 +24977,7 @@
                 "20:00"
               ],
               "artists": [
-                262
+                239
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308554",
               "ticketUrls": [
@@ -26862,7 +25811,7 @@
                 "19:30"
               ],
               "artists": [
-                247
+                224
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306246",
               "ticketUrls": [
@@ -26926,7 +25875,7 @@
                 "19:00"
               ],
               "artists": [
-                246
+                223
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304803",
               "ticketUrls": [
@@ -26948,7 +25897,7 @@
                 "18:00"
               ],
               "artists": [
-                246
+                223
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304803",
               "ticketUrls": [
@@ -26973,7 +25922,7 @@
                 "조문기",
                 "김준영",
                 "황현우",
-                263,
+                240,
                 "양현모"
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304794",
@@ -27328,28 +26277,6 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015624"
               ],
               "entry": "R석 154,000원, S석 143,000원",
-              "stage": "우리WON뱅킹홀(구. SOL트래블홀)"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF304665",
-              "kopisFacilityId": "FC000031",
-              "kopisStageId": "FC000031-02",
-              "title": "PEPPERTONES CONCERT: OVERDRIVE [서울]",
-              "location": "블루스퀘어 (우리WON뱅킹홀(구. SOL트래블홀) )",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                "신재평",
-                "이장원"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304665",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015370"
-              ],
-              "entry": "전석 132,000원",
               "stage": "우리WON뱅킹홀(구. SOL트래블홀)"
             },
             {
@@ -30162,27 +29089,6 @@
             },
             {
               "source": "kopis",
-              "kopisId": "PF307225",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "김마리 연말 단독 콘서트: MARIE Christmas",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "김현지"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307225",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214331"
-              ],
-              "entry": "전석 77,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]"
-            },
-            {
-              "source": "kopis",
               "kopisId": "PF307163",
               "kopisFacilityId": "FC000328",
               "kopisStageId": "FC000328-01",
@@ -30273,10 +29179,10 @@
                 "20:00"
               ],
               "artists": [
-                154,
+                138,
                 "이기현",
-                264,
-                265,
+                241,
+                242,
                 "전솔기",
                 "정수영"
               ],
@@ -30299,16 +29205,38 @@
                 "17:00"
               ],
               "artists": [
-                154,
+                138,
                 "이기현",
-                264,
-                265,
+                241,
+                242,
                 "전솔기",
                 "정수영"
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305211",
               "ticketUrls": [
                 "https://ticket.melon.com/performance/index.htm?prodId=214172"
+              ],
+              "entry": "전석 88,000원",
+              "stage": "KT&G 상상마당 라이브홀 [마포]"
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF303839",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "Lovely Summer Chan (러블리서머짱) Live in Seoul: LSC 10th Anniversary GIG tour",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2027-01-11",
+              "showingTimes": [
+                "20:00"
+              ],
+              "artists": [
+                "이마이즈미 아이카",
+                "변지훈"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF303839",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214118"
               ],
               "entry": "전석 88,000원",
               "stage": "KT&G 상상마당 라이브홀 [마포]"
@@ -30349,28 +29277,6 @@
                 "https://ticket.yes24.com/Perf/60147"
               ],
               "entry": "스탠딩 88,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF303839",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "Lovely Summer Chan (러블리서머짱) Live in Seoul: LSC 10th Anniversary GIG tour",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2027-01-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "이마이즈미 아이카",
-                "변지훈"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF303839",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214118"
-              ],
-              "entry": "전석 88,000원",
               "stage": "KT&G 상상마당 라이브홀 [마포]"
             }
           ]
@@ -30932,27 +29838,7 @@
           "phone": "041-661-8023",
           "seats": 709,
           "kopisFacilityId": "FC000429",
-          "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF307964",
-              "kopisFacilityId": "FC000429",
-              "kopisStageId": "FC000429-01",
-              "title": "기획공연 힙합콘서트 낭만비행: 원슈타인 & 자이언티 [서산]",
-              "location": "서산시문화회관 (대공연장)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307964",
-              "ticketUrls": [
-                "http://seosan.moonhwain.kr/rsvc/rsv_pm.html?b_id=seosan&p_idx=275"
-              ],
-              "entry": "S석 40,000원, A석 30,000원",
-              "stage": "대공연장"
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -31120,29 +30006,7 @@
           "phone": "063-540-4172",
           "seats": 718,
           "kopisFacilityId": "FC000449",
-          "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF308026",
-              "kopisFacilityId": "FC000449",
-              "kopisStageId": "FC000449-02",
-              "title": "최백호 송년 콘서트 [김제]",
-              "location": "김제문화예술회관 (대공연장)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:00"
-              ],
-              "artists": [
-                "최백호"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308026",
-              "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/67100"
-              ],
-              "entry": "전석 7,000원",
-              "stage": "대공연장"
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -31183,31 +30047,7 @@
           "phone": "00-1577-0072",
           "seats": 806,
           "kopisFacilityId": "FC000463",
-          "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF305779",
-              "kopisFacilityId": "FC000463",
-              "kopisStageId": "FC000463-01",
-              "title": "황민호 & 오유진 트롯 콘서트 [익산]",
-              "location": "솜리문화예술회관 (중공연장)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:00"
-              ],
-              "artists": [
-                "황민호",
-                "오유진"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305779",
-              "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/66771",
-                "https://booking.naver.com/booking/12/bizes/1774035"
-              ],
-              "entry": "전석 20,000원",
-              "stage": "중공연장"
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -31864,25 +30704,6 @@
           "seats": 1600,
           "kopisFacilityId": "FC000521",
           "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF305404",
-              "kopisFacilityId": "FC000521",
-              "kopisStageId": "FC000521-01",
-              "title": "자살예방, 유족지원 마음잇기 콘서트: 김창완 밴드가 들려주는 너의 의미 [춘천]",
-              "location": "강원대학교 백령아트센터 (강원대학교 백령아트센터)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:00"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305404",
-              "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/66743"
-              ],
-              "entry": "전석무료",
-              "stage": "강원대학교 백령아트센터"
-            },
             {
               "source": "kopis",
               "kopisId": "PF302225",
@@ -32806,7 +31627,7 @@
                 "17:00"
               ],
               "artists": [
-                165,
+                149,
                 "심신",
                 "김승미"
               ],
@@ -33760,7 +32581,7 @@
                 "정귀문",
                 "이지훈",
                 "이정문",
-                266
+                243
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305466",
               "ticketUrls": [
@@ -33786,7 +32607,7 @@
                 "정귀문",
                 "이지훈",
                 "이정문",
-                266
+                243
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305466",
               "ticketUrls": [
@@ -34539,29 +33360,6 @@
               ],
               "entry": "R석 30,000원, S석 20,000원",
               "stage": "대공연장"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF306275",
-              "kopisFacilityId": "FC001108",
-              "kopisStageId": "FC001108-01",
-              "title": "케이윌 x 소향, 송년콘서트: Happy ending [김천]",
-              "location": "김천시문화예술회관 (대공연장)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                "김형수",
-                "김소향"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306275",
-              "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/66727",
-                "https://booking.naver.com/booking/12/bizes/1777134"
-              ],
-              "entry": "R석 50,000원, S석 40,000원, A석 30,000원",
-              "stage": "대공연장"
             }
           ]
         }
@@ -34706,7 +33504,7 @@
                 "15:00"
               ],
               "artists": [
-                267,
+                244,
                 "김세환",
                 "윤형주"
               ],
@@ -34806,32 +33604,6 @@
                 "https://booking.naver.com/booking/12/bizes/1540643"
               ],
               "entry": "R석 88,000원, S석 66,000원",
-              "stage": "성수아트홀(성수문화복지회관)"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF306534",
-              "kopisFacilityId": "FC001173",
-              "kopisStageId": "FC001173-01",
-              "title": "옥상달빛 연말 콘서트: 수고했어 올해도",
-              "location": "성수아트홀(성수문화복지회관) (성수아트홀(성수문화복지회관))",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "김윤주",
-                "박세진",
-                "양영호",
-                "김상은",
-                "조성준",
-                "장성일"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306534",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214273"
-              ],
-              "entry": "전석 99,000원",
               "stage": "성수아트홀(성수문화복지회관)"
             },
             {
@@ -36080,28 +34852,6 @@
               "kopisStageId": "FC001247-03",
               "title": "박지현 팬콘서트, 멤버쉽 시즌2: 박지현 어워즈 [서울]",
               "location": "올림픽공원 (올림픽홀)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:00"
-              ],
-              "artists": [
-                "박지현"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304126",
-              "ticketUrls": [
-                "https://booking.naver.com/booking/12/bizes/1759726",
-                "https://ticket.yes24.com/Perf/60700"
-              ],
-              "entry": "VIP석 165,000원, R석 143,000원, S석 121,000원",
-              "stage": "올림픽홀"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF304126",
-              "kopisFacilityId": "FC001247",
-              "kopisStageId": "FC001247-03",
-              "title": "박지현 팬콘서트, 멤버쉽 시즌2: 박지현 어워즈 [서울]",
-              "location": "올림픽공원 (올림픽홀)",
               "date": "2026-12-12",
               "showingTimes": [
                 "17:00"
@@ -36881,28 +35631,6 @@
                 "https://nol.yanolja.com/ticket/products/26015811"
               ],
               "entry": "R석 169,000원, S석 159,000원",
-              "stage": "경희대학교 평화의전당"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF304054",
-              "kopisFacilityId": "FC001291",
-              "kopisStageId": "FC001291-01",
-              "title": "정승환 10주년 콘서트: 발라드 좋아하세요?",
-              "location": "경희대학교 평화의전당 (경희대학교 평화의전당)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "정승환"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304054",
-              "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/66360",
-                "https://booking.naver.com/booking/12/bizes/1766734"
-              ],
-              "entry": "SR석 154,000원, R석 143,000원, S석 132,000원",
               "stage": "경희대학교 평화의전당"
             },
             {
@@ -38000,7 +36728,7 @@
               "artists": [
                 "김호",
                 "장경민",
-                268,
+                245,
                 "명지수",
                 "강용혁",
                 "연광모",
@@ -38132,7 +36860,7 @@
                 "19:00"
               ],
               "artists": [
-                267,
+                244,
                 "김세환",
                 "윤형주"
               ],
@@ -38659,27 +37387,6 @@
           "seats": 70,
           "kopisFacilityId": "FC001380",
           "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF303832",
-              "kopisFacilityId": "FC001380",
-              "kopisStageId": "FC001380-01",
-              "title": "강허달림 소극장 콘서트: 강허달림, 한 달",
-              "location": "옵신 스페이스(구. 서촌공간 서로) (옵신 스페이스(구. 서촌공간 서로))",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "강경순"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF303832",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014998"
-              ],
-              "entry": "전석 55,000원",
-              "stage": "옵신 스페이스(구. 서촌공간 서로)"
-            },
             {
               "source": "kopis",
               "kopisId": "PF303832",
@@ -40499,27 +39206,6 @@
               ],
               "entry": "전석 25,000원",
               "stage": "K-POP STAGE (구. 윤형빈소극장 [홍대] )"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF307686",
-              "kopisFacilityId": "FC001624",
-              "kopisStageId": "FC001624-01",
-              "title": "더레이 이십세기 SONG년 뮤직 토크쇼",
-              "location": "K-POP STAGE (구. 윤형빈소극장 [홍대] ) (K-POP STAGE (구. 윤형빈소극장 [홍대] ) )",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "강주원"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307686",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017008"
-              ],
-              "entry": "전석 55,000원",
-              "stage": "K-POP STAGE (구. 윤형빈소극장 [홍대] )"
             }
           ]
         }
@@ -40571,7 +39257,7 @@
               "showdeeId": 863066,
               "source": "showdee",
               "artists": [
-                269
+                246
               ],
               "location": "팡타개라지",
               "region": null,
@@ -41124,26 +39810,6 @@
             },
             {
               "source": "kopis",
-              "kopisId": "PF302844",
-              "kopisFacilityId": "FC001792",
-              "kopisStageId": "FC001792-01",
-              "title": "포크 포에버: 사랑과 낭만을 노래하는 포크음악축제",
-              "location": "연세대학교 대강당 (연세대학교 대강당)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF302844",
-              "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/66097",
-                "https://booking.naver.com/booking/12/bizes/1751882"
-              ],
-              "entry": "R석 132,000원",
-              "stage": "연세대학교 대강당"
-            },
-            {
-              "source": "kopis",
               "kopisId": "PF308256",
               "kopisFacilityId": "FC001792",
               "kopisStageId": "FC001792-01",
@@ -41352,7 +40018,7 @@
                 "18:00"
               ],
               "artists": [
-                140
+                126
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304004",
               "ticketUrls": [
@@ -41375,7 +40041,7 @@
                 "16:00"
               ],
               "artists": [
-                140
+                126
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304004",
               "ticketUrls": [
@@ -42419,6 +41085,30 @@
             },
             {
               "source": "kopis",
+              "kopisId": "PF308767",
+              "kopisFacilityId": "FC001910",
+              "kopisStageId": "FC001910-03",
+              "title": "KESSOKUBAND ASIA TOUR: To Asia.",
+              "location": "킨텍스 (제1전시장)",
+              "date": "2027-05-08",
+              "showingTimes": [
+                "19:00"
+              ],
+              "artists": [
+                "고토 히토리",
+                "이지치 니지카",
+                "야마다 료",
+                "키타 이쿠요"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308767",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214483"
+              ],
+              "entry": "S석 165,000원, A석 138,000원",
+              "stage": "제1전시장"
+            },
+            {
+              "source": "kopis",
               "kopisId": "PF306796",
               "kopisFacilityId": "FC001910",
               "kopisStageId": "FC001910-01",
@@ -42560,7 +41250,7 @@
                 "강형호",
                 "고우림",
                 "배두훈",
-                270
+                247
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306699",
               "ticketUrls": [
@@ -42584,7 +41274,7 @@
                 "강형호",
                 "고우림",
                 "배두훈",
-                270
+                247
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306699",
               "ticketUrls": [
@@ -42621,27 +41311,6 @@
               ],
               "entry": "VIP석 165,000원, R석 143,000원, S석 132,000원",
               "stage": "제2전시장 7홀"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF305145",
-              "kopisFacilityId": "FC001910",
-              "kopisStageId": "FC001910-06",
-              "title": "이승윤 콘서트: 0 [고양]",
-              "location": "킨텍스 (제2전시장 10홀)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                "이승윤"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305145",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015138"
-              ],
-              "entry": "전석 143,000원",
-              "stage": "제2전시장 10홀"
             },
             {
               "source": "kopis",
@@ -42797,7 +41466,7 @@
               "showdeeId": 863093,
               "source": "showdee",
               "artists": [
-                271
+                248
               ],
               "location": "킨텍스 제2전시장 9홀",
               "region": null,
@@ -43268,7 +41937,7 @@
                 "19:00"
               ],
               "artists": [
-                272
+                249
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307527",
               "ticketUrls": [
@@ -43745,30 +42414,6 @@
           "events": [
             {
               "source": "kopis",
-              "kopisId": "PF307605",
-              "kopisFacilityId": "FC002045",
-              "kopisStageId": "FC002045-01",
-              "title": "문턱, Dear, Winter",
-              "location": "보헤미안 소극장 (보헤미안 소극장)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                "김영훈",
-                "곽우영",
-                "김범창",
-                "노건하"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307605",
-              "ticketUrls": [
-                "https://booking.naver.com/booking/5/bizes/1183421"
-              ],
-              "entry": "전석 25,000원",
-              "stage": "보헤미안 소극장"
-            },
-            {
-              "source": "kopis",
               "kopisId": "PF303442",
               "kopisFacilityId": "FC002045",
               "kopisStageId": "FC002045-01",
@@ -43821,7 +42466,7 @@
               ],
               "artists": [
                 "김종완",
-                202,
+                182,
                 "이정훈"
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304238",
@@ -43844,7 +42489,7 @@
               ],
               "artists": [
                 "김종완",
-                202,
+                182,
                 "이정훈"
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304238",
@@ -43867,7 +42512,7 @@
               ],
               "artists": [
                 "김종완",
-                202,
+                182,
                 "이정훈"
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304238",
@@ -44356,7 +43001,7 @@
                 "최우제",
                 "박완규",
                 "전규호",
-                273,
+                250,
                 "이정길"
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF303202",
@@ -44383,7 +43028,7 @@
                 "최우제",
                 "박완규",
                 "전규호",
-                273,
+                250,
                 "이정길"
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF303202",
@@ -44410,7 +43055,7 @@
                 "최우제",
                 "박완규",
                 "전규호",
-                273,
+                250,
                 "이정길"
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF303202",
@@ -45872,8 +44517,8 @@
                 "16:00"
               ],
               "artists": [
-                146,
-                174,
+                131,
+                159,
                 "양동훈",
                 "한효빈",
                 "이동민",
@@ -45926,25 +44571,6 @@
                 "https://ticket.melon.com/performance/index.htm?prodId=214269"
               ],
               "entry": "전석 88,000원",
-              "stage": "라이브홀"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF306701",
-              "kopisFacilityId": "FC002785",
-              "kopisStageId": "FC002785-01",
-              "title": "ONE HOUR [부산] (12월)",
-              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:00"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306701",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214324"
-              ],
-              "entry": "전석 10,000원",
               "stage": "라이브홀"
             },
             {
@@ -46102,33 +44728,6 @@
               "kopisStageId": "FC002803-01",
               "title": "제1회 전주재즈쇼케이스",
               "location": "로라뮤직-바인홀 (로라뮤직-바인홀)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                "남경윤",
-                "강윤미",
-                "존스토웰",
-                274,
-                "김지윤",
-                "손모은",
-                "신아람"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF291398",
-              "ticketUrls": [
-                "https://booking.naver.com/booking/12/bizes/1642762"
-              ],
-              "entry": "전석 45,000원, 스페셜 스테이지 88,000원",
-              "stage": "로라뮤직-바인홀"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF291398",
-              "kopisFacilityId": "FC002803",
-              "kopisStageId": "FC002803-01",
-              "title": "제1회 전주재즈쇼케이스",
-              "location": "로라뮤직-바인홀 (로라뮤직-바인홀)",
               "date": "2026-12-12",
               "showingTimes": [
                 "19:30"
@@ -46137,7 +44736,7 @@
                 "남경윤",
                 "강윤미",
                 "존스토웰",
-                274,
+                251,
                 "김지윤",
                 "손모은",
                 "신아람"
@@ -47201,35 +45800,6 @@
                 "https://booking.kakao.com/detail/ticket/888223"
               ],
               "entry": "전석 20,000원",
-              "stage": "entry55 [사당]"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF199614",
-              "kopisFacilityId": "FC003161",
-              "kopisStageId": "FC003161-01",
-              "title": "The entry to JAZZ [서울 사당]",
-              "location": "entry55 [사당] (entry55 [사당] )",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "18:30",
-                "21:00"
-              ],
-              "artists": [
-                "허예찬",
-                "황슬기",
-                "이영우",
-                "박제신",
-                "김종국",
-                "이석현",
-                "이동민"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF199614",
-              "ticketUrls": [
-                "https://booking.naver.com/booking/12/bizes/764264",
-                "https://booking.kakao.com/detail/ticket/888217"
-              ],
-              "entry": "전석 15,000원",
               "stage": "entry55 [사당]"
             },
             {
@@ -48879,32 +47449,6 @@
           "events": [
             {
               "source": "kopis",
-              "kopisId": "PF307216",
-              "kopisFacilityId": "FC003195",
-              "kopisStageId": "FC003195-01",
-              "title": "송우영 JAZZ PARADISO",
-              "location": "거암아트홀 (거암아트홀)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "18:30"
-              ],
-              "artists": [
-                "송우영",
-                "이종원",
-                "임슬기",
-                "전재욱",
-                "정성재",
-                "김현미"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307216",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016657"
-              ],
-              "entry": "전석 40,000원",
-              "stage": "거암아트홀"
-            },
-            {
-              "source": "kopis",
               "kopisId": "PF305393",
               "kopisFacilityId": "FC003195",
               "kopisStageId": "FC003195-01",
@@ -49031,27 +47575,7 @@
           "phone": "070-8812-2020",
           "seats": 35,
           "kopisFacilityId": "FC003365",
-          "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF307939",
-              "kopisFacilityId": "FC003365",
-              "kopisStageId": "FC003365-01",
-              "title": "수상한스테이지 (12.11)",
-              "location": "수상한창고 (수상한창고)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307939",
-              "ticketUrls": [
-                "https://booking.naver.com/booking/5/bizes/726879"
-              ],
-              "entry": "현장판매 16,000원, 사전예약 14,000원",
-              "stage": "수상한창고"
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -50172,37 +48696,6 @@
               "kopisStageId": "FC003760-01",
               "title": "WeSA Festival: UnTamed Sound",
               "location": "틸라 그라운드 (틸라 그라운드)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                "Andriy K.",
-                "Ytem",
-                "France Jobin",
-                "Jana Irmert"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304508",
-              "ticketUrls": [
-                "https://booking.naver.com/booking/5/bizes/1527839",
-                "https://ra.co/events/2578812"
-              ],
-              "entry": "DAY1 일반 44,000원, DAY1 언더 셀렉티드 49,000원, DAY2 일반 44,000원, DAY2 언더 셀렉티드 49,000원, DAY3 일반 44,000원, DAY3 언더 셀렉티드 49,000원",
-              "additionalSources": [
-                {
-                  "source": "ra",
-                  "url": "https://ra.co/events/2578812"
-                }
-              ],
-              "stage": "틸라 그라운드"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF304508",
-              "kopisFacilityId": "FC003760",
-              "kopisStageId": "FC003760-01",
-              "title": "WeSA Festival: UnTamed Sound",
-              "location": "틸라 그라운드 (틸라 그라운드)",
               "date": "2026-12-12",
               "showingTimes": [
                 "19:00"
@@ -50435,31 +48928,7 @@
           "website": "https://blog.naver.com/gonggan_523",
           "kopisFacilityId": "FC003904",
           "instagram": "https://www.instagram.com/gonggan_523/",
-          "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF307913",
-              "kopisFacilityId": "FC003904",
-              "kopisStageId": "FC003904-01",
-              "title": "부산원먼스페스티벌: 우리동네문화살롱페스타 9th, Letters in Melody (레터 인 멜로디)",
-              "location": "공간523 (공연장)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "19:00"
-              ],
-              "artists": [
-                "이진아",
-                "이승언",
-                "김수환"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307913",
-              "ticketUrls": [
-                "https://booking.naver.com/booking/12/bizes/1109045"
-              ],
-              "entry": "전석 10,000원",
-              "stage": "공연장"
-            }
-          ]
+          "events": []
         }
       },
       {
@@ -50622,7 +49091,7 @@
                 "박찬",
                 "이지현",
                 "황다영",
-                275
+                252
               ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307777",
               "ticketUrls": [
@@ -51040,35 +49509,6 @@
                 "https://booking.kakao.com/detail/ticket/25922"
               ],
               "entry": "전석 20,000원",
-              "stage": "entry55 [성수]"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF247233",
-              "kopisFacilityId": "FC004076",
-              "kopisStageId": "FC004076-01",
-              "title": "The entry to Jazz [서울 성수]",
-              "location": "entry55 [성수] (entry55 [성수] )",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "18:30",
-                "21:00"
-              ],
-              "artists": [
-                "이연재",
-                "김덕화",
-                "박관우",
-                "양건식",
-                "이경일",
-                "최규민",
-                "김민수"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF247233",
-              "ticketUrls": [
-                "https://booking.naver.com/booking/12/bizes/1216344",
-                "https://booking.kakao.com/detail/ticket/25736"
-              ],
-              "entry": "전석 15,000원",
               "stage": "entry55 [성수]"
             },
             {
@@ -52475,25 +50915,6 @@
           "events": [
             {
               "source": "kopis",
-              "kopisId": "PF308433",
-              "kopisFacilityId": "FC004237",
-              "kopisStageId": "FC004237-01",
-              "title": "반의 생일 라이브: 꿈에서 또보자",
-              "location": "세티 라이브홀 (SETI LIVE HALL) (세티 라이브홀 (SETI LIVE HALL) )",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "18:30"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308433",
-              "ticketUrls": [
-                "https://booking.naver.com/booking/5/bizes/1208279"
-              ],
-              "entry": "전석 20,000원",
-              "stage": "세티 라이브홀 (SETI LIVE HALL)"
-            },
-            {
-              "source": "kopis",
               "kopisId": "PF308399",
               "kopisFacilityId": "FC004237",
               "kopisStageId": "FC004237-01",
@@ -52626,27 +51047,6 @@
           "seats": 288,
           "kopisFacilityId": "FC004242",
           "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF305278",
-              "kopisFacilityId": "FC004242",
-              "kopisStageId": "FC004242-01",
-              "title": "홍이삭 소극장 콘서트: 결",
-              "location": "이화여자대학교 영산극장 (이화여자대학교 영산극장)",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "홍이삭"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305278",
-              "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/66486"
-              ],
-              "entry": "전석 121,000원",
-              "stage": "이화여자대학교 영산극장"
-            },
             {
               "source": "kopis",
               "kopisId": "PF305278",
@@ -53753,27 +52153,6 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015427"
               ],
               "entry": "R석 143,000원, S석 132,000원",
-              "stage": "코엑스아티움(Coex Artium)"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF304420",
-              "kopisFacilityId": "FC004560",
-              "kopisStageId": "FC004560-01",
-              "title": "차지연 단독 콘서트: Na;b",
-              "location": "코엑스아티움(Coex Artium) (코엑스아티움(Coex Artium))",
-              "date": "2026-12-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "차지연"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304420",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015318"
-              ],
-              "entry": "전석 143,000원",
               "stage": "코엑스아티움(Coex Artium)"
             },
             {
@@ -57227,11 +55606,6 @@
       "instagram": "https://www.instagram.com/doyeon0808/"
     },
     {
-      "name": "신인류",
-      "name_en": "Shin In Ryu",
-      "instagram": "https://www.instagram.com/shin_in_ryu/"
-    },
-    {
       "name": "숨비",
       "name_en": "Soombee",
       "instagram": "https://www.instagram.com/soomb_ee/"
@@ -57245,11 +55619,6 @@
       "name": "나물",
       "name_en": "Namul",
       "instagram": "https://www.instagram.com/namulnamul_"
-    },
-    {
-      "name": "이토록평범한존재",
-      "name_en": "leepyeongjon",
-      "instagram": "https://www.instagram.com/leepyeongjon/"
     },
     {
       "name": "수은",
@@ -57388,21 +55757,6 @@
       "instagram": "https://www.instagram.com/sunshine_melodyman/"
     },
     {
-      "name": "언더플로우",
-      "name_en": "underflow",
-      "instagram": "https://www.instagram.com/under__flow/"
-    },
-    {
-      "name": "둘째아들",
-      "name_en": "Dul jjae adeul Band",
-      "instagram": "https://www.instagram.com/2_jjae_adeul/"
-    },
-    {
-      "name": "우회로",
-      "name_en": "UHR",
-      "instagram": "https://www.instagram.com/weare_uhr/"
-    },
-    {
       "name": "비컨",
       "name_en": "Beacon",
       "instagram": "https://www.instagram.com/beacon_band/"
@@ -57431,21 +55785,6 @@
       "name": "안지원",
       "name_en": "RRHAKE",
       "instagram": "https://www.instagram.com/rrhake/"
-    },
-    {
-      "name": "고히",
-      "name_en": "Gohi",
-      "instagram": "https://www.instagram.com/gohiwithvanillare/"
-    },
-    {
-      "name": "프리윌",
-      "name_en": "freewill",
-      "instagram": "https://www.instagram.com/live_freewill/"
-    },
-    {
-      "name": "뚜루스",
-      "name_en": "Terus",
-      "instagram": "https://www.instagram.com/terus_o_o/"
     },
     {
       "name": "뱀파이어호텔",
@@ -57603,21 +55942,6 @@
       "instagram": "https://www.instagram.com/officialnobrain/"
     },
     {
-      "name": "빈집",
-      "name_en": "BINZIP",
-      "instagram": "https://www.instagram.com/binzip_official/"
-    },
-    {
-      "name": "탐쓴",
-      "name_en": "TOMSSON",
-      "instagram": "https://www.instagram.com/bluealdorain/"
-    },
-    {
-      "name": "이영",
-      "name_en": "Lee Young",
-      "instagram": "https://www.instagram.com/y0un9_ol/"
-    },
-    {
       "name": "시나몬잼",
       "name_en": "Cinnamon Jam",
       "instagram": "https://www.instagram.com/band_cinnamon_jam/"
@@ -57636,21 +55960,6 @@
       "name": "이도훈",
       "name_en": "Dohoon Lee",
       "instagram": "https://www.instagram.com/lohoondee/"
-    },
-    {
-      "name": "퍼퓨라",
-      "name_en": "Purpura",
-      "instagram": "https://www.instagram.com/purpura_official_00/"
-    },
-    {
-      "name": "일곱시막차",
-      "name_en": "7AM Last Bus",
-      "instagram": "https://www.instagram.com/busbus77__/"
-    },
-    {
-      "name": "트리케라톱스",
-      "name_en": "Triceratops",
-      "instagram": "https://www.instagram.com/__triceratops/"
     },
     {
       "name": "더티라콘",
@@ -57893,11 +56202,6 @@
       "instagram": "https://www.instagram.com/kimmaster1977/"
     },
     {
-      "name": "단감자",
-      "name_en": "Dangamjah",
-      "instagram": "https://www.instagram.com/dangamjah/"
-    },
-    {
       "name": "밴드기린",
       "name_en": "Band Kirin",
       "instagram": "https://www.instagram.com/bandkirin_official/"
@@ -57921,11 +56225,6 @@
       "name": "산사람",
       "name_en": "Sansaram",
       "instagram": "https://www.instagram.com/sansaram24/"
-    },
-    {
-      "name": "김마리",
-      "name_en": "Kim Marie",
-      "instagram": "https://www.instagram.com/for.marie/"
     },
     {
       "name": "ddbb",
@@ -58028,6 +56327,11 @@
       "instagram": "https://www.instagram.com/dasutt_/"
     },
     {
+      "name": "스킵잭",
+      "name_en": "SKIPJACK",
+      "instagram": "https://www.instagram.com/skipjack_official/"
+    },
+    {
       "name": "무이",
       "name_en": "MOOII",
       "instagram": "https://www.instagram.com/bandthemooii/"
@@ -58079,26 +56383,6 @@
       "country": "KR"
     },
     {
-      "name": "추다혜차지스",
-      "name_en": "Chudahye Chagis",
-      "instagram": "https://www.instagram.com/chudahye_chagis/"
-    },
-    {
-      "name": "우륵과 풍각쟁이들",
-      "name_en": "Ereuk and the Gypsies",
-      "instagram": "https://www.instagram.com/ureuk_gypsies/"
-    },
-    {
-      "name": "전다인밴드",
-      "name_en": "Jeondain Band",
-      "instagram": "https://www.instagram.com/jeondainband/"
-    },
-    {
-      "name": "폴리아모리",
-      "name_en": "Polyamory",
-      "instagram": "https://www.instagram.com/polyamory_band/"
-    },
-    {
       "name": "잔류파",
       "name_en": "Zanryupa",
       "instagram": "https://www.instagram.com/zanryupa_official/"
@@ -58112,11 +56396,6 @@
       "name": "김민성",
       "name_en": "Kimminseong",
       "instagram": "https://www.instagram.com/_kimminseong/"
-    },
-    {
-      "name": "이동현",
-      "name_en": "Liel",
-      "instagram": "https://www.instagram.com/liel_donghyun_77/"
     },
     {
       "name": "러브이즈사이클",
@@ -58274,21 +56553,6 @@
       "instagram": "https://www.instagram.com/fream_official/"
     },
     {
-      "name": "체츠베리",
-      "name_en": "ChatsBerry",
-      "instagram": "https://www.instagram.com/chatsberry_/"
-    },
-    {
-      "name": "루미너스데이",
-      "name_en": "Luminous Day",
-      "instagram": "https://www.instagram.com/_luminousday_/"
-    },
-    {
-      "name": "우무해",
-      "name_en": "Umuhae",
-      "instagram": "https://www.instagram.com/band_umuhae/"
-    },
-    {
       "name": "에브리데이먼데이",
       "name_en": "Everyday Monday",
       "instagram": "https://www.instagram.com/everyday_monday_band/"
@@ -58312,11 +56576,6 @@
       "name": "로프리스",
       "name_en": "LOFRIS",
       "instagram": "https://www.instagram.com/lofris_official/"
-    },
-    {
-      "name": "이태훈",
-      "name_en": "Taehun Lee",
-      "instagram": "https://www.instagram.com/redmasaru/"
     },
     {
       "name": "메리헤이데이",
@@ -58354,19 +56613,24 @@
       "instagram": "https://www.instagram.com/kom_agens/"
     },
     {
+      "name": "체츠베리",
+      "name_en": "ChatsBerry",
+      "instagram": "https://www.instagram.com/chatsberry_/"
+    },
+    {
       "name": "버튼홀",
       "name_en": "ButtonHole",
       "instagram": "https://www.instagram.com/_button.hole_/"
     },
     {
-      "name": "칵투스",
-      "name_en": "Cactus",
-      "instagram": "https://www.instagram.com/cac_tus.official/"
-    },
-    {
       "name": "모노폴리",
       "name_en": "MONO4OLY",
       "instagram": "https://www.instagram.com/mono4oly/"
+    },
+    {
+      "name": "로맨틱펀치",
+      "name_en": "Romantic Punch",
+      "instagram": "https://www.instagram.com/rp_official1/"
     },
     {
       "name": "모허",
@@ -58459,9 +56723,19 @@
       "instagram": "https://www.instagram.com/noowad__/"
     },
     {
+      "name": "단감자",
+      "name_en": "Dangamjah",
+      "instagram": "https://www.instagram.com/dangamjah/"
+    },
+    {
       "name": "우예린",
       "name_en": "Woo Yerin",
       "instagram": "https://www.instagram.com/yeeeeeerin0/"
+    },
+    {
+      "name": "블낫블",
+      "name_en": "Blue Is Not Blue",
+      "instagram": "https://www.instagram.com/off.bnb/"
     },
     {
       "name": "406호 프로젝트",
@@ -58477,16 +56751,6 @@
       "name": "브로콜리너마저",
       "name_en": "Broccoli You Too",
       "instagram": "https://www.instagram.com/band_broccoliyoutoo/"
-    },
-    {
-      "name": "콘트라젤리",
-      "name_en": "Kontrajelly",
-      "instagram": "https://www.instagram.com/kontrajelly/"
-    },
-    {
-      "name": "청요일",
-      "name_en": "Chungyoile",
-      "instagram": "https://www.instagram.com/chungyoile/"
     },
     {
       "name": "시나쓰는앨리스",
@@ -58567,22 +56831,6 @@
       "name": "김규도",
       "name_en": "Kim Kyu Do",
       "instagram": "https://www.instagram.com/_kyu.do_/"
-    },
-    {
-      "name": "다운헬",
-      "name_en": "Downhell",
-      "instagram": "https://www.instagram.com/downhellmetal/",
-      "country": "KR"
-    },
-    {
-      "name": "캐주얼리커넥티드",
-      "name_en": "Casually Connected",
-      "instagram": "https://www.instagram.com/casuallyconnected__/"
-    },
-    {
-      "name": "스핏온마이툼",
-      "name_en": "Spit On My Tomb",
-      "instagram": "https://www.instagram.com/spitonmytomb/"
     },
     {
       "name": "급한노새",
