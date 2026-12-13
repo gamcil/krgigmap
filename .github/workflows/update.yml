@@ -4,12 +4,28 @@ on:
   schedule:
     - cron: '0 0 * * *'  # Runs daily at 00:00 UTC
   workflow_dispatch:     # Allow manual runs too
+    inputs:
+      benchmark:
+        description: Benchmark 30 title translations without publishing
+        type: boolean
+        default: false
+
+concurrency:
+  group: daily-update-${{ github.ref }}
 
 jobs:
   update:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      OLLAMA_VERSION: 0.32.3
+      OLLAMA_SHA256: 2597d74fbe654ef6a37db56f771cf37d4a85c6bde4018127874e3927d3113800
+      MODEL_REVISION: 02969629feae5b30a9c084179517a5de188f8862
+      MODEL_SHA256: bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942
+      OLLAMA_HOST: 127.0.0.1:11434
+      OLLAMA_NUM_PARALLEL: '1'
+      TITLE_TRANSLATION_MODEL: hy-mt3:1.8b-q4
 
     steps:
       - name: Checkout repo
@@ -21,21 +37,115 @@ jobs:
         uses: actions/setup-node@v6
 
       - name: Install dependencies
+        if: ${{ !inputs.benchmark }}
         run: npm install
 
       - name: Run update script
+        if: ${{ !inputs.benchmark }}
         env:
           KOPIS_SERVICE_KEY: ${{ secrets.KOPIS_SERVICE_KEY }}
         run: cd scripts && node update.js
 
+      - name: Reuse English title translations
+        id: titles
+        shell: bash
+        run: |
+          if [[ "${{ inputs.benchmark }}" == true ]]; then
+            export TITLE_TRANSLATION_TABLE="$RUNNER_TEMP/title-benchmark.jsonl"
+            export TITLE_SNAPSHOT="$RUNNER_TEMP/title-benchmark.json"
+            touch "$TITLE_TRANSLATION_TABLE"
+            node <<'NODE'
+          const fs = require('node:fs');
+          const snapshot = require('./public/data.json');
+          const events = [
+            ...snapshot.geo.features.flatMap(feature => feature.properties.events || []),
+            ...(snapshot.areaEvents || [])
+          ];
+          const titles = [...new Map(events.filter(event => /\p{Script=Hangul}/u.test(event.title || ''))
+            .map(event => [event.title, { title: event.title, artists: event.artists }])).values()];
+          const sample = Array.from({ length: Math.min(30, titles.length) },
+            (_, index) => titles[Math.floor(index * titles.length / 30)]);
+          fs.writeFileSync(process.env.TITLE_SNAPSHOT, JSON.stringify({
+            geo: { features: [] }, areaEvents: sample, artists: snapshot.artists
+          }));
+          NODE
+            printf 'TITLE_TRANSLATION_TABLE=%s\nTITLE_SNAPSHOT=%s\n' "$TITLE_TRANSLATION_TABLE" "$TITLE_SNAPSHOT" >> "$GITHUB_ENV"
+          fi
+          missing=$(node scripts/translate-titles.js --cache-only "${TITLE_SNAPSHOT:-public/data.json}")
+          echo "missing=$missing" >> "$GITHUB_OUTPUT"
+          printf 'OLLAMA_MODELS=%s\n' "$RUNNER_TEMP/gigmap-ollama/models" >> "$GITHUB_ENV"
+
+      - name: Restore CPU runtime and model
+        id: model-cache
+        if: steps.titles.outputs.missing != '0'
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/gigmap-ollama
+          key: gigmap-ollama-cpu-${{ runner.os }}-${{ runner.arch }}-${{ env.OLLAMA_VERSION }}-${{ env.MODEL_SHA256 }}
+
+      - name: Install pinned Ollama and import Hy-MT3
+        id: model-install
+        if: steps.titles.outputs.missing != '0' && steps.model-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --retry 3 -fsSL "https://github.com/ollama/ollama/releases/download/v$OLLAMA_VERSION/ollama-linux-amd64.tar.zst" -o ollama.tar.zst
+          echo "$OLLAMA_SHA256  ollama.tar.zst" | sha256sum -c
+          mkdir -p gigmap-ollama
+          tar --zstd -xf ollama.tar.zst -C gigmap-ollama --exclude='*/cuda*' --exclude='*/vulkan*' --exclude='*/rocm*'
+          rm ollama.tar.zst
+          curl --retry 3 -fsSL "https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/resolve/$MODEL_REVISION/Hy-MT3-1.8B-Q4_K_M.gguf" -o hy-mt3.gguf
+          echo "$MODEL_SHA256  hy-mt3.gguf" | sha256sum -c
+          echo 'FROM ./hy-mt3.gguf' > Modelfile
+          gigmap-ollama/bin/ollama serve &
+          ollama_pid=$!
+          trap 'kill "$ollama_pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 30 --retry-connrefused --retry-delay 1 "http://$OLLAMA_HOST/api/version"
+          gigmap-ollama/bin/ollama create "$TITLE_TRANSLATION_MODEL" -f Modelfile
+          rm hy-mt3.gguf Modelfile
+
+      - name: Save CPU runtime and model
+        if: steps.model-install.outcome == 'success' && steps.model-cache.outputs.cache-primary-key != ''
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/gigmap-ollama
+          key: ${{ steps.model-cache.outputs.cache-primary-key }}
+
+      - name: Translate new titles
+        id: translate
+        if: steps.model-cache.outputs.cache-hit == 'true' || steps.model-install.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          TITLE_TRANSLATION_BUDGET_MS: '240000'
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/gigmap-ollama/bin/ollama" serve &
+          ollama_pid=$!
+          trap 'kill "$ollama_pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 30 --retry-connrefused --retry-delay 1 "http://$OLLAMA_HOST/api/version"
+          node scripts/translate-titles.js "${TITLE_SNAPSHOT:-public/data.json}"
+
+      - name: Check translation benchmark
+        if: inputs.benchmark && steps.translate.outcome != 'success'
+        run: exit 1
+
       - name: Configure Git
+        if: ${{ !inputs.benchmark }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Commit updated files
+        if: ${{ !inputs.benchmark }}
         run: |
           DATE=$(date +'%Y-%m-%d')
-          git add public/metadata.json public/data.json public/unmatched.json public/kopis-posters.json public/artist-review.json
-          git commit -m "update $DATE" || echo "No changes to commit"
-          git push
+          git add public/metadata.json public/data.json public/unmatched.json public/kopis-posters.json public/artist-review.json scripts/title-translations-v1.jsonl
+          if ! git diff --cached --quiet; then
+            git commit -m "update $DATE"
+            git push
+          fi

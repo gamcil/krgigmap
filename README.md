@@ -10,6 +10,19 @@ Local updates save one complete Showdee snapshot per Korean calendar date under 
 
 The map reads one flyer path per KOPIS performance from public/kopis-posters.json when a KOPIS popup opens. It loads the original image from KOPIS when the flyer is expanded. Venue popups use map links based on the address or pin when KOPIS supplies no equivalent.
 
+## English event titles
+
+The daily update reuses translations from `scripts/title-translations-v1.jsonl` before starting Ollama. If titles are missing, it restores the pinned CPU runtime and model from the Actions cache and translates the new titles with an initial four-minute inference budget. Each completed lookup is saved in the translation table. Unusable model output is recorded for that title and glossary so it can be skipped on later runs. The workflow commits the table alongside the refreshed snapshot.
+
+Run **Daily update** manually with **Benchmark 30 title translations without publishing** enabled to time the pipeline on the GitHub runner using a sample of titles from the current snapshot. The benchmark leaves the committed translations and event data alone.
+
+To translate a local snapshot, start Ollama and run the following commands.
+
+    ollama pull hf.co/tencent/Hy-MT3-1.8B-GGUF:Q4_K_M
+    node scripts/translate-titles.js
+
+Use `node scripts/translate-titles.js --cache-only` after a local refresh to apply saved translations without starting Ollama. English titles appear in compact and expanded event cards and are searchable.
+
 ## Review English venue names
 
 Fill in the `english` field in `scripts/venue-name-review.json` for names you approve. Add an `instagram` field if you have the venue's profile URL. Run `node scripts/review-venue-names.js` to move approvals into `scripts/venues.json` and refresh the queue from upcoming events in the current map snapshot. Existing curated names are skipped. Conflicts and invalid Instagram URLs stay in the review queue. Add `--all` to include venues without upcoming events. The next data update publishes the venue details on the map.
