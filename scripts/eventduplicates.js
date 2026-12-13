@@ -19,6 +19,11 @@ function ticketKey(value) {
         const host = url.hostname.replace(/^www\./, '');
         const pathname = url.pathname.replace(/\/$/, '');
         if (!pathname || (host === 'instagram.com' && !/^\/(?:p|reel)\/[^/]+$/.test(pathname))) return;
+        const nolProduct = host === 'nol.yanolja.com' && pathname.match(/^\/ticket\/products\/(\d+)$/)?.[1];
+        const interparkProduct = host === 'ticket.interpark.com' && /^\/ticket\/goods\/goodsinfo\.asp$/i.test(pathname)
+            && url.searchParams.get('GoodsCode');
+        const product = nolProduct || interparkProduct;
+        if (product && /^\d+$/.test(product)) return 'nol.yanolja.com/ticket/products/' + product;
         for (const key of [...url.searchParams.keys()]) {
             if (/^(?:utm_|fbclid$|igsh$|gclid$)/i.test(key)) url.searchParams.delete(key);
         }
@@ -85,7 +90,9 @@ function mergeListing(primary, secondary) {
     const links = new Map();
     for (const link of [...bookingLinks(merged), ...bookingLinks(other)]) {
         const key = ticketKey(link);
-        if (key && !links.has(key)) links.set(key, link);
+        if (key && (!links.has(key) || /^https:\/\/nol\.yanolja\.com\/ticket\/products\//i.test(link))) {
+            links.set(key, link);
+        }
     }
     if (links.size) merged.ticketUrls = [...links.values()];
     const sources = merged.additionalSources || [];

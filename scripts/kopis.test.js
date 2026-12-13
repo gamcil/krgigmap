@@ -132,6 +132,34 @@ test('Busan Hidden Track merges across sources at Hongdae while the cinema keeps
     assert.deepEqual(event.additionalSources, [{ source: 'showdee', url: ticket }]);
 });
 
+test('MPMG merges the same Interpark and NOL product at Lounge M.', async () => {
+    const showDate = '2026-12-17';
+    const ticket = 'https://nol.yanolja.com/ticket/products/26016852';
+    const showdee = {
+        source: 'showdee', date: showDate, showdeeId: 862965, location: '엠피엠지 2층 LOUNGE M.',
+        startTime: showDate + 'T19:30:00+09:00', artists: ['맨앤뎀'], eventUrl: ticket
+    };
+    const result = await matchEventsToVenues([
+        {
+            source: 'kopis', date: showDate, kopisId: 'PF307511', kopisFacilityId: 'FC002622',
+            kopisStageId: 'FC002622-01', title: '78LIVE, 맨앤뎀 (Men And Them)', showingTimes: ['19:30'],
+            ticketUrls: ['http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016852']
+        },
+        showdee,
+        { ...showdee, showdeeId: 'other', eventUrl: 'https://example.com/ticket/products/26016852' }
+    ]);
+    assert.deepEqual(result.unmatched, []);
+    assert.equal(result.duplicateCount, 1);
+    const pin = result.geojson.features.find(feature => feature.properties.kopisFacilityId === 'FC002622');
+    const [merged, separate] = pin.properties.events;
+    assert.deepEqual(merged.ticketUrls, [ticket]);
+    assert.deepEqual(merged.additionalSources, [{ source: 'showdee', url: ticket }]);
+    assert.deepEqual(merged.artists, ['맨앤뎀']);
+    assert.equal(merged.stage, 'LOUNGE M.');
+    assert.equal(separate.showdeeId, 'other');
+    assert.equal(separate.stage, 'LOUNGE M.');
+});
+
 test('Showdee area listings stay on their advertised dates without venue pins', async () => {
     const common = { source: 'showdee', location: '홍대 클럽 일대', artists: ['와우성탄특급'] };
     const events = [

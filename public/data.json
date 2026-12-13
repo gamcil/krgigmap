@@ -6959,28 +6959,22 @@
               "showingTimes": [
                 "19:30"
               ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307511",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016852"
-              ],
-              "entry": "전석 44,000원",
-              "stage": "LOUNGE M.",
-              "title_en": "78LIVE, Men And Them"
-            },
-            {
-              "showdeeId": 862965,
-              "source": "showdee",
               "artists": [
                 93
               ],
-              "location": "엠피엠지 2층 LOUNGE M.",
-              "region": "hongdae",
-              "date": "2026-12-17",
-              "startTime": "2026-12-17T19:30:00.000+09:00",
-              "eventUrl": "https://nol.yanolja.com/ticket/products/26016852",
-              "entry": "예매 링크",
-              "imgSrc": null
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307511",
+              "ticketUrls": [
+                "https://nol.yanolja.com/ticket/products/26016852"
+              ],
+              "entry": "전석 44,000원",
+              "stage": "LOUNGE M.",
+              "title_en": "78LIVE, Men And Them",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://nol.yanolja.com/ticket/products/26016852"
+                }
+              ]
             }
           ]
         }
