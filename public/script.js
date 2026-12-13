@@ -174,12 +174,33 @@ function renderEventSources(container, event) {
     }
 }
 
+function ticketPriceList(prices) {
+    const list = document.createElement('ul');
+    list.className = 'event-ticket-prices';
+    list.setAttribute('aria-label', 'Ticket prices');
+    for (const price of prices) {
+        const item = document.createElement('li');
+        const tier = price.match(/^(.+?)\s+(\d[\d,]*\s*원)$/u);
+        if (tier) {
+            const label = document.createElement('span');
+            const amount = document.createElement('strong');
+            label.textContent = tier[1];
+            amount.textContent = tier[2];
+            item.append(label, amount);
+        } else {
+            item.textContent = price;
+        }
+        list.append(item);
+    }
+    return list;
+}
+
 function renderEventBooking(container, event) {
     const urls = event.ticketUrls || (event.source === 'kopis' ? [] : [event.eventUrl]);
     const links = [...new Set(urls.map(bookingUrl).filter(Boolean))];
     const price = event.entry?.trim();
     const info = event.source === 'showdee' && !bookingUrl(event.eventUrl) && safeHttpUrl(event.eventUrl);
-    if (info && !links.length) {
+    if (info && !links.length && !/\d\s*원|₩/.test(price || '')) {
         container.append(externalLink(price || 'Event info', info, 'event-ticket'));
         return;
     }
@@ -188,28 +209,27 @@ function renderEventBooking(container, event) {
         container.remove();
         return;
     }
+    if (price) {
+        // Split after the currency so commas in amounts or ticket labels stay intact.
+        const tiers = price.split(/(?<=\d\s*원)\s*[,;\n]\s*/u);
+        const visibleCount = 3;
+        container.append(ticketPriceList(tiers.slice(0, visibleCount)));
+        if (tiers.length > visibleCount) {
+            const more = document.createElement('details');
+            more.className = 'event-prices';
+            const summary = document.createElement('summary');
+            summary.textContent = 'More ticket prices (' + (tiers.length - visibleCount) + ')';
+            more.append(summary, ticketPriceList(tiers.slice(visibleCount)));
+            container.append(more);
+        }
+    }
     const bookings = document.createElement('div');
     bookings.className = 'event-link-list';
-    if (price && price.length > 64) {
-        const prices = document.createElement('details');
-        prices.className = 'event-prices';
-        const summary = document.createElement('summary');
-        summary.textContent = compactPrice(price) || 'Prices';
-        const details = document.createElement('div');
-        details.textContent = price;
-        prices.append(summary, details);
-        container.append(prices);
-    } else if (price && links.length !== 1) {
-        const amount = document.createElement('div');
-        amount.textContent = price;
-        container.append(amount);
-    }
     for (const href of links) {
-        const label = bookingLabel(href);
-        bookings.append(externalLink(links.length === 1 && price && price.length <= 64 ? price + ' · ' + label : label, href, 'event-ticket'));
+        bookings.append(externalLink(bookingLabel(href), href, 'event-ticket'));
     }
     if (info) bookings.append(externalLink('Event info', info, 'event-ticket'));
-    if (links.length) container.append(bookings);
+    if (bookings.childElementCount) container.append(bookings);
 }
 
 let kopisPosters;
@@ -258,9 +278,9 @@ function venueMapLinks(props, coordinates) {
         if (!naver && query) naver = 'https://map.naver.com/p/search/' + encodeURIComponent(query);
     }
     return [
-        ['Kakao', kakao, 'kakao-map'],
-        ['Naver', naver, 'naver-map'],
-        ['Google', props.googleMaps, 'google-map']
+        ['KakaoMap', kakao, 'kakao-map'],
+        ['NAVER Maps', naver, 'naver-map'],
+        ['Google Maps', props.googleMaps, 'google-map']
     ];
 }
 
@@ -374,37 +394,56 @@ function venueName(props) {
     return [...new Set([props.name, props.name_ko].filter(Boolean))].join(' / ');
 }
 
+function venueDisplayName(props) {
+    return (props.nameRomanized && props.name_ko) || props.name || props.name_ko || '';
+}
+
+function venueRoomName(stage, props) {
+    if (!stage) return '';
+    const nameKey = name => name?.normalize('NFKC').replace(/\s+/g, '').toLowerCase();
+    const venueNames = [nameKey(props.name), nameKey(props.name_ko)];
+    if (venueNames.includes(nameKey(stage))) return '';
+    const floor = stage.match(/^(.*?)\s*[(（]\s*(B\s*\d+|\d+\s*F|(?:지하\s*)?\d+\s*층)\s*[)）]$/i);
+    return floor && venueNames.includes(nameKey(floor[1])) ? floor[2] : stage;
+}
+
 function renderVenue(props, coordinates, stage) {
     const template = document.getElementById('venue-card-template');
     const venue = template.content.firstElementChild.cloneNode(true);
     const placeName = venue.querySelector('.place-name');
-    placeName.textContent = props.name || props.name_ko;
-    if (props.name && props.name_ko && props.name !== props.name_ko) {
+    placeName.textContent = venueDisplayName(props);
+    if (props.name_ko && props.name_ko !== placeName.textContent) {
         const koreanName = document.createElement('span');
         koreanName.className = 'venue-local-name';
         koreanName.textContent = props.name_ko;
         placeName.append(koreanName);
     }
-    if (props.nameRomanized) placeName.title = 'English display label derived from the Korean name';
+    const heading = document.createElement('div');
+    heading.className = 'event-meta-row';
+    placeName.replaceWith(heading);
+    heading.append(document.getElementById('event-location-icon').content.cloneNode(true), placeName);
     const directions = venue.querySelector('.venue-actions');
     const contact = venue.querySelector('.venue-contact');
     venueMapLinks(props, coordinates).forEach(([label, value, className]) => {
         const href = safeHttpUrl(value);
         if (!href) return;
         const link = document.createElement('a');
-        link.className = `place-link ${className}`;
+        link.className = `place-link venue-map-link ${className}`;
         link.href = href;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.textContent = label;
         link.setAttribute('aria-label', 'Open in ' + label);
+        link.title = label;
+        const icon = document.createElement('img');
+        icon.src = './map-icons/' + className + '.png';
+        icon.alt = '';
+        icon.width = icon.height = 20;
+        link.append(icon);
         directions.append(link);
     });
     if (!directions.childElementCount) directions.remove();
     venue.querySelector('.road-address').textContent = props.address_ko || '';
-    if (stage && stage !== props.name && stage !== props.name_ko) {
-        venue.querySelector('.venue-stage').textContent = stage;
-    }
+    venue.querySelector('.venue-stage').textContent = venueRoomName(stage, props);
     const phone = venue.querySelector('.place-phone-link');
     if (/^\+?[\d\s().-]*\d[\d\s().-]*$/.test(props.phone || '')) {
         phone.href = 'tel:' + props.phone.replace(/[^\d+]/g, '');
@@ -446,6 +485,10 @@ function artistDisplayName(artist) {
     if (!artist.name || !artist.name_en || artist.name === artist.name_en) return artist.name || artist.name_en;
     return `${artist.name} (${artist.name_en})`;
 }
+
+const eventCardDate = new Intl.DateTimeFormat('en', {
+    weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Asia/Seoul'
+});
 
 function renderEvent(eventData, props, artists) {
     const eventTemplate = document.getElementById('popup-event-template');
@@ -504,7 +547,14 @@ function renderEvent(eventData, props, artists) {
         eventEl.querySelector('.event-artist').previousElementSibling.remove();
         eventEl.querySelector('.event-artist').remove();
     }
-    eventEl.querySelector('.event-date').textContent = getLogicalEventDate(eventData) || eventData.date || '';
+    const date = eventEl.querySelector('.event-date');
+    const eventDate = getLogicalEventDate(eventData);
+    if (eventDate) {
+        date.dateTime = eventDate;
+        date.textContent = eventCardDate.format(new Date(eventDate + 'T00:00:00+09:00'));
+    } else {
+        date.textContent = eventData.date || '';
+    }
     const time = eventEl.querySelector('.event-time');
     if (eventData.showingTimes?.length) {
         for (const [index, value] of eventData.showingTimes.entries()) {
@@ -601,16 +651,42 @@ function renderEventDetail(feature, event, artists, openFlyer) {
     if (event.title) title.textContent = event.title;
     else if (lineup) title.append(lineup);
     else title.textContent = venueName(props);
+    intro.append(title);
+    const englishTitle = event.title_en?.trim();
+    if (englishTitle && englishTitle !== title.textContent.trim()) {
+        const translation = document.createElement('p');
+        translation.className = 'event-title-translation';
+        translation.lang = 'en';
+        translation.title = 'Machine-translated title';
+        translation.textContent = englishTitle;
+        intro.append(translation);
+    }
+    if (event.title && lineup) {
+        const credits = document.createElement('p');
+        credits.className = 'event-sheet-lineup';
+        if (event.artists.length > 1) {
+            const label = document.createElement('strong');
+            label.textContent = 'Lineup';
+            credits.append(label, ' ');
+        }
+        credits.append(lineup);
+        intro.append(credits);
+    }
     const when = document.createElement('p');
+    when.className = 'event-card-when event-meta-row';
     const time = card.querySelector('.event-time');
-    when.append(card.querySelector('.event-date'));
-    if (time) when.append(' · ', time);
-    intro.append(...[title, event.title && lineup, when, card.querySelector('.event-booking')].filter(Boolean));
-    if (props.area) {
-        const location = document.createElement('p');
-        location.className = 'event-area-location';
-        location.textContent = props.name + ' · Venue not specified';
-        intro.append(location);
+    const schedule = document.createElement('span');
+    schedule.append(card.querySelector('.event-date'));
+    if (time) schedule.append(' · ', time);
+    when.append(document.getElementById('event-calendar-icon').content.cloneNode(true), schedule);
+    intro.append(when);
+    const venue = document.createElement('p');
+    venue.className = (props.area ? 'event-area-location' : 'event-preview-venue') + ' event-meta-row';
+    const location = document.createElement('span');
+    location.textContent = props.area ? props.name + ' · Venue not specified' : venueDisplayName(props);
+    if (location.textContent) {
+        venue.append(document.getElementById('event-location-icon').content.cloneNode(true), location);
+        intro.append(venue);
     }
     header.append(intro);
     addFlyerThumbnail(header, event, openFlyer);
@@ -619,7 +695,16 @@ function renderEventDetail(feature, event, artists, openFlyer) {
     const sources = document.createElement('div');
     sources.className = 'event-sheet-card-sources';
     sources.append(card.querySelector('.event-source').previousElementSibling, card.querySelector('.event-source'));
-    card.replaceChildren(header, sources);
+    const booking = card.querySelector('.event-booking');
+    card.replaceChildren(header);
+    if (booking) {
+        const tickets = document.createElement('section');
+        tickets.className = 'event-card-tickets';
+        tickets.setAttribute('aria-label', 'Tickets');
+        tickets.append(booking);
+        card.append(tickets);
+    }
+    card.append(sources);
 
     const content = document.createDocumentFragment();
     content.append(card);
@@ -636,7 +721,7 @@ function eventSearchFields(event, props, artists) {
         const artist = typeof value === 'number' ? artists[value] : null;
         return artist ? [artist.name, artist.name_en] : [value];
     });
-    return [event.title, props.name, props.name_ko, event.stage, ...names].map(searchKey).filter(Boolean);
+    return [event.title, event.title_en, props.name, props.name_ko, event.stage, ...names].map(searchKey).filter(Boolean);
 }
 
 function addCalendarDays(date, days) {
@@ -659,6 +744,7 @@ function setUpEventSheet(map, artists, markerImages, features, areaEvents, today
     const back = document.getElementById('event-sheet-back');
     const close = document.getElementById('event-sheet-close');
     const expand = document.getElementById('event-sheet-expand');
+    const expandLabel = expand.querySelector('.event-sheet-expand-label');
     const list = document.getElementById('event-sheet-list');
     const detail = document.getElementById('event-sheet-detail');
     const filters = document.getElementById('event-browser-controls');
@@ -757,13 +843,16 @@ function setUpEventSheet(map, artists, markerImages, features, areaEvents, today
         back.textContent = showingEvent && listButton?.venue ? '‹ Venue' : '‹ Events';
         close.hidden = view === 'closed' || !mobile.matches;
         expand.hidden = !mobile.matches || !showingEvent;
+        expandLabel.textContent = view === 'detail' ? 'Less' : 'Full details';
         expand.setAttribute('aria-label', view === 'detail' ? 'Collapse event details' : 'Show event details');
         expand.setAttribute('aria-expanded', String(view === 'detail'));
         list.hidden = !listing;
         filters.hidden = view !== 'browse';
         inlineToggle.hidden = !mobile.matches || view !== 'browse';
         browserToday.hidden = !mobile.matches || view !== 'browse' || previousWeek.disabled;
+        const weekWasHidden = weekPicker.hidden;
         weekPicker.hidden = !mobile.matches || view !== 'browse';
+        if (weekWasHidden && !weekPicker.hidden) revealSelectedWeekDay();
         detail.hidden = !showingEvent;
     }
 
@@ -947,7 +1036,18 @@ function setUpEventSheet(map, artists, markerImages, features, areaEvents, today
         }[timeFilter.value] || [];
     }
 
+    function revealSelectedWeekDay() {
+        const day = weekDays.querySelector('[aria-pressed="true"]');
+        if (!day || weekPicker.hidden) return;
+        const stripBounds = weekDays.getBoundingClientRect();
+        const dayBounds = day.getBoundingClientRect();
+        weekDays.scrollLeft += Math.min(0, dayBounds.left - stripBounds.left)
+            + Math.max(0, dayBounds.right - stripBounds.right);
+    }
+
     function renderWeekDays(counts) {
+        const previousDate = weekDays.querySelector('[aria-pressed="true"]')?.dataset.date;
+        const scrollLeft = weekDays.scrollLeft;
         weekDays.replaceChildren();
         const first = calendarWeekStart(today, selectedDate);
         const last = addCalendarDays(first, 6);
@@ -965,14 +1065,11 @@ function setUpEventSheet(map, artists, markerImages, features, areaEvents, today
             const label = document.createElement('span');
             const isToday = date === today;
             label.className = 'event-week-day-label';
-            if (isToday) label.textContent = 'Today';
-            else {
-                const weekday = document.createElement('span');
-                weekday.textContent = weekdayLabel.format(day);
-                const dayNumber = document.createElement('span');
-                dayNumber.textContent = day.getDate();
-                label.append(weekday, dayNumber);
-            }
+            const weekday = document.createElement('span');
+            weekday.textContent = isToday ? 'Today' : weekdayLabel.format(day);
+            const dayNumber = document.createElement('span');
+            dayNumber.textContent = day.getDate();
+            label.append(weekday, dayNumber);
             button.setAttribute('aria-label', (isToday ? 'Today, ' : '') + dateLabel.format(day) + ', '
                 + count + (count === 1 ? ' event' : ' events'));
             const total = document.createElement('span');
@@ -984,6 +1081,8 @@ function setUpEventSheet(map, artists, markerImages, features, areaEvents, today
             });
             weekDays.append(button);
         }
+        weekDays.scrollLeft = scrollLeft;
+        if (selectedDate !== previousDate) revealSelectedWeekDay();
     }
 
     function refreshResults() {

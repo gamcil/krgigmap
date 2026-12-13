@@ -19,21 +19,28 @@
 
   <!-- Local CSS-->
   <link rel="stylesheet" href="./icons.lucide.css">
-  <link rel="stylesheet" href="./style.css?v=35">
+  <link rel="stylesheet" href="./style.css?v=42">
 
   <!-- App -->
-  <script type="module" src="./script.js?v=35"></script>
+  <script type="module" src="./script.js?v=41"></script>
 
   <template id="popup-event-template">
     <div class="popup-event">
       <span class="event-label">Title</span><span class="event-title"></span>
       <span class="event-label">Artist</span><span class="event-artist"></span>
       <span class="event-label">Stage</span><span class="event-stage"></span>
-      <span class="event-label">Date</span><span class="event-date"></span>
+      <span class="event-label">Date</span><time class="event-date"></time>
       <span class="event-label">Time</span><span class="event-time"></span>
       <span class="event-label">Tickets</span><div class="event-booking"></div>
       <span class="event-label">Source</span><span class="event-source"></span>
     </div>
+  </template>
+
+  <template id="event-calendar-icon">
+    <svg class="event-meta-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+  </template>
+  <template id="event-location-icon">
+    <svg class="event-meta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
   </template>
 
   <template id="venue-card-template">
@@ -121,7 +128,7 @@
         <button type="button" id="event-inline-calendar-toggle" aria-controls="event-inline-calendar" aria-expanded="false" hidden>Calendar</button>
         <button id="event-sheet-browse" type="button" aria-controls="event-sheet-list" aria-expanded="false">Browse events <span id="event-sheet-count"></span> <span aria-hidden="true">⌃</span></button>
         <button id="event-nearby-active" type="button" aria-label="Clear Near me filter" hidden>Near me ×</button>
-        <button id="event-sheet-expand" type="button" aria-label="Show event details" aria-controls="event-sheet-detail" aria-expanded="false" hidden><span class="event-sheet-expand-label">Details</span> <span class="event-sheet-chevron" aria-hidden="true">⌃</span></button>
+        <button id="event-sheet-expand" type="button" aria-label="Show event details" aria-controls="event-sheet-detail" aria-expanded="false" hidden><span class="event-sheet-expand-label">Full details</span> <span class="event-sheet-chevron" aria-hidden="true">⌃</span></button>
         <button id="event-sheet-close" type="button" aria-label="Close event panel" hidden>×</button>
       </div>
       <div id="event-week-picker" hidden>

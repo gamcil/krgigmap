@@ -144,10 +144,7 @@ body,
 
 .event-prices summary {
     cursor: pointer;
-}
-
-.event-prices {
-    margin-bottom: 2px;
+    color: light-dark(#005e9c, #8cc8ef);
 }
 
 .event-time-item {
@@ -179,9 +176,32 @@ body,
     font-size: 15px;
 }
 
+.event-meta-row {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    align-items: start;
+    gap: 6px;
+}
+
+.event-meta-icon {
+    width: 16px;
+    height: 16px;
+    margin-block-start: 2px;
+    color: light-dark(var(--light-color-2), var(--dark-color-2));
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 .venue-local-name,
 .venue-meta {
     color: light-dark(var(--light-color-2), var(--dark-color-2));
+}
+
+.venue-meta {
+    padding-inline-start: 22px;
 }
 
 .venue-local-name {
@@ -219,14 +239,13 @@ body,
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
 }
 
 .venue-link-groups {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 8px;
+    gap: 0 6px;
     margin-top: 2px;
 }
 
@@ -246,20 +265,17 @@ body,
     white-space: nowrap;
 }
 
-.venue-actions:not(.venue-contact) .place-link {
-    border: 1px solid light-dark(#c9c2cd, #5e5665);
-}
-
-.venue-contact {
-    gap: 0 2px;
+.venue-map-link img {
+    display: block;
+    border-radius: 4px;
 }
 
 .venue-contact .place-link {
     padding-inline: 5px;
 }
 
-.venue-contact .place-link:hover,
-.venue-contact .place-link:focus-visible {
+.venue-actions .place-link:hover,
+.venue-actions .place-link:focus-visible {
     background: light-dark(var(--light-panel-2), var(--dark-panel));
 }
 
@@ -790,16 +806,12 @@ span.flatpickr-weekday {
 }
 
 #event-sheet-expand {
-    color: light-dark(#005e9c, #8cc8ef);
+    flex: 1;
+    align-self: stretch;
 }
 
 #event-sheet:is([data-view="peek"], [data-view="detail"]) .event-sheet-header {
     gap: 0;
-}
-
-#event-sheet-expand {
-    flex: 1;
-    align-self: stretch;
 }
 
 .event-sheet-chevron {
@@ -822,8 +834,29 @@ span.flatpickr-weekday {
     cursor: pointer;
 }
 
-#event-sheet[data-view="peek"] :is(.event-sheet-card-sources, .venue-meta, .venue-link-groups) {
+#event-sheet[data-view="peek"] :is(.event-card-tickets, .event-sheet-card-sources, .road-address, .venue-link-groups),
+#event-sheet[data-view="peek"] .event-sheet-card + .venue-card {
     display: none;
+}
+
+.event-preview-venue {
+    display: none;
+}
+
+#event-sheet[data-view="peek"] .event-preview-venue {
+    display: grid;
+    font-size: 13px;
+}
+
+#event-sheet[data-view="peek"] .venue-card {
+    padding: 8px 4px 0;
+    border-top: 1px solid light-dark(#dcd5dd, #48434a);
+    border-radius: 0;
+    background: transparent;
+}
+
+#event-sheet[data-view="peek"] .place-name {
+    font-size: 13px;
 }
 
 .event-sheet-scroll {
@@ -937,7 +970,7 @@ span.flatpickr-weekday {
 #event-week-picker:not([hidden]) {
     flex: none;
     display: grid;
-    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    grid-template-columns: 28px minmax(0, 1fr) 28px;
     align-items: stretch;
     color: light-dark(var(--light-color-2), var(--dark-color-2));
 }
@@ -956,8 +989,12 @@ span.flatpickr-weekday {
 #event-week-days {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-columns: minmax(40px, 1fr);
     gap: 2px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    touch-action: pan-x;
 }
 
 #event-sheet #event-week-days button {
@@ -973,11 +1010,13 @@ span.flatpickr-weekday {
 }
 
 .event-week-day-label {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 3px;
+    display: grid;
     line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+#event-sheet #event-week-days button:focus-visible {
+    outline-offset: -2px;
 }
 
 #event-week-days button > span:last-child {
@@ -1206,7 +1245,7 @@ span.flatpickr-weekday {
 #event-sheet .event-sheet-card {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     padding: 0 4px 8px;
     background: transparent;
 }
@@ -1246,13 +1285,35 @@ span.flatpickr-weekday {
     margin: 0;
 }
 
-.event-sheet-card-intro > .event-artist {
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.35;
+.event-sheet-card-intro .event-title-translation {
+    font-size: 13px;
+    line-height: 1.4;
 }
 
-.event-sheet-card-intro .event-artist a {
+.event-card-tickets {
+    padding-block-start: 8px;
+    border-top: 1px solid light-dark(#dcd5dd, #48434a);
+}
+
+#event-sheet .event-sheet-lineup {
+    margin: 0;
+}
+
+#event-sheet .event-card-when {
+    font-weight: 600;
+    color: light-dark(var(--light-color), var(--dark-color));
+}
+
+#event-sheet .event-sheet-lineup {
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.event-sheet-lineup strong {
+    margin-inline-end: 4px;
+}
+
+#event-sheet .event-artist a {
     color: light-dark(#005e9c, #8cc8ef);
     text-underline-offset: 2px;
 }
@@ -1268,17 +1329,82 @@ span.flatpickr-weekday {
 .event-sheet-flyer img {
     display: block;
     width: 100%;
-    max-height: 88px;
+    max-height: 76px;
     object-fit: contain;
     object-position: right top;
     border-radius: 4px;
 }
 
-.event-sheet-card-intro .event-booking {
+@media (max-width: 420px) {
+    .event-sheet-row strong,
+    #event-sheet[data-view="peek"] .event-sheet-card-intro :is(h2, .event-title-translation) {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+    }
+
+    #event-sheet .event-sheet-flyer {
+        flex-basis: 54px;
+    }
+}
+
+.event-card-tickets .event-booking {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    min-width: 0;
+}
+
+.event-booking:has(> .event-ticket-prices > li:only-child):not(:has(.event-prices)) {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    column-gap: 12px;
+}
+
+.event-ticket-prices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.event-ticket-prices li {
+    display: inline-flex;
     align-items: baseline;
-    gap: 4px 8px;
+    gap: 4px;
+    max-width: 100%;
+    color: light-dark(var(--light-color-2), var(--dark-color-2));
+}
+
+.event-ticket-prices strong {
+    color: light-dark(var(--light-color), var(--dark-color));
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.event-prices .event-ticket-prices {
+    margin-block: 4px;
+}
+
+.event-card-tickets .event-ticket {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: light-dark(#e0edf6, #263747);
+    line-height: 1.35;
+}
+
+@media (max-width: 768px) {
+    .event-card-tickets .event-ticket {
+        min-height: 44px;
+    }
 }
 
 .event-sheet-selected-pin {
