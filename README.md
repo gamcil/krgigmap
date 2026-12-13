@@ -1,6 +1,6 @@
 # krgigmap
 
-The daily update reads Showdee, Resident Advisor, and the KOPIS popular music feed. Configure the KOPIS key as the GitHub Actions secret KOPIS_SERVICE_KEY or set it in the local environment. A KOPIS event takes precedence when the ticket link, title, or lineup identifies a duplicate on the same day. Venue and stage IDs keep separate performances at the same site distinct.
+The daily update reads Showdee, Resident Advisor, and the KOPIS popular, classical, and gugak feeds. All music genres are enabled by default in the event browser. Configure the KOPIS key as the GitHub Actions secret KOPIS_SERVICE_KEY or set it in the local environment. A KOPIS event takes precedence when the ticket link, title, or lineup identifies a duplicate on the same day. Venue and stage IDs keep separate performances at the same site distinct.
 
 Run the updater with npm install completed.
 

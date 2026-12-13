@@ -44,18 +44,29 @@ test('an HTTP 200 service-key error stops the KOPIS fetch without exposing the k
     });
 });
 
-test('the fetcher reads the list and detail XML and keeps the hall and ticket IDs', async t => {
+test('the fetcher reads each music genre and requests details once per performance', async t => {
     const requests = [];
     t.mock.method(globalThis, 'fetch', async url => {
-        requests.push(url.pathname);
-        const row = url.pathname.endsWith('/PF1')
-            ? '<mt20id>PF1</mt20id><mt10id>FC001910</mt10id><mt13id>FC001910-04</mt13id><dtguidance>토요일(19:00)</dtguidance>' +
-              '<relates><relate><relateurl>https://example.com/show?id=1&amp;ref=abc</relateurl></relate></relates>'
-            : '<mt20id>PF1</mt20id><prfnm>Fixture</prfnm><prfpdfrom>2027.01.09</prfpdfrom><prfpdto>2027.01.09</prfpdto>';
-        return new Response('<dbs><db>' + row + '</db></dbs>');
+        const genre = url.searchParams.get('shcate');
+        const id = url.pathname.split('/').at(-1);
+        requests.push(genre || id);
+        if (genre) {
+            const ids = { CCCD: ['PF1'], CCCA: ['PF1', 'PF2'], CCCC: ['PF3'] }[genre];
+            const listings = ids.map(id => '<db><mt20id>' + id + '</mt20id><prfnm>Fixture</prfnm>' +
+                '<prfpdfrom>2027.01.09</prfpdfrom><prfpdto>2027.01.09</prfpdto></db>');
+            return new Response('<dbs>' + listings.join('') + '</dbs>');
+        }
+        const genreName = id === 'PF3' ? '<genrenm>한국음악(국악)</genrenm>' : '';
+        return new Response('<dbs><db><mt20id>' + id + '</mt20id><mt10id>FC001910</mt10id>' +
+            '<mt13id>FC001910-04</mt13id><dtguidance>토요일(19:00)</dtguidance>' + genreName +
+            '<relates><relate><relateurl>https://example.com/show?id=1&amp;ref=abc</relateurl></relate></relates></db></dbs>');
     });
-    const [event] = await fetchKopisEvents(date, date, 'test-key');
-    assert.deepEqual(requests, ['/openApi/restful/pblprfr', '/openApi/restful/pblprfr/PF1']);
+    const events = await fetchKopisEvents(date, date, 'test-key');
+    assert.deepEqual(requests, ['CCCD', 'CCCA', 'CCCC', 'PF1', 'PF2', 'PF3']);
+    assert.deepEqual(events.map(event => [event.kopisId, event.genre]), [
+        ['PF1', 'gigs'], ['PF2', 'classical'], ['PF3', 'gugak']
+    ]);
+    const [event] = events;
     assert.equal(event.kopisStageId, 'FC001910-04');
     assert.deepEqual(event.ticketUrls, ['https://example.com/show?id=1&ref=abc']);
     assert.deepEqual(event.showingTimes, ['19:00']);

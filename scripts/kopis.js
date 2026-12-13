@@ -4,6 +4,11 @@ const BASE_URL = 'https://kopis.or.kr/openApi/restful/';
 const PAGE_SIZE = 100;
 const parser = new XMLParser({ parseTagValue: false });
 const weekdays = '일월화수목금토';
+const musicGenres = {
+    CCCD: { key: 'gigs', name: '대중음악' },
+    CCCA: { key: 'classical', name: '서양음악(클래식)' },
+    CCCC: { key: 'gugak', name: '한국음악(국악)' }
+};
 
 function addDays(date, days) {
     const result = new Date(date + 'T00:00:00Z');
@@ -39,7 +44,7 @@ async function requestKopis(endpoint, key, parameters = {}) {
     return rows;
 }
 
-async function listPerformances(start, end, key) {
+async function listPerformances(start, end, key, genreCode = 'CCCD') {
     const performances = new Map();
     for (let first = start; first <= end; first = addDays(first, 31)) {
         const last = [addDays(first, 30), end].sort()[0];
@@ -48,7 +53,7 @@ async function listPerformances(start, end, key) {
             const rows = await requestKopis('pblprfr', key, {
                 stdate: first.replaceAll('-', ''),
                 eddate: last.replaceAll('-', ''),
-                shcate: 'CCCD',
+                shcate: genreCode,
                 cpage: page,
                 rows: PAGE_SIZE
             });
@@ -97,9 +102,11 @@ function showings(first, last, guidance) {
     return dates.sort((left, right) => left.date.localeCompare(right.date));
 }
 
-function normalizePerformance(listing, detail, start, end) {
+function normalizePerformance(listing, detail, start, end, genreCode = 'CCCD') {
     if (/취소|공연완료/.test(detail.prfstate || listing.prfstate || '')) return [];
     const performance = { ...listing, ...detail };
+    const genre = Object.values(musicGenres).find(({ name }) => name === performance.genrenm?.trim())?.key
+        ?? musicGenres[genreCode].key;
     const first = performance.prfpdfrom?.replaceAll('.', '-');
     const last = performance.prfpdto?.replaceAll('.', '-');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(first) || !/^\d{4}-\d{2}-\d{2}$/.test(last) || first > last) {
@@ -112,6 +119,7 @@ function normalizePerformance(listing, detail, start, end) {
         .map(link => link.relateurl).filter(url => /^https?:\/\//i.test(url || ''));
     return showings(first, last, schedule).filter(show => show.date >= start && show.date <= end).map(show => ({
         source: 'kopis',
+        genre,
         kopisId: listing.mt20id,
         kopisFacilityId: performance.mt10id,
         kopisStageId: performance.mt13id,
@@ -142,16 +150,22 @@ function kopisPosterPath(value) {
 }
 
 async function fetchKopisEvents(start, end, key) {
-    const listings = await listPerformances(start, end, key);
+    const byId = new Map();
+    for (const genreCode of Object.keys(musicGenres)) {
+        for (const listing of await listPerformances(start, end, key, genreCode)) {
+            if (/취소|공연완료/.test(listing.prfstate || '') || byId.has(listing.mt20id)) continue;
+            byId.set(listing.mt20id, { listing, genreCode });
+        }
+    }
+    const listings = [...byId.values()];
     const events = [];
     for (let offset = 0; offset < listings.length; offset += 4) {
-        const batch = await Promise.all(listings.slice(offset, offset + 4).map(async listing => {
-            if (/취소|공연완료/.test(listing.prfstate || '')) return [];
+        const batch = await Promise.all(listings.slice(offset, offset + 4).map(async ({ listing, genreCode }) => {
             const [detail] = await requestKopis('pblprfr/' + listing.mt20id, key);
             if (!detail || detail.mt20id !== listing.mt20id) {
                 throw new Error('Missing KOPIS detail for ' + listing.mt20id);
             }
-            return normalizePerformance(listing, detail, start, end);
+            return normalizePerformance(listing, detail, start, end, genreCode);
         }));
         events.push(...batch.flat());
         if (offset + 4 < listings.length) await new Promise(resolve => setTimeout(resolve, 560));
