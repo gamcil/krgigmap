@@ -94,6 +94,33 @@ test('a verified Showdee event ID selects its hall while a shared venue name sta
     assert.equal(result.unmatched[0].unmatchedReason, 'ambiguous venue name');
 });
 
+test('Busan Hidden Track merges across sources at Hongdae while the cinema keeps its stage', async () => {
+    const showDate = '2026-12-17';
+    const ticket = 'https://ticket.melon.com/performance/index.htm?prodId=214433';
+    const { geojson, duplicateCount, unmatched } = await matchEventsToVenues([
+        {
+            source: 'kopis', date: showDate, kopisId: 'PF307760', kopisFacilityId: 'FC000328', kopisStageId: 'FC000328-01',
+            title: '부산히든트랙 [서울]', showingTimes: ['19:00'], ticketUrls: [ticket]
+        },
+        {
+            source: 'showdee', date: showDate, showdeeId: 862967, location: 'KT&G 상상마당 홍대', eventUrl: ticket,
+            startTime: showDate + 'T19:00:00+09:00', artists: ['ddbb']
+        },
+        {
+            source: 'kopis', date: showDate, kopisFacilityId: 'FC000328', kopisStageId: 'FC000328-02',
+            title: '별도 시네마 상영', showingTimes: ['19:00']
+        }
+    ]);
+    assert.deepEqual(unmatched, []);
+    assert.equal(duplicateCount, 1);
+    const [pin] = geojson.features.filter(feature => feature.properties.events.length);
+    assert.equal(pin.properties.name, 'KT&G Sangsangmadang Hongdae');
+    assert.deepEqual(pin.properties.events.map(event => event.stage), ['라이브홀', '시네마']);
+    const [event] = pin.properties.events;
+    assert.deepEqual(event.artists, ['ddbb']);
+    assert.deepEqual(event.additionalSources, [{ source: 'showdee', url: ticket }]);
+});
+
 test('Showdee area listings stay on their advertised dates without venue pins', async () => {
     const common = { source: 'showdee', location: '홍대 클럽 일대', artists: ['와우성탄특급'] };
     const events = [

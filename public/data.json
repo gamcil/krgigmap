@@ -736,6 +736,10 @@
           "address_ko": "서울특별시 마포구 와우산로33길 26 1층",
           "address": "26, Wausan-ro 33-gil, Mapo-gu, Seoul, Republic of Korea",
           "address_jibun": "서울특별시 마포구 서교동 326-18 1층",
+          "website": "https://www.unplugged-hongdae.com/",
+          "phone": "070-4200-9251",
+          "seats": 60,
+          "kopisFacilityId": "FC002183",
           "instagram": "https://www.instagram.com/cafeunplugged/",
           "kakaoMaps": "http://place.map.kakao.com/27301267",
           "googleMaps": "https://maps.google.com/?cid=15139853402419538862&g_mp=EAAYBCAA",
@@ -774,20 +778,6 @@
               "imgSrc": null
             },
             {
-              "showdeeId": 862992,
-              "source": "showdee",
-              "artists": [
-                "새빛"
-              ],
-              "location": "카페 언플러그드 홍대",
-              "region": "hongdae",
-              "date": "2026-12-19",
-              "startTime": "2026-12-19T20:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214360",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
               "showdeeId": 863013,
               "source": "showdee",
               "artists": [
@@ -817,6 +807,34 @@
               "eventUrl": "https://www.instagram.com/p/DgpZCxeER7L/",
               "entry": "예매 정보 링크",
               "imgSrc": null
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF307409",
+              "kopisFacilityId": "FC002183",
+              "kopisStageId": "FC002183-01",
+              "title": "새빛 첫 번째 단독콘서트, 은하회랑 with 무지개여자예술학원",
+              "location": "카페 언플러그드 (카페 언플러그드)",
+              "date": "2026-12-19",
+              "showingTimes": [
+                "20:00"
+              ],
+              "artists": [
+                "새빛"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307409",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214360"
+              ],
+              "entry": "전석 33,000원",
+              "stage": "카페 언플러그드",
+              "title_en": "First Solo Concert of Saebik, Eunhah Courtyard with Mujiga Women's Art Academy",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214360"
+                }
+              ]
             }
           ]
         }
@@ -5583,56 +5601,201 @@
           "address_ko": "부산 부산진구 서면로 39",
           "address": "39 Seomyeon-ro, Busanjin District, Busan",
           "address_jibun": "부산 부산진구 부전동 521-1",
-          "website": "https://www.sangsangmadang.com/",
+          "website": "https://www.sangsangmadang.com/main/BS",
+          "phone": "051-809-5555",
+          "seats": 217,
+          "kopisFacilityId": "FC002785",
           "kakaoMaps": "http://place.map.kakao.com/1865152312",
           "googleMaps": "https://maps.google.com/?cid=2765917194925361861",
           "naverMaps": "https://map.naver.com/p/entry/place/1028110767",
           "ra_id": null,
           "events": [
             {
-              "showdeeId": 862973,
-              "source": "showdee",
+              "source": "kopis",
+              "kopisId": "PF308687",
+              "kopisFacilityId": "FC002785",
+              "kopisStageId": "FC002785-01",
+              "title": "Bump2Soul Live [부산]",
+              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
+              "date": "2026-12-26",
+              "showingTimes": [
+                "19:00"
+              ],
+              "artists": [
+                "이상혁",
+                "이시은",
+                "정영재",
+                "이찬민",
+                "손길현",
+                "범프투소울"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308687",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214486"
+              ],
+              "entry": "전석 77,000원",
+              "stage": "라이브홀",
+              "title_en": "Bump2Soul Live [Busan]",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214486"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF307285",
+              "kopisFacilityId": "FC002785",
+              "kopisStageId": "FC002785-05",
+              "title": "ONE DAY, 조선 펑크 데이 [부산]",
+              "location": "KT&G 상상마당 라이브홀 [부산] (라운지)",
+              "date": "2026-12-25",
+              "showingTimes": [
+                "16:00"
+              ],
+              "artists": [
+                101,
+                128,
+                "양동훈",
+                "한효빈",
+                "이동민",
+                "이재광",
+                "유영은",
+                100,
+                58,
+                102
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307285",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214356"
+              ],
+              "entry": "전석 40,000원",
+              "stage": "라운지",
+              "title_en": "ONE DAY, Joseon Punk Day [Busan]",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214356"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF307188",
+              "kopisFacilityId": "FC002785",
+              "kopisStageId": "FC002785-01",
+              "title": "UmYull 3rd Concert: Dear Cheska [부산]",
+              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
+              "date": "2026-12-19",
+              "showingTimes": [
+                "18:00"
+              ],
+              "artists": [
+                "최선율",
+                "최운율"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307188",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214269"
+              ],
+              "entry": "전석 88,000원",
+              "stage": "라이브홀",
+              "title_en": "UmYull 3rd Concert: Dear Cheska [Busan]"
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF306701",
+              "kopisFacilityId": "FC002785",
+              "kopisStageId": "FC002785-01",
+              "title": "ONE HOUR [부산] (12월)",
+              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
+              "date": "2026-12-18",
+              "showingTimes": [
+                "19:00"
+              ],
               "artists": [
                 99
               ],
-              "location": "KT&G 상상마당 부산",
-              "region": null,
-              "date": "2026-12-18",
-              "startTime": "2026-12-18T19:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214324",
-              "entry": "예매 링크",
-              "imgSrc": null
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306701",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214324"
+              ],
+              "entry": "전석 10,000원",
+              "stage": "라이브홀",
+              "title_en": "ONE HOUR [Busan] (December)",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214324"
+                }
+              ]
             },
             {
-              "showdeeId": 863035,
-              "source": "showdee",
-              "artists": [
-                100,
-                58,
-                101,
-                102
+              "source": "kopis",
+              "kopisId": "PF304741",
+              "kopisFacilityId": "FC002785",
+              "kopisStageId": "FC002785-01",
+              "title": "조규찬 콘서트: Hello, Again [부산]",
+              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
+              "date": "2027-01-02",
+              "showingTimes": [
+                "18:00"
               ],
-              "location": "KT&G 상상마당 부산",
-              "region": null,
-              "date": "2026-12-25",
-              "startTime": "2026-12-25T16:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214356",
-              "entry": "예매 링크",
-              "imgSrc": null
+              "artists": [
+                "조규찬"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304741",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015392"
+              ],
+              "entry": "전석 88,000원",
+              "stage": "라이브홀",
+              "title_en": "Jo Kyu-chan Concert: Hello, Again [Busan]"
             },
             {
-              "showdeeId": 863065,
-              "source": "showdee",
-              "artists": [
-                "범프투소울"
+              "source": "kopis",
+              "kopisId": "PF307823",
+              "kopisFacilityId": "FC002785",
+              "kopisStageId": "FC002785-01",
+              "title": "짙은 겨울 콘서트: 겨울이 짙어질 때 [부산]",
+              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
+              "date": "2027-02-13",
+              "showingTimes": [
+                "17:00"
               ],
-              "location": "KT&G 상상마당 부산",
-              "region": null,
-              "date": "2026-12-26",
-              "startTime": "2026-12-26T19:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214486",
-              "entry": "예매 링크",
-              "imgSrc": null
+              "artists": [
+                "성용욱"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307823",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017057"
+              ],
+              "entry": "전석 77,000원",
+              "stage": "라이브홀",
+              "title_en": "Deep Winter Concert: As Winter Deepens [Busan]"
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF307823",
+              "kopisFacilityId": "FC002785",
+              "kopisStageId": "FC002785-01",
+              "title": "짙은 겨울 콘서트: 겨울이 짙어질 때 [부산]",
+              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
+              "date": "2027-02-14",
+              "showingTimes": [
+                "16:00"
+              ],
+              "artists": [
+                "성용욱"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307823",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017057"
+              ],
+              "entry": "전석 77,000원",
+              "stage": "라이브홀",
+              "title_en": "Deep Winter Concert: As Winter Deepens [Busan]"
             }
           ]
         }
@@ -5652,127 +5815,15 @@
           "address_ko": "서울 마포구 어울마당로 65",
           "address": "65 Eoulmadang-ro, Mapo-gu, Seoul",
           "address_jibun": "서울 마포구 서교동 367-5",
-          "website": "https://www.sangsangmadang.com/",
+          "website": "https://www.sangsangmadang.com/main/HD",
+          "phone": "02-2014-2024",
+          "seats": 226,
+          "kopisFacilityId": "FC000328",
           "kakaoMaps": "http://place.map.kakao.com/8016441",
           "googleMaps": "https://maps.google.com/?cid=3935593571145011564",
           "naverMaps": "https://map.naver.com/p/entry/place/12124933",
           "ra_id": null,
           "events": [
-            {
-              "showdeeId": 862967,
-              "source": "showdee",
-              "artists": [
-                103,
-                104,
-                105,
-                106
-              ],
-              "location": "KT&G 상상마당 홍대",
-              "region": "hongdae",
-              "date": "2026-12-17",
-              "startTime": "2026-12-17T19:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214433",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 862991,
-              "source": "showdee",
-              "artists": [
-                107
-              ],
-              "location": "KT&G 상상마당 홍대",
-              "region": "hongdae",
-              "date": "2026-12-19",
-              "startTime": "2026-12-19T17:30:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214301",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 863007,
-              "source": "showdee",
-              "artists": [
-                "9와 숫자들"
-              ],
-              "location": "KT&G 상상마당 홍대",
-              "region": "hongdae",
-              "date": "2026-12-20",
-              "startTime": "2026-12-20T18:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214296",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 863029,
-              "source": "showdee",
-              "artists": [
-                108
-              ],
-              "location": "KT&G 상상마당 홍대",
-              "region": "hongdae",
-              "date": "2026-12-24",
-              "startTime": "2026-12-24T20:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214464",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 863059,
-              "source": "showdee",
-              "artists": [
-                "이고도"
-              ],
-              "location": "KT&G 상상마당 홍대",
-              "region": "hongdae",
-              "date": "2026-12-26",
-              "startTime": "2026-12-26T18:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214412",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 863072,
-              "source": "showdee",
-              "artists": [
-                "오지은"
-              ],
-              "location": "KT&G 상상마당 홍대",
-              "region": "hongdae",
-              "date": "2026-12-27",
-              "startTime": "2026-12-27T18:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214373",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 863085,
-              "source": "showdee",
-              "artists": [
-                109
-              ],
-              "location": "KT&G 상상마당 홍대",
-              "region": "hongdae",
-              "date": "2026-12-31",
-              "startTime": "2026-12-31T20:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214172",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 863088,
-              "source": "showdee",
-              "artists": [
-                109
-              ],
-              "location": "KT&G 상상마당 홍대",
-              "region": "hongdae",
-              "date": "2027-01-01",
-              "startTime": "2027-01-01T17:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214172",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
             {
               "showdeeId": 863092,
               "source": "showdee",
@@ -5788,18 +5839,376 @@
               "imgSrc": null
             },
             {
-              "showdeeId": 863096,
-              "source": "showdee",
+              "source": "kopis",
+              "kopisId": "PF308375",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "다다다 크리스마스 파티",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2026-12-24",
+              "showingTimes": [
+                "20:00"
+              ],
               "artists": [
+                "안현준",
+                "김상현",
+                "박현진",
+                "임진언",
+                108
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308375",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214464"
+              ],
+              "entry": "전석 55,000원",
+              "stage": "라이브홀",
+              "title_en": "Dadaa Christmas Party",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214464"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF308230",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "Oyamada Sohei Acoustic Live in Seoul",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2027-01-10",
+              "showingTimes": [
+                "17:00"
+              ],
+              "artists": [
+                "오야마다 소헤이",
                 "Oyamada Sohei 내한"
               ],
-              "location": "KT&G 상상마당 홍대",
-              "region": "hongdae",
-              "date": "2027-01-10",
-              "startTime": "2027-01-10T17:00:00.000+09:00",
-              "eventUrl": "https://www.ticketlink.co.kr/product/67336",
-              "entry": "예매 링크",
-              "imgSrc": null
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308230",
+              "ticketUrls": [
+                "http://www.ticketlink.co.kr/product/67336"
+              ],
+              "entry": "전석 66,000원",
+              "stage": "라이브홀",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://www.ticketlink.co.kr/product/67336"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF307938",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "이고도 정규 1집 발매 기념 단독 공연: 외곽의 사람",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2026-12-26",
+              "showingTimes": [
+                "18:00"
+              ],
+              "artists": [
+                "이고도"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307938",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214412"
+              ],
+              "entry": "전석 55,000원",
+              "stage": "라이브홀",
+              "title_en": "Ando's First Regular Album Release Celebration Exclusive Concert: People from Outside",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214412"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF307818",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "오지은 연말 콘서트: 겨울의 빛",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2026-12-27",
+              "showingTimes": [
+                "18:00"
+              ],
+              "artists": [
+                "오지은"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307818",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214373"
+              ],
+              "entry": "전석 77,000원",
+              "stage": "라이브홀",
+              "title_en": "Oh Ji-eun Year-End Concert: Light of Winter",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214373"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF307760",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "부산히든트랙 [서울]",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2026-12-17",
+              "showingTimes": [
+                "19:00"
+              ],
+              "artists": [
+                103,
+                104,
+                105,
+                106
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307760",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214433"
+              ],
+              "entry": "스탠딩 22,000원",
+              "stage": "라이브홀",
+              "title_en": "Busan Hidden Track [Seoul]",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214433"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF307526",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "MYTH & ROID Tour: I know your fire [서울]",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2026-12-25",
+              "showingTimes": [
+                "17:30"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307526",
+              "ticketUrls": [
+                "http://www.ticketlink.co.kr/product/67252"
+              ],
+              "entry": "VIP석 108,000원, 일반석 77,000원",
+              "stage": "라이브홀",
+              "title_en": "Myth & Roid Tour: I Know Your Fire [Seoul]"
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF307163",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "엔분의일",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2026-12-19",
+              "showingTimes": [
+                "17:30"
+              ],
+              "artists": [
+                107
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307163",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214301"
+              ],
+              "entry": "전석 66,000원",
+              "stage": "라이브홀",
+              "title_en": "Enbun's Day",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214301"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF306765",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "9와 숫자들 연말공연: 상상 and the Numbers",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2026-12-20",
+              "showingTimes": [
+                "18:00"
+              ],
+              "artists": [
+                "9와 숫자들"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306765",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214296"
+              ],
+              "entry": "현장판매 77,000원, 사전예약 69,000원",
+              "stage": "라이브홀",
+              "title_en": "The 9 & Numbers Year-End Show: Sang-sim and the Numbers",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214296"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF306661",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "찬민 EP 발매기념 단독공연: 呼吸法 호흡법",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2026-12-13",
+              "showingTimes": [
+                "17:00"
+              ],
+              "artists": [
+                "박찬민"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306661",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214282"
+              ],
+              "entry": "전석 66,000원",
+              "stage": "라이브홀",
+              "title_en": "Chammin EP Release Celebration Solo Performance: Breath Technique"
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF305211",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "김사월 연말 단독 공연: 밖은 너무 추워 나는",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2026-12-31",
+              "showingTimes": [
+                "20:00"
+              ],
+              "artists": [
+                109,
+                "이기현",
+                202,
+                203,
+                "전솔기",
+                "정수영"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305211",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214172"
+              ],
+              "entry": "전석 88,000원",
+              "stage": "라이브홀",
+              "title_en": "Kim Sawol Year-End Solo Performance: Outside is Too Cold, I",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214172"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF305211",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "김사월 연말 단독 공연: 밖은 너무 추워 나는",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2027-01-01",
+              "showingTimes": [
+                "17:00"
+              ],
+              "artists": [
+                109,
+                "이기현",
+                202,
+                203,
+                "전솔기",
+                "정수영"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305211",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214172"
+              ],
+              "entry": "전석 88,000원",
+              "stage": "라이브홀",
+              "title_en": "Kim Sawol Year-End Solo Performance: Outside is Too Cold, I",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214172"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF303839",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "Lovely Summer Chan (러블리서머짱) Live in Seoul: LSC 10th Anniversary GIG tour",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2027-01-11",
+              "showingTimes": [
+                "20:00"
+              ],
+              "artists": [
+                "이마이즈미 아이카",
+                "변지훈"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF303839",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214118"
+              ],
+              "entry": "전석 88,000원",
+              "stage": "라이브홀",
+              "title_en": "Lovely Summer Chan Live in Seoul: LSC 10th Anniversary GIG tour"
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF302097",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "NEE 1st Concert in KOREA: EXOTIC METTYA KANKOKU",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2026-12-18",
+              "showingTimes": [
+                "20:00"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF302097",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=213863"
+              ],
+              "entry": "전석 88,000원",
+              "stage": "라이브홀"
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF301280",
+              "kopisFacilityId": "FC000328",
+              "kopisStageId": "FC000328-01",
+              "title": "Aosaka: kurayamisaka & parannoul",
+              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
+              "date": "2027-01-09",
+              "showingTimes": [
+                "18:30"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF301280",
+              "ticketUrls": [
+                "https://ticket.yes24.com/Perf/60147"
+              ],
+              "entry": "스탠딩 88,000원",
+              "stage": "라이브홀"
             }
           ]
         }
@@ -18946,65 +19355,225 @@
           "address_ko": "서울특별시 종로구 세종대로 175",
           "address": "175, Sejong-daero, Jongno-gu, Seoul, Republic of Korea",
           "address_jibun": "서울특별시 종로구 세종로 81-3",
+          "website": "http://www.sejongpac.or.kr/",
+          "phone": "02-399-1000",
+          "kopisFacilityId": "FC000020",
           "kakaoMaps": "http://place.map.kakao.com/1847666883",
           "naverMaps": "https://naver.me/xhzGpufz",
           "ra_id": 294254,
           "events": [
             {
-              "showdeeId": 863018,
-              "source": "showdee",
-              "artists": [
-                "불나방스타쏘세지클럽"
+              "source": "kopis",
+              "kopisId": "PF307588",
+              "kopisFacilityId": "FC000020",
+              "kopisStageId": "FC000020-07",
+              "title": "원미연의 송년 콘서트: Happy New Year!",
+              "location": "세종문화회관 (세종S씨어터)",
+              "date": "2026-12-31",
+              "showingTimes": [
+                "19:00"
               ],
-              "location": "세종문화회관 S씨어터",
-              "region": null,
-              "date": "2026-12-23",
-              "startTime": "2026-12-23T19:30:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214138",
-              "entry": "예매 링크",
-              "imgSrc": null
+              "artists": [
+                "원미연"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307588",
+              "ticketUrls": [
+                "http://www.ticketlink.co.kr/product/67193",
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=P0004951",
+                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37889&menuNo=200320",
+                "https://ticket.yes24.com/Perf/61303"
+              ],
+              "entry": "VIP석 132,000원",
+              "stage": "세종S씨어터",
+              "title_en": "Won Mi-yeon's Year-End Concert: Happy New Year!"
             },
             {
-              "showdeeId": 863046,
-              "source": "showdee",
-              "artists": [
-                188
+              "source": "kopis",
+              "kopisId": "PF306258",
+              "kopisFacilityId": "FC000020",
+              "kopisStageId": "FC000020-07",
+              "title": "아름다운 싱어송라이터 시리즈, 허회경 연말 콘서트: Winter, With Love",
+              "location": "세종문화회관 (세종S씨어터)",
+              "date": "2026-12-30",
+              "showingTimes": [
+                "19:30"
               ],
-              "location": "세종문화회관 S씨어터",
-              "region": null,
-              "date": "2026-12-26",
-              "startTime": "2026-12-26T19:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214151",
-              "entry": "예매 링크",
-              "imgSrc": null
+              "artists": [
+                "허회경"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306258",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214244",
+                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37827&menuNo=200320"
+              ],
+              "entry": "전석 99,000원",
+              "stage": "세종S씨어터",
+              "title_en": "Beautiful Singer-Songwriter Series, Heo Hoe-kyung Year-End Concert: Winter, With Love"
             },
             {
-              "showdeeId": 863067,
-              "source": "showdee",
-              "artists": [
-                188
+              "source": "kopis",
+              "kopisId": "PF306246",
+              "kopisFacilityId": "FC000020",
+              "kopisStageId": "FC000020-07",
+              "title": "아름다운 싱어송라이터 시리즈: 윤지영 The Myth Of Sisyphus, a few weeks passed",
+              "location": "세종문화회관 (세종S씨어터)",
+              "date": "2026-12-29",
+              "showingTimes": [
+                "19:30"
               ],
-              "location": "세종문화회관 S씨어터",
-              "region": null,
-              "date": "2026-12-27",
-              "startTime": "2026-12-27T18:00:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214151",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 863082,
-              "source": "showdee",
               "artists": [
                 189
               ],
-              "location": "세종문화회관 S씨어터",
-              "region": null,
-              "date": "2026-12-29",
-              "startTime": "2026-12-29T19:30:00.000+09:00",
-              "eventUrl": "https://ticket.melon.com/performance/index.htm?prodId=214238",
-              "entry": "예매 링크",
-              "imgSrc": null
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306246",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214238",
+                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37826&menuNo=200320"
+              ],
+              "entry": "R석 88,000원",
+              "stage": "세종S씨어터",
+              "title_en": "Beautiful Singer-Songwriter Series: Whys Young The Myth Of Sisyphus",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214238"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF306216",
+              "kopisFacilityId": "FC000020",
+              "kopisStageId": "FC000020-07",
+              "title": "라틴 키친 루나 단독 콘서트: Candy Christmas",
+              "location": "세종문화회관 (세종S씨어터)",
+              "date": "2026-12-25",
+              "showingTimes": [
+                "18:00"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306216",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214246",
+                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37828&menuNo=200320#none"
+              ],
+              "entry": "R석 77,000원",
+              "stage": "세종S씨어터",
+              "title_en": "Latin Kitchen Luna Solo Concert: Candy Christmas"
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF306212",
+              "kopisFacilityId": "FC000020",
+              "kopisStageId": "FC000020-07",
+              "title": "아름다운 싱어송라이터 시리즈, 박찬영 연말 콘서트: 조용한 밤, 낮은 노래",
+              "location": "세종문화회관 (세종S씨어터)",
+              "date": "2026-12-24",
+              "showingTimes": [
+                "19:30"
+              ],
+              "artists": [
+                "박찬영"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306212",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214241",
+                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37829&menuNo=200320"
+              ],
+              "entry": "전석 88,000원",
+              "stage": "세종S씨어터",
+              "title_en": "Beautiful Singer-Songwriter Series, Park Chan-young Year-End Concert: Quiet Night, Day is Song"
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF304803",
+              "kopisFacilityId": "FC000020",
+              "kopisStageId": "FC000020-07",
+              "title": "백현진 연말 콘서트: 건강!",
+              "location": "세종문화회관 (세종S씨어터)",
+              "date": "2026-12-26",
+              "showingTimes": [
+                "19:00"
+              ],
+              "artists": [
+                188
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304803",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214151",
+                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37777&menuNo=200320"
+              ],
+              "entry": "R석 88,000원",
+              "stage": "세종S씨어터",
+              "title_en": "Bek Hyunjin Year-End Concert: Health!",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214151"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF304803",
+              "kopisFacilityId": "FC000020",
+              "kopisStageId": "FC000020-07",
+              "title": "백현진 연말 콘서트: 건강!",
+              "location": "세종문화회관 (세종S씨어터)",
+              "date": "2026-12-27",
+              "showingTimes": [
+                "18:00"
+              ],
+              "artists": [
+                188
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304803",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214151",
+                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37777&menuNo=200320"
+              ],
+              "entry": "R석 88,000원",
+              "stage": "세종S씨어터",
+              "title_en": "Bek Hyunjin Year-End Concert: Health!",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214151"
+                }
+              ]
+            },
+            {
+              "source": "kopis",
+              "kopisId": "PF304794",
+              "kopisFacilityId": "FC000020",
+              "kopisStageId": "FC000020-07",
+              "title": "불나방스타 쏘세지클럽 콘서트: 모여봐요 괴물의 농장",
+              "location": "세종문화회관 (세종S씨어터)",
+              "date": "2026-12-23",
+              "showingTimes": [
+                "19:30"
+              ],
+              "artists": [
+                "조문기",
+                "김준영",
+                "황현우",
+                201,
+                "양현모",
+                "불나방스타쏘세지클럽"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304794",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214138",
+                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37776&menuNo=200320"
+              ],
+              "entry": "R석 77,000원",
+              "stage": "세종S씨어터",
+              "title_en": "Firefly Star Sosage Club Concert: Gather Here, Monster Farm",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.melon.com/performance/index.htm?prodId=214138"
+                }
+              ]
             }
           ]
         }
@@ -24320,194 +24889,6 @@
             },
             {
               "source": "kopis",
-              "kopisId": "PF307588",
-              "kopisFacilityId": "FC000020",
-              "kopisStageId": "FC000020-07",
-              "title": "원미연의 송년 콘서트: Happy New Year!",
-              "location": "세종문화회관 (세종S씨어터)",
-              "date": "2026-12-31",
-              "showingTimes": [
-                "19:00"
-              ],
-              "artists": [
-                "원미연"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307588",
-              "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/67193",
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=P0004951",
-                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37889&menuNo=200320",
-                "https://ticket.yes24.com/Perf/61303"
-              ],
-              "entry": "VIP석 132,000원",
-              "stage": "세종S씨어터",
-              "title_en": "Won Mi-yeon's Year-End Concert: Happy New Year!"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF306258",
-              "kopisFacilityId": "FC000020",
-              "kopisStageId": "FC000020-07",
-              "title": "아름다운 싱어송라이터 시리즈, 허회경 연말 콘서트: Winter, With Love",
-              "location": "세종문화회관 (세종S씨어터)",
-              "date": "2026-12-30",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                "허회경"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306258",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214244",
-                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37827&menuNo=200320"
-              ],
-              "entry": "전석 99,000원",
-              "stage": "세종S씨어터",
-              "title_en": "Beautiful Singer-Songwriter Series, Heo Hoe-kyung Year-End Concert: Winter, With Love"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF306246",
-              "kopisFacilityId": "FC000020",
-              "kopisStageId": "FC000020-07",
-              "title": "아름다운 싱어송라이터 시리즈: 윤지영 The Myth Of Sisyphus, a few weeks passed",
-              "location": "세종문화회관 (세종S씨어터)",
-              "date": "2026-12-29",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                189
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306246",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214238",
-                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37826&menuNo=200320"
-              ],
-              "entry": "R석 88,000원",
-              "stage": "세종S씨어터",
-              "title_en": "Beautiful Singer-Songwriter Series: Whys Young The Myth Of Sisyphus"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF306216",
-              "kopisFacilityId": "FC000020",
-              "kopisStageId": "FC000020-07",
-              "title": "라틴 키친 루나 단독 콘서트: Candy Christmas",
-              "location": "세종문화회관 (세종S씨어터)",
-              "date": "2026-12-25",
-              "showingTimes": [
-                "18:00"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306216",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214246",
-                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37828&menuNo=200320#none"
-              ],
-              "entry": "R석 77,000원",
-              "stage": "세종S씨어터",
-              "title_en": "Latin Kitchen Luna Solo Concert: Candy Christmas"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF306212",
-              "kopisFacilityId": "FC000020",
-              "kopisStageId": "FC000020-07",
-              "title": "아름다운 싱어송라이터 시리즈, 박찬영 연말 콘서트: 조용한 밤, 낮은 노래",
-              "location": "세종문화회관 (세종S씨어터)",
-              "date": "2026-12-24",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                "박찬영"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306212",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214241",
-                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37829&menuNo=200320"
-              ],
-              "entry": "전석 88,000원",
-              "stage": "세종S씨어터",
-              "title_en": "Beautiful Singer-Songwriter Series, Park Chan-young Year-End Concert: Quiet Night, Day is Song"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF304803",
-              "kopisFacilityId": "FC000020",
-              "kopisStageId": "FC000020-07",
-              "title": "백현진 연말 콘서트: 건강!",
-              "location": "세종문화회관 (세종S씨어터)",
-              "date": "2026-12-26",
-              "showingTimes": [
-                "19:00"
-              ],
-              "artists": [
-                188
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304803",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214151",
-                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37777&menuNo=200320"
-              ],
-              "entry": "R석 88,000원",
-              "stage": "세종S씨어터",
-              "title_en": "Bek Hyunjin Year-End Concert: Health!"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF304803",
-              "kopisFacilityId": "FC000020",
-              "kopisStageId": "FC000020-07",
-              "title": "백현진 연말 콘서트: 건강!",
-              "location": "세종문화회관 (세종S씨어터)",
-              "date": "2026-12-27",
-              "showingTimes": [
-                "18:00"
-              ],
-              "artists": [
-                188
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304803",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214151",
-                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37777&menuNo=200320"
-              ],
-              "entry": "R석 88,000원",
-              "stage": "세종S씨어터",
-              "title_en": "Bek Hyunjin Year-End Concert: Health!"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF304794",
-              "kopisFacilityId": "FC000020",
-              "kopisStageId": "FC000020-07",
-              "title": "불나방스타 쏘세지클럽 콘서트: 모여봐요 괴물의 농장",
-              "location": "세종문화회관 (세종S씨어터)",
-              "date": "2026-12-23",
-              "showingTimes": [
-                "19:30"
-              ],
-              "artists": [
-                "조문기",
-                "김준영",
-                "황현우",
-                201,
-                "양현모"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304794",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214138",
-                "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37776&menuNo=200320"
-              ],
-              "entry": "R석 77,000원",
-              "stage": "세종S씨어터",
-              "title_en": "Firefly Star Sosage Club Concert: Gather Here, Monster Farm"
-            },
-            {
-              "source": "kopis",
               "kopisId": "PF300186",
               "kopisFacilityId": "FC000020",
               "kopisStageId": "FC000020-02",
@@ -27381,335 +27762,6 @@
           "googleMaps": "https://maps.google.com/?cid=17138761068685896138&g_mp=EAAYBCAA",
           "naverMaps": "https://map.naver.com/p/entry/place/13413111",
           "events": []
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            126.92114200000003,
-            37.550925
-          ]
-        },
-        "properties": {
-          "name_ko": "KT&G 상상마당 라이브홀 [마포]",
-          "name": "KT&G Sangsangmadang Live Hall [Mapo]",
-          "nameRomanized": true,
-          "address_ko": "서울특별시 마포구 어울마당로 65 (서교동)",
-          "website": "http://www.sangsangmadang.com/",
-          "phone": "02-2014-2024",
-          "seats": 226,
-          "kopisFacilityId": "FC000328",
-          "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF308375",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "다다다 크리스마스 파티",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2026-12-24",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "안현준",
-                "김상현",
-                "박현진",
-                "임진언"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308375",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214464"
-              ],
-              "entry": "전석 55,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]",
-              "title_en": "Dadaa Christmas Party"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF308230",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "Oyamada Sohei Acoustic Live in Seoul",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2027-01-10",
-              "showingTimes": [
-                "17:00"
-              ],
-              "artists": [
-                "오야마다 소헤이"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308230",
-              "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/67336"
-              ],
-              "entry": "전석 66,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF307938",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "이고도 정규 1집 발매 기념 단독 공연: 외곽의 사람",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2026-12-26",
-              "showingTimes": [
-                "18:00"
-              ],
-              "artists": [
-                "이고도"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307938",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214412"
-              ],
-              "entry": "전석 55,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]",
-              "title_en": "Ando's First Regular Album Release Celebration Exclusive Concert: People from Outside"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF307818",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "오지은 연말 콘서트: 겨울의 빛",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2026-12-27",
-              "showingTimes": [
-                "18:00"
-              ],
-              "artists": [
-                "오지은"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307818",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214373"
-              ],
-              "entry": "전석 77,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]",
-              "title_en": "Oh Ji-eun Year-End Concert: Light of Winter"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF307760",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "부산히든트랙 [서울]",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2026-12-17",
-              "showingTimes": [
-                "19:00"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307760",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214433"
-              ],
-              "entry": "스탠딩 22,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]",
-              "title_en": "Busan Hidden Track [Seoul]"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF307526",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "MYTH & ROID Tour: I know your fire [서울]",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2026-12-25",
-              "showingTimes": [
-                "17:30"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307526",
-              "ticketUrls": [
-                "http://www.ticketlink.co.kr/product/67252"
-              ],
-              "entry": "VIP석 108,000원, 일반석 77,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]",
-              "title_en": "Myth & Roid Tour: I Know Your Fire [Seoul]"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF307163",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "엔분의일",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2026-12-19",
-              "showingTimes": [
-                "17:30"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307163",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214301"
-              ],
-              "entry": "전석 66,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]",
-              "title_en": "Enbun's Day"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF306765",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "9와 숫자들 연말공연: 상상 and the Numbers",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2026-12-20",
-              "showingTimes": [
-                "18:00"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306765",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214296"
-              ],
-              "entry": "현장판매 77,000원, 사전예약 69,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]",
-              "title_en": "The 9 & Numbers Year-End Show: Sang-sim and the Numbers"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF306661",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "찬민 EP 발매기념 단독공연: 呼吸法 호흡법",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2026-12-13",
-              "showingTimes": [
-                "17:00"
-              ],
-              "artists": [
-                "박찬민"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306661",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214282"
-              ],
-              "entry": "전석 66,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]",
-              "title_en": "Chammin EP Release Celebration Solo Performance: Breath Technique"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF305211",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "김사월 연말 단독 공연: 밖은 너무 추워 나는",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2026-12-31",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                109,
-                "이기현",
-                202,
-                203,
-                "전솔기",
-                "정수영"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305211",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214172"
-              ],
-              "entry": "전석 88,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]",
-              "title_en": "Kim Sawol Year-End Solo Performance: Outside is Too Cold, I"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF305211",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "김사월 연말 단독 공연: 밖은 너무 추워 나는",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2027-01-01",
-              "showingTimes": [
-                "17:00"
-              ],
-              "artists": [
-                109,
-                "이기현",
-                202,
-                203,
-                "전솔기",
-                "정수영"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305211",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214172"
-              ],
-              "entry": "전석 88,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]",
-              "title_en": "Kim Sawol Year-End Solo Performance: Outside is Too Cold, I"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF303839",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "Lovely Summer Chan (러블리서머짱) Live in Seoul: LSC 10th Anniversary GIG tour",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2027-01-11",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [
-                "이마이즈미 아이카",
-                "변지훈"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF303839",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214118"
-              ],
-              "entry": "전석 88,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]",
-              "title_en": "Lovely Summer Chan Live in Seoul: LSC 10th Anniversary GIG tour"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF302097",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "NEE 1st Concert in KOREA: EXOTIC METTYA KANKOKU",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2026-12-18",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF302097",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=213863"
-              ],
-              "entry": "전석 88,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF301280",
-              "kopisFacilityId": "FC000328",
-              "kopisStageId": "FC000328-01",
-              "title": "Aosaka: kurayamisaka & parannoul",
-              "location": "KT&G 상상마당 라이브홀 [마포] (KT&G 상상마당 라이브홀 [마포] )",
-              "date": "2027-01-09",
-              "showingTimes": [
-                "18:30"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF301280",
-              "ticketUrls": [
-                "https://ticket.yes24.com/Perf/60147"
-              ],
-              "entry": "스탠딩 88,000원",
-              "stage": "KT&G 상상마당 라이브홀 [마포]"
-            }
-          ]
         }
       },
       {
@@ -41411,48 +41463,6 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            126.9292123,
-            37.5555046
-          ]
-        },
-        "properties": {
-          "name_ko": "카페 언플러그드",
-          "name": "Cafe Eonpeulreogeudeu",
-          "nameRomanized": true,
-          "address_ko": "서울특별시 마포구 와우산로33길 26 (서교동)",
-          "website": "https://www.facebook.com/cafeunplugged.music",
-          "phone": "070-4200-9251",
-          "seats": 60,
-          "kopisFacilityId": "FC002183",
-          "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF307409",
-              "kopisFacilityId": "FC002183",
-              "kopisStageId": "FC002183-01",
-              "title": "새빛 첫 번째 단독콘서트, 은하회랑 with 무지개여자예술학원",
-              "location": "카페 언플러그드 (카페 언플러그드)",
-              "date": "2026-12-19",
-              "showingTimes": [
-                "20:00"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307409",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214360"
-              ],
-              "entry": "전석 33,000원",
-              "stage": "카페 언플러그드",
-              "title_en": "First Solo Concert of Saebik, Eunhah Courtyard with Mujiga Women's Art Academy"
-            }
-          ]
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
             127.1766584,
             37.606916
           ]
@@ -42597,190 +42607,6 @@
           "seats": 151,
           "kopisFacilityId": "FC002766",
           "events": []
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            129.0573028,
-            35.1542715
-          ]
-        },
-        "properties": {
-          "name_ko": "KT&G 상상마당 라이브홀 [부산]",
-          "name": "KT&G Sangsangmadang Live Hall Busan",
-          "address_ko": "부산광역시 부산진구 서면로 39 (부전동)",
-          "website": "https://www.sangsangmadang.com/main/BS",
-          "phone": "051-809-5555",
-          "seats": 217,
-          "kopisFacilityId": "FC002785",
-          "events": [
-            {
-              "source": "kopis",
-              "kopisId": "PF308687",
-              "kopisFacilityId": "FC002785",
-              "kopisStageId": "FC002785-01",
-              "title": "Bump2Soul Live [부산]",
-              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
-              "date": "2026-12-26",
-              "showingTimes": [
-                "19:00"
-              ],
-              "artists": [
-                "이상혁",
-                "이시은",
-                "정영재",
-                "이찬민",
-                "손길현"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308687",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214486"
-              ],
-              "entry": "전석 77,000원",
-              "stage": "라이브홀",
-              "title_en": "Bump2Soul Live [Busan]"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF307285",
-              "kopisFacilityId": "FC002785",
-              "kopisStageId": "FC002785-05",
-              "title": "ONE DAY, 조선 펑크 데이 [부산]",
-              "location": "KT&G 상상마당 라이브홀 [부산] (라운지)",
-              "date": "2026-12-25",
-              "showingTimes": [
-                "16:00"
-              ],
-              "artists": [
-                101,
-                128,
-                "양동훈",
-                "한효빈",
-                "이동민",
-                "이재광",
-                "유영은"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307285",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214356"
-              ],
-              "entry": "전석 40,000원",
-              "stage": "라운지",
-              "title_en": "ONE DAY, Joseon Punk Day [Busan]"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF307188",
-              "kopisFacilityId": "FC002785",
-              "kopisStageId": "FC002785-01",
-              "title": "UmYull 3rd Concert: Dear Cheska [부산]",
-              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
-              "date": "2026-12-19",
-              "showingTimes": [
-                "18:00"
-              ],
-              "artists": [
-                "최선율",
-                "최운율"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307188",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214269"
-              ],
-              "entry": "전석 88,000원",
-              "stage": "라이브홀",
-              "title_en": "UmYull 3rd Concert: Dear Cheska [Busan]"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF306701",
-              "kopisFacilityId": "FC002785",
-              "kopisStageId": "FC002785-01",
-              "title": "ONE HOUR [부산] (12월)",
-              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
-              "date": "2026-12-18",
-              "showingTimes": [
-                "19:00"
-              ],
-              "artists": [],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306701",
-              "ticketUrls": [
-                "https://ticket.melon.com/performance/index.htm?prodId=214324"
-              ],
-              "entry": "전석 10,000원",
-              "stage": "라이브홀",
-              "title_en": "ONE HOUR [Busan] (December)"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF304741",
-              "kopisFacilityId": "FC002785",
-              "kopisStageId": "FC002785-01",
-              "title": "조규찬 콘서트: Hello, Again [부산]",
-              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
-              "date": "2027-01-02",
-              "showingTimes": [
-                "18:00"
-              ],
-              "artists": [
-                "조규찬"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF304741",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015392"
-              ],
-              "entry": "전석 88,000원",
-              "stage": "라이브홀",
-              "title_en": "Jo Kyu-chan Concert: Hello, Again [Busan]"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF307823",
-              "kopisFacilityId": "FC002785",
-              "kopisStageId": "FC002785-01",
-              "title": "짙은 겨울 콘서트: 겨울이 짙어질 때 [부산]",
-              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
-              "date": "2027-02-13",
-              "showingTimes": [
-                "17:00"
-              ],
-              "artists": [
-                "성용욱"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307823",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017057"
-              ],
-              "entry": "전석 77,000원",
-              "stage": "라이브홀",
-              "title_en": "Deep Winter Concert: As Winter Deepens [Busan]"
-            },
-            {
-              "source": "kopis",
-              "kopisId": "PF307823",
-              "kopisFacilityId": "FC002785",
-              "kopisStageId": "FC002785-01",
-              "title": "짙은 겨울 콘서트: 겨울이 짙어질 때 [부산]",
-              "location": "KT&G 상상마당 라이브홀 [부산] (라이브홀)",
-              "date": "2027-02-14",
-              "showingTimes": [
-                "16:00"
-              ],
-              "artists": [
-                "성용욱"
-              ],
-              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307823",
-              "ticketUrls": [
-                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017057"
-              ],
-              "entry": "전석 77,000원",
-              "stage": "라이브홀",
-              "title_en": "Deep Winter Concert: As Winter Deepens [Busan]"
-            }
-          ]
         }
       },
       {

@@ -434,10 +434,21 @@
     "alias": [
       "언플러그드 홍대",
       "언플러그드 홍대 (Unplugged Hongdae)",
-      "카페 언플러그드 홍대"
+      "카페 언플러그드 홍대",
+      "카페 언플러그드"
     ],
     "instagram": "https://www.instagram.com/cafeunplugged/",
-    "_dir": "카페_언플러그드_홍대"
+    "_dir": "카페_언플러그드_홍대",
+    "website": "https://www.unplugged-hongdae.com/",
+    "kopis_id": "FC002183",
+    "stages": [
+      {
+        "name_ko": "카페 언플러그드",
+        "kopis_id": "FC002183-01"
+      }
+    ],
+    "phone": "070-4200-9251",
+    "seats": 60
   },
   {
     "name": "Cafe Unplugged Lounge",
@@ -3346,9 +3357,38 @@
     "googleMaps": "https://maps.google.com/?cid=2765917194925361861",
     "ra_id": null,
     "address": "39 Seomyeon-ro, Busanjin District, Busan",
-    "website": "https://www.sangsangmadang.com/",
+    "website": "https://www.sangsangmadang.com/main/BS",
     "naverMaps": "https://map.naver.com/p/entry/place/1028110767",
-    "_dir": "6_부산_ktg상상마당부산_ktgsangsangmadangbusan"
+    "_dir": "6_부산_ktg상상마당부산_ktgsangsangmadangbusan",
+    "kopis_id": "FC002785",
+    "stages": [
+      {
+        "name_ko": "라이브홀",
+        "kopis_id": "FC002785-01",
+        "alias": [
+          "KT&G 상상마당 라이브홀 [부산]",
+          "KT&G상상마당 부산 라이브홀"
+        ]
+      },
+      {
+        "name_ko": "특설무대 (야외)",
+        "kopis_id": "FC002785-02"
+      },
+      {
+        "name_ko": "루프탑 (13F)",
+        "kopis_id": "FC002785-03"
+      },
+      {
+        "name_ko": "댄스 스튜디오 (B1)",
+        "kopis_id": "FC002785-04"
+      },
+      {
+        "name_ko": "라운지",
+        "kopis_id": "FC002785-05"
+      }
+    ],
+    "phone": "051-809-5555",
+    "seats": 217
   },
   {
     "name": "KT&G Sangsangmadang Hongdae",
@@ -3361,9 +3401,36 @@
     "googleMaps": "https://maps.google.com/?cid=3935593571145011564",
     "ra_id": null,
     "address": "65 Eoulmadang-ro, Mapo-gu, Seoul",
-    "website": "https://www.sangsangmadang.com/",
+    "website": "https://www.sangsangmadang.com/main/HD",
     "naverMaps": "https://map.naver.com/p/entry/place/12124933",
-    "_dir": "8_서울_ktg상상마당홍대_ktgsangsangmadanghongdae"
+    "_dir": "8_서울_ktg상상마당홍대_ktgsangsangmadanghongdae",
+    "kopis_id": "FC000328",
+    "stages": [
+      {
+        "name_ko": "라이브홀",
+        "kopis_id": "FC000328-01",
+        "alias": [
+          "KT&G 상상마당 라이브홀 [마포]",
+          "KT&G상상마당 홍대 라이브홀"
+        ]
+      },
+      {
+        "name_ko": "시네마",
+        "kopis_id": "FC000328-02",
+        "alias": [
+          "KT&G 상상마당 시네마"
+        ]
+      },
+      {
+        "name_ko": "홍대갤러리",
+        "kopis_id": "FC000328-03",
+        "alias": [
+          "KT&G 상상마당 홍대갤러리"
+        ]
+      }
+    ],
+    "phone": "02-2014-2024",
+    "seats": 226
   },
   {
     "name": "Khakis Seongsu",
@@ -10306,21 +10373,6 @@
     ]
   },
   {
-    "name": "Sejong S Theater",
-    "name_ko": "세종문화회관 S씨어터",
-    "ra_id": 294254,
-    "address": "175, Sejong-daero, Jongno-gu, Seoul, Republic of Korea",
-    "address_ko": "서울특별시 종로구 세종대로 175",
-    "address_jibun": "서울특별시 종로구 세종로 81-3",
-    "lat": 37.5725156,
-    "lng": 126.9754217,
-    "naverMaps": "https://naver.me/xhzGpufz",
-    "kakaoMaps": "http://place.map.kakao.com/1847666883",
-    "alias": [
-      "세종문화회관 S씨어터"
-    ]
-  },
-  {
     "name": "Bar Samut",
     "name_ko": "바 사뭇",
     "address": "74, World Cup-ro 19-gil, Mapo-gu, Seoul, Republic of Korea",
@@ -13924,7 +13976,21 @@
       },
       {
         "name_ko": "세종S씨어터",
-        "kopis_id": "FC000020-07"
+        "kopis_id": "FC000020-07",
+        "name": "Sejong S Theater",
+        "ra_id": 294254,
+        "address": "175, Sejong-daero, Jongno-gu, Seoul, Republic of Korea",
+        "address_ko": "서울특별시 종로구 세종대로 175",
+        "address_jibun": "서울특별시 종로구 세종로 81-3",
+        "lat": 37.5725156,
+        "lng": 126.9754217,
+        "naverMaps": "https://naver.me/xhzGpufz",
+        "kakaoMaps": "http://place.map.kakao.com/1847666883",
+        "alias": [
+          "세종문화회관 S씨어터"
+        ],
+        "mapName": "세종문화회관 S씨어터",
+        "pinName": "세종문화회관 S씨어터"
       },
       {
         "name_ko": "뜨락 (야외공간) (폐관)",
@@ -15294,31 +15360,6 @@
     "phone": "032-760-3400",
     "seats": 808,
     "name": "Incheon Student Education and Culture Center"
-  },
-  {
-    "name_ko": "KT&G 상상마당 라이브홀 [마포]",
-    "address_ko": "서울특별시 마포구 어울마당로 65 (서교동)",
-    "lat": 37.550925,
-    "lng": 126.92114200000003,
-    "kopis_imported": true,
-    "kopis_id": "FC000328",
-    "stages": [
-      {
-        "name_ko": "KT&G 상상마당 라이브홀 [마포]",
-        "kopis_id": "FC000328-01"
-      },
-      {
-        "name_ko": "KT&G 상상마당 시네마",
-        "kopis_id": "FC000328-02"
-      },
-      {
-        "name_ko": "KT&G 상상마당 홍대갤러리",
-        "kopis_id": "FC000328-03"
-      }
-    ],
-    "website": "http://www.sangsangmadang.com/",
-    "phone": "02-2014-2024",
-    "seats": 226
   },
   {
     "name_ko": "평택시북부문예회관",
@@ -21223,23 +21264,6 @@
     "seats": 70
   },
   {
-    "name_ko": "카페 언플러그드",
-    "address_ko": "서울특별시 마포구 와우산로33길 26 (서교동)",
-    "lat": 37.5555046,
-    "lng": 126.9292123,
-    "kopis_imported": true,
-    "kopis_id": "FC002183",
-    "stages": [
-      {
-        "name_ko": "카페 언플러그드",
-        "kopis_id": "FC002183-01"
-      }
-    ],
-    "website": "https://www.facebook.com/cafeunplugged.music",
-    "phone": "070-4200-9251",
-    "seats": 60
-  },
-  {
     "name_ko": "남양주체육문화센터",
     "address_ko": "경기도 남양주시 다산지금로 91 (이패동)",
     "lat": 37.606916,
@@ -22033,40 +22057,6 @@
     ],
     "phone": "031-481-0571",
     "seats": 151
-  },
-  {
-    "name_ko": "KT&G 상상마당 라이브홀 [부산]",
-    "address_ko": "부산광역시 부산진구 서면로 39 (부전동)",
-    "lat": 35.1542715,
-    "lng": 129.0573028,
-    "kopis_imported": true,
-    "kopis_id": "FC002785",
-    "stages": [
-      {
-        "name_ko": "라이브홀",
-        "kopis_id": "FC002785-01"
-      },
-      {
-        "name_ko": "특설무대 (야외)",
-        "kopis_id": "FC002785-02"
-      },
-      {
-        "name_ko": "루프탑 (13F)",
-        "kopis_id": "FC002785-03"
-      },
-      {
-        "name_ko": "댄스 스튜디오 (B1)",
-        "kopis_id": "FC002785-04"
-      },
-      {
-        "name_ko": "라운지",
-        "kopis_id": "FC002785-05"
-      }
-    ],
-    "website": "https://www.sangsangmadang.com/main/BS",
-    "phone": "051-809-5555",
-    "seats": 217,
-    "name": "KT&G Sangsangmadang Live Hall Busan"
   },
   {
     "name_ko": "로라뮤직-바인홀",
