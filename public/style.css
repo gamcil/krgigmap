@@ -677,6 +677,14 @@ span.flatpickr-weekday {
     }
 }
 
+@media (max-width: 768px) and (display-mode: standalone) {
+    /* Size the installed app from the viewport on a cold launch. */
+    html,
+    body {
+        height: 100vh;
+    }
+}
+
 @media (max-width: 768px) {
     .mobile-only {
         display: block;
