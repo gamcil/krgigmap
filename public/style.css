@@ -13,6 +13,12 @@
     --dark-color: #e6e1e3;   
     --dark-color-2: #cbc4cc;
     --kopis-color: #168472;
+    --app-surface: light-dark(var(--light-bg), var(--dark-panel));
+}
+
+html,
+body {
+    background-color: var(--app-surface);
 }
 
 html,
@@ -665,6 +671,11 @@ span.flatpickr-weekday {
     background: light-dark(#e6e6e6, rgba(150, 150, 150, 0.5));
 }
 
+@media (max-width: 768px) and (display-mode: browser) {
+    #map {
+        height: 100dvh;
+    }
+}
 
 @media (max-width: 768px) {
     .mobile-only {
@@ -716,23 +727,28 @@ span.flatpickr-weekday {
 
     #event-sheet:not([hidden]) {
         --event-sheet-padding-end: max(12px, env(safe-area-inset-right));
+        --event-sheet-height-limit: min(82%, calc(100% - 66px - env(safe-area-inset-top)));
         position: absolute;
         inset: auto 0 0;
         z-index: 10;
         display: flex;
         flex-direction: column;
         box-sizing: border-box;
-        max-height: min(82dvh, calc(100% - 66px - env(safe-area-inset-top)));
+        max-height: var(--event-sheet-height-limit);
         padding: 0 var(--event-sheet-padding-end) env(safe-area-inset-bottom) max(12px, env(safe-area-inset-left));
         border: 1px solid light-dark(#dcd5dd, #48434a);
         border-bottom: 0;
         border-radius: 8px 8px 0 0;
-        background: light-dark(var(--light-bg), var(--dark-panel));
+        background: var(--app-surface);
         color: light-dark(var(--light-color), var(--dark-color));
     }
 
     #event-sheet[data-view="browse"] {
-        height: min(82dvh, calc(100% - 66px - env(safe-area-inset-top)));
+        height: var(--event-sheet-height-limit);
+    }
+
+    #event-sheet .event-sheet-scroll {
+        padding-block-end: max(0px, calc(12px - env(safe-area-inset-bottom)));
     }
 
     #event-sheet[data-view="browse"] .event-sheet-scroll:not([hidden]) {
@@ -747,11 +763,11 @@ span.flatpickr-weekday {
 
     #event-sheet[data-view="peek"],
     #event-sheet[data-view="venue"] {
-        max-height: min(42dvh, calc(100% - 66px - env(safe-area-inset-top)));
+        max-height: min(42%, calc(100% - 66px - env(safe-area-inset-top)));
     }
 
     #event-sheet[data-view="detail"] {
-        max-height: min(60dvh, calc(100% - 106px - env(safe-area-inset-top)));
+        max-height: min(60%, calc(100% - 106px - env(safe-area-inset-top)));
     }
 }
 
@@ -1435,7 +1451,7 @@ span.flatpickr-weekday {
 @media (max-width: 768px) {
     #map .maplibregl-ctrl-bottom-left,
     #map .maplibregl-ctrl-bottom-right {
-        bottom: var(--event-sheet-height, 0px);
+        bottom: max(var(--event-sheet-height, 0px), env(safe-area-inset-bottom));
     }
 
     #map .maplibregl-ctrl-top-left,
