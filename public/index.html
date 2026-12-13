@@ -21,10 +21,10 @@
 
   <!-- Local CSS-->
   <link rel="stylesheet" href="./icons.lucide.css">
-  <link rel="stylesheet" href="./style.css?v=45">
+  <link rel="stylesheet" href="./style.css?v=61">
 
   <!-- App -->
-  <script type="module" src="./script.js?v=41"></script>
+  <script type="module" src="./script.js?v=59"></script>
 
   <template id="popup-event-template">
     <div class="popup-event">
@@ -43,6 +43,9 @@
   </template>
   <template id="event-location-icon">
     <svg class="event-meta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+  </template>
+  <template id="event-lineup-icon">
+    <svg class="event-meta-icon" viewBox="0 0 24 24" role="img" aria-label="Lineup"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg>
   </template>
 
   <template id="venue-card-template">
@@ -76,6 +79,10 @@
 
 <body>
   <div id="map">
+    <details id="event-map-legend">
+      <summary>Legend</summary>
+      <ul id="event-marker-key" aria-label="Map marker key"></ul>
+    </details>
     <button id="event-info-toggle" class="mobile-only" type="button" aria-label="Open calendar" aria-controls="event-inline-calendar" aria-expanded="false">📅 <span id="calendar-date-label">Calendar</span></button>
     <div id="event-info">
       <div class="event-info-title-row">
@@ -90,29 +97,27 @@
             <span class="event-info-stat"><strong id="event-info-artist-count"></strong> artists</span>
             <span class="event-info-stat"><strong id="event-info-venue-count"></strong> venues</span>
             <span class="event-info-stat"><strong id="event-info-date-count"></strong> dates</span>
-            <span id="event-info-date-range">Through <time id="event-info-end-date"></time></span>
+          </div>
+          <div class="event-source-credits">
+            <span>Data from</span>
+            <a href="https://showdeerocks.com/">쇼디락스</a>
+            <a href="https://ra.co" aria-label="RA (Resident Advisor)">RA</a>
+            <a href="https://kopis.or.kr/" title="(재)예술경영지원센터 공연예술통합전산망">KOPIS</a>
           </div>
         </div>
         <div id="event-info-header">
           <div class="event-map-options">
-            <div class="event-source-credits">
-              <span>Data from</span>
-              <a href="https://showdeerocks.com/">쇼디락스</a>
-              <a href="https://ra.co" aria-label="RA (Resident Advisor)">RA</a>
-              <a href="https://kopis.or.kr/" title="(재)예술경영지원센터 공연예술통합전산망">KOPIS</a>
-            </div>
+            <fieldset id="map-filters" aria-label="Event sources">
+              <label class="filter-showdee"><input type="checkbox" name="event-source" value="showdee" checked> 쇼디락스</label>
+              <label class="filter-ra"><input type="checkbox" name="event-source" value="ra" checked> RA</label>
+              <label class="filter-kopis"><input type="checkbox" name="event-source" value="kopis" checked> KOPIS</label>
+            </fieldset>
             <label class="event-inactive-toggle">
-              <input type="checkbox" id="show-inactive" role="switch" checked>
+              <input type="checkbox" id="show-inactive" role="switch">
               <span aria-hidden="true"></span>
               Inactive venues
             </label>
           </div>
-          <fieldset id="map-filters">
-            <legend>Event sources</legend>
-            <label class="filter-showdee"><input type="checkbox" name="event-source" value="showdee" checked> 쇼디락스</label>
-            <label class="filter-ra"><input type="checkbox" name="event-source" value="ra" checked> RA</label>
-            <label class="filter-kopis"><input type="checkbox" name="event-source" value="kopis" checked> KOPIS</label>
-          </fieldset>
         </div>
       </div>
       <div id="event-calendar"></div>
@@ -149,24 +154,25 @@
           </div>
           <button id="event-near-me" type="button" aria-pressed="false">Near me</button>
         </div>
-        <div class="event-filter-row">
-          <fieldset id="event-list-sources" aria-label="Sources">
-            <label class="filter-showdee"><input type="checkbox" value="showdee" checked> 쇼디락스</label>
-            <label class="filter-ra"><input type="checkbox" value="ra" checked> RA</label>
-            <label class="filter-kopis"><input type="checkbox" value="kopis" checked> KOPIS</label>
-          </fieldset>
-          <select id="event-list-time" aria-label="Start time">
-            <option value="">Any time</option>
-            <option value="after-five">5 pm or later</option>
-            <option value="daytime">Before 6 pm</option>
-            <option value="evening">6–9 pm</option>
-            <option value="late">9 pm or later</option>
-          </select>
-        </div>
+        <fieldset id="event-list-genres" aria-label="Music genres">
+          <label><input type="checkbox" value="indie" checked><span>Indie</span></label>
+          <label><input type="checkbox" value="electronic" checked><span>Electronic</span></label>
+          <label><input type="checkbox" value="gigs" checked><span>Popular music</span></label>
+          <label><input type="checkbox" value="classical" checked><span>Classical</span></label>
+          <label><input type="checkbox" value="gugak" checked><span>Gugak</span></label>
+        </fieldset>
         <div class="event-results-bar">
           <h3 id="event-list-date" hidden></h3>
           <div class="event-result-summary">
+            <select id="event-list-time" aria-label="Start time">
+              <option value="">Any time</option>
+              <option value="after-five">5 pm or later</option>
+              <option value="daytime">Before 6 pm</option>
+              <option value="evening">6–9 pm</option>
+              <option value="late">9 pm or later</option>
+            </select>
             <label id="event-search-dates" hidden><input id="event-search-all-dates" type="checkbox" checked> All dates</label>
+            <span id="event-source-status" hidden></span>
             <span id="event-results-count" role="status"></span>
           </div>
         </div>

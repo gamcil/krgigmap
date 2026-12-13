@@ -1,37 +1,47 @@
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.mjs';
 
-/**
- * Create and add variants of the default Maplibre marker to use in symbol layers
- * taken from https://github.com/bogind/maplibre_addMarkerImage
- */
-maplibregl.Map.prototype.addMarkerImage = function (id, options = {}, callback) {
-    try {
-        let marker = new maplibregl.Marker(options);
-        let svgDoc;
-        if (!options || !options.element) {
-            svgDoc = marker._element.firstChild;// default marker
-        } else {
-            svgDoc = marker._element; // for SVG elements
-        }
-        let markerSVG = new XMLSerializer().serializeToString(svgDoc);
-        let markerImg = new Image(svgDoc.width.baseVal.value * 3, svgDoc.height.baseVal.value * 3);
-        markerImg.src = 'data:image/svg+xml;base64,' + window.btoa(markerSVG);
-        markerImg.decode()
-            .then(() => {
-                if (!this.hasImage(id)) this.addImage(id, markerImg, { pixelRatio: 3 });
-                if (callback) {
-                    callback()
-                }
-            })
-            .catch((encodingError) => {
-                console.error("Image Encoding Error")
-                console.error(encodingError)
-            });
+// Indie and Classical glyph credits are in marker-icon-licenses.txt.
+const eventMarkers = {
+    indie: { label: 'Indie', color: '#087e7b', glyph: '<svg x="-1" y="-1" width="18" height="18" viewBox="0 0 32 32" fill="#fff" stroke="none"><path d="M30.8,2.6l-1.4-1.4c-0.3-0.3-0.9-0.4-1.3-0.1l-4.3,2.9c-0.2,0.2-0.4,0.4-0.4,0.7c0,0.3,0.1,0.6,0.3,0.8l0,0l-5.3,5.3 L1.8,15.9c-0.4,0.1-0.7,0.5-0.7,0.9c0,0.4,0.2,0.8,0.6,1l9,3.5l3.5,9c0.1,0.4,0.5,0.6,0.9,0.6c0,0,0,0,0,0c0.4,0,0.8-0.3,0.9-0.7 L21.4,13l-2.5,2.5c-0.4,0.4-1,0.4-1.4,0c-0.2-0.2-0.3-0.5-0.3-0.7l7.9-7.9l0.7,0.7c0,0,0,0,0,0l0.7,0.7c0.2,0.2,0.4,0.3,0.7,0.3 c0,0,0.1,0,0.1,0c0.3,0,0.6-0.2,0.7-0.4l2.9-4.3C31.2,3.5,31.2,3,30.8,2.6z M15.8,20.5c-0.2,0.2-0.5,0.3-0.7,0.3s-0.5-0.1-0.7-0.3 l-2.9-2.9c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l2.9,2.9C16.2,19.5,16.2,20.1,15.8,20.5z"/></svg>' },
+    electronic: { label: 'Electronic', color: '#7151b5', glyph: '<path d="M1 8h2l2-4 3 8 3-8 2 4h2"/>' },
+    gigs: { label: 'Popular music', color: '#a93461', glyph: '<path d="M7 11V3l7-2v8"/><ellipse cx="4.5" cy="11.5" rx="2.5" ry="2"/><ellipse cx="11.5" cy="9.5" rx="2.5" ry="2"/>' },
+    classical: { label: 'Classical', color: '#2264a4', glyph: '<svg x="-1" y="-1" width="18" height="18" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.586 21.414a2 2 0 0 0 3.378-1.791L11.036 4.377a2 2 0 1 1 3.378 1.037C12.414 7.414 7 8 7 13a5 5 0 0 0 5 5a5 4 0 0 0 5-4a3 3 0 0 0-3-3a3 2 0 0 0-3 2"/></svg>' },
+    gugak: { label: 'Gugak', description: 'Korean traditional music', color: '#a75111', glyph: '<ellipse cx="8" cy="7" rx="6.5" ry="2.5"/><path d="M1.5 7v4.5a6.5 2.5 0 0 0 13 0V7M8 9.5V14m-4-5 0 4m8-4v4M8 7l4-5m-7 5L2 2"/>' },
+    mixed: { label: 'Multiple genres', color: '#525a65', glyph: '<path d="m1 5 7-4 7 4-7 4-7-4Zm0 5 7 4 7-4"/>' }
+};
 
-    } catch (error) {
-        console.error(error)
-    }
+function eventMarkerType(event) {
+    if (event.genre === 'classical' || event.genre === 'gugak') return event.genre;
+    const sources = [event.source, ...(event.additionalSources || []).map(item => item.source)];
+    if (sources.includes('ra')) return 'electronic';
+    if (sources.includes('showdee')) return 'indie';
+    return 'gigs';
 }
+
+function eventGenreTag(event) {
+    const { label, description, color } = eventMarkers[eventMarkerType(event)];
+    const tag = document.createElement('span');
+    tag.className = 'event-genre-tag';
+    tag.textContent = label;
+    tag.style.setProperty('--genre-color', color);
+    if (description) tag.title = description;
+    return tag;
+}
+
+function eventMarkerSvg({ color, glyph }, width, height) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 28 36" aria-hidden="true">
+        <path class="event-sheet-pin-outline" d="M14 35C12 34 1.5 21 1.5 14a12.5 12.5 0 0 1 25 0C26.5 21 16 34 14 35Z" fill="${color}" stroke="#fff" stroke-width="1.4"/>
+        <g transform="translate(6 6)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${glyph}</g>
+    </svg>`;
+}
+
+async function addEventMarkerImage(map, type, marker) {
+    const image = new Image();
+    image.src = 'data:image/svg+xml,' + encodeURIComponent(eventMarkerSvg(marker, 84, 108));
+    await image.decode();
+    if (!map.hasImage(type)) map.addImage(type, image, { pixelRatio: 3 });
+}
+
 
 const darkProtomapsURL = "https://api.protomaps.com/styles/v5/dark/en.json?key=015f1cfa3c5010ee";
 const lightProtomapsURL = "https://api.protomaps.com/styles/v5/light/en.json?key=015f1cfa3c5010ee";
@@ -150,15 +160,6 @@ function bookingLabel(href) {
     if (/(?:^|\.)(?:interpark\.com|yanolja\.com)$/.test(host)) return 'NOL Ticket';
     if (/(?:^|\.)yes24\.com$/.test(host)) return 'YES24';
     return host.replace(/^www\./, '');
-}
-
-function compactPrice(price) {
-    if (!price || price.length <= 28) return price;
-    const amounts = [...price.matchAll(/(\d[\d,]*)\s*원/g)].map(match => Number(match[1].replaceAll(',', '')));
-    if (!amounts.length) return '';
-    const low = Math.min(...amounts);
-    const high = Math.max(...amounts);
-    return '₩' + low.toLocaleString() + (low === high ? '' : '–₩' + high.toLocaleString());
 }
 
 function renderEventSources(container, event) {
@@ -284,23 +285,25 @@ function venueMapLinks(props, coordinates) {
     ];
 }
 
-function visibleEventSource(event, enabledSources) {
-    if (enabledSources.has(event.source)) return event.source;
-    return event.additionalSources?.find(source => enabledSources.has(source.source))?.source;
+function eventMatchesFilters(event, filters) {
+    return filters.genres.has(eventMarkerType(event)) && (
+        filters.sources.has(event.source) ||
+        (event.additionalSources || []).some(({ source }) => filters.sources.has(source))
+    );
 }
 
 function updateActiveVenues(geojson, scheduled, rowsByVenue, showInactive) {
     for (const feature of geojson.features) {
         const props = feature.properties;
         const rows = rowsByVenue.get(feature) || [];
-        const kopis = rows.some(row => row.sources[0] === 'kopis');
+        const types = new Set(rows.map(row => eventMarkerType(row.event)));
         props.active = rows.length > 0;
-        props.source = kopis ? 'kopis' : rows[0]?.sources[0] || '';
+        props.marker = types.size > 1 ? 'mixed' : types.values().next().value || '';
         props.visible = props.active || (showInactive && !scheduled.has(feature));
     }
 }
 
-function summarizeVisibleEvents(geojson, enabledSources, areaEvents) {
+function summarizeVisibleEvents(geojson, eventFilters, areaEvents) {
     const counts = {};
     const artists = new Set();
     let venueCount = 0;
@@ -308,7 +311,7 @@ function summarizeVisibleEvents(geojson, enabledSources, areaEvents) {
     function tally(events) {
         let hasVisibleEvent = false;
         for (const event of events) {
-            if (!visibleEventSource(event, enabledSources)) continue;
+            if (!eventMatchesFilters(event, eventFilters)) continue;
             const date = getLogicalEventDate(event);
             if (!date) continue;
             counts[date] = (counts[date] || 0) + 1;
@@ -601,13 +604,11 @@ function eventPreview(event, props, artists, includeVenue = true, startTime = ev
     const titleKey = searchKey(event.title);
     const englishNames = event.title ? [...new Set(lineup.map(artist => artist?.name_en)
         .filter(name => name && !titleKey.includes(searchKey(name))))].slice(0, 3).join(', ') : '';
-    const entry = event.entry?.trim();
-    const price = entry && /(?:무료|\d\s*원|₩)/.test(entry) ? compactPrice(entry) : '';
     const venue = includeVenue ? props.name || props.name_ko : '';
     const stage = event.stage && event.stage !== props.name && event.stage !== props.name_ko ? event.stage : '';
     return {
         title: event.title || names.slice(0, 3).join(', ') || venueName(props),
-        meta: [startTime, venue, stage, price, englishNames].filter(Boolean).join(' · ')
+        meta: [startTime, venue, stage, englishNames].filter(Boolean).join(' · ')
     };
 }
 
@@ -663,13 +664,8 @@ function renderEventDetail(feature, event, artists, openFlyer) {
     }
     if (event.title && lineup) {
         const credits = document.createElement('p');
-        credits.className = 'event-sheet-lineup';
-        if (event.artists.length > 1) {
-            const label = document.createElement('strong');
-            label.textContent = 'Lineup';
-            credits.append(label, ' ');
-        }
-        credits.append(lineup);
+        credits.className = 'event-sheet-lineup event-meta-row';
+        credits.append(document.getElementById('event-lineup-icon').content.cloneNode(true), lineup);
         intro.append(credits);
     }
     const when = document.createElement('p');
@@ -678,6 +674,7 @@ function renderEventDetail(feature, event, artists, openFlyer) {
     const schedule = document.createElement('span');
     schedule.append(card.querySelector('.event-date'));
     if (time) schedule.append(' · ', time);
+    schedule.append(' · ', eventGenreTag(event));
     when.append(document.getElementById('event-calendar-icon').content.cloneNode(true), schedule);
     intro.append(when);
     const venue = document.createElement('p');
@@ -735,7 +732,7 @@ function calendarWeekStart(today, date) {
     return addCalendarDays(today, Math.floor(daysFromToday / 7) * 7);
 }
 
-function setUpEventSheet(map, artists, markerImages, features, areaEvents, today, maximumDate, selectDate, updateMarkers) {
+function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate, selectDate, updateMarkers) {
     const mobile = window.matchMedia('(max-width: 768px)');
     const sheet = document.getElementById('event-sheet');
     const browse = document.getElementById('event-sheet-browse');
@@ -788,11 +785,10 @@ function setUpEventSheet(map, artists, markerImages, features, areaEvents, today
     }));
     const indexedEvents = [...features, ...areaLocations].flatMap(feature => (feature.properties.events || []).map(event => ({
         feature, event, date: getLogicalEventDate(event), startTime: eventStartLabel(event),
-        searchFields: eventSearchFields(event, feature.properties, artists),
-        sources: [...new Set([event.source, ...(event.additionalSources || []).map(item => item.source)])]
+        searchFields: eventSearchFields(event, feature.properties, artists)
     }))).filter(row => row.date).sort(compareEventRows);
     let selectedDate;
-    let enabledSources;
+    let eventFilters;
     const nearbyRadius = 1000;
     let nearbyLocation;
     const mapContainer = map.getContainer();
@@ -880,17 +876,15 @@ function setUpEventSheet(map, artists, markerImages, features, areaEvents, today
         selectedPin = undefined;
     }
 
-    function highlight(feature) {
+    function highlight(feature, event) {
         clearHighlight();
         if (!feature.geometry) return keepLocationInView(feature);
-        const marker = markerImages[feature.properties.source];
-        selectedPin = marker
-            ? new maplibregl.Marker({ ...marker.options, scale: 1.25, anchor: 'bottom', offset: [0, 0] })
-            : new maplibregl.Marker({ element: document.createElement('div') });
-        const element = selectedPin.getElement();
+        const marker = eventMarkers[event ? eventMarkerType(event) : feature.properties.marker];
+        const element = document.createElement('div');
+        if (marker) element.innerHTML = eventMarkerSvg(marker, 35, 45);
+        selectedPin = new maplibregl.Marker({ element, anchor: marker ? 'bottom' : 'center' });
         element.classList.add('event-sheet-selected-pin');
         element.classList.toggle('event-sheet-selected-pin-inactive', !marker);
-        element.querySelector('svg path')?.classList.add('event-sheet-pin-outline');
         element.setAttribute('aria-hidden', 'true');
         selectedPin.setLngLat(feature.geometry.coordinates).addTo(map);
         keepLocationInView(feature);
@@ -914,7 +908,7 @@ function setUpEventSheet(map, artists, markerImages, features, areaEvents, today
         detail.replaceChildren(renderEventDetail(feature, event, artists, openFlyer));
         show(mobile.matches ? 'peek' : 'detail');
         detail.scrollTop = 0;
-        highlight(feature);
+        highlight(feature, event);
         (mobile.matches ? expand : back).focus({ preventScroll: true });
     }
 
@@ -954,7 +948,7 @@ function setUpEventSheet(map, artists, markerImages, features, areaEvents, today
         }
         let focusedRow;
         let previousDate;
-        for (const { feature, event, date, sources, startTime } of rows) {
+        for (const { feature, event, date, startTime } of rows) {
             if (searchingAllDates && previousDate !== date) {
                 appendDate(date);
                 previousDate = date;
@@ -967,26 +961,18 @@ function setUpEventSheet(map, artists, markerImages, features, areaEvents, today
             title.textContent = summary.title;
             const meta = document.createElement('span');
             meta.className = 'event-sheet-meta';
-            meta.textContent = summary.meta;
+            meta.append(eventGenreTag(event));
+            if (summary.meta) meta.append(' · ', summary.meta);
             const info = document.createElement('span');
             info.className = 'event-sheet-row-info';
             info.append(title, meta);
             button.append(info);
-            const tags = document.createElement('span');
-            tags.className = 'event-sheet-tags';
-            for (const source of sources) {
-                const tag = document.createElement('span');
-                tag.className = 'event-sheet-tag filter-' + source;
-                tag.textContent = source === 'ra' ? 'RA' : eventSourceLabels[source];
-                tags.append(tag);
-            }
             if (feature.properties.area) {
                 const areaLabel = document.createElement('span');
                 areaLabel.className = 'event-area-label';
                 areaLabel.textContent = 'Area event';
                 meta.append(' ', areaLabel);
             }
-            if (tags.childElementCount) meta.append(' ', tags);
             if (event === listButton?.event) focusedRow = button;
             button.addEventListener('click', () => {
                 if (venue) venueScroll = list.scrollTop;
@@ -1018,12 +1004,11 @@ function setUpEventSheet(map, artists, markerImages, features, areaEvents, today
     }
 
     function filterBrowserRows(rows, query) {
-        return rows.flatMap(row => {
-            const sources = row.sources.filter(source => enabledSources.has(source));
-            if (!sources.length || (nearbyLocation && (!row.feature.geometry || nearbyLocation.distanceTo(
-                maplibregl.LngLat.convert(row.feature.geometry.coordinates)) > nearbyRadius))) return [];
-            if (query && !row.searchFields.some(field => field.includes(query))) return [];
-            return [{ ...row, sources }];
+        return rows.filter(row => {
+            if (!eventMatchesFilters(row.event, eventFilters)) return false;
+            if (nearbyLocation && (!row.feature.geometry || nearbyLocation.distanceTo(
+                maplibregl.LngLat.convert(row.feature.geometry.coordinates)) > nearbyRadius)) return false;
+            return !query || row.searchFields.some(field => field.includes(query));
         });
     }
 
@@ -1111,12 +1096,12 @@ function setUpEventSheet(map, artists, markerImages, features, areaEvents, today
         updateMarkers(new Set(scheduled.map(row => row.feature)), rowsByVenue);
     }
 
-    function update(date, sources, limitSearch) {
+    function update(date, selectedFilters, limitSearch) {
         const view = sheet.dataset.view;
         if (view !== 'closed' && view !== 'browse') reset();
         browseScroll = 0;
         selectedDate = date;
-        enabledSources = sources;
+        eventFilters = selectedFilters;
         if (limitSearch && !searchDates.hidden) allDates.checked = false;
         refreshResults();
         if (!mobile.matches || view !== 'closed') showList(false, false);
@@ -1279,24 +1264,30 @@ async function loadMap() {
     let selectedDate = todayDate;
     const filters = document.getElementById('map-filters');
     const sourceOptions = [...filters.querySelectorAll('input[name="event-source"]')];
-    const sheetSourceOptions = [...document.querySelectorAll('#event-list-sources input')];
+    const genreOptions = [...document.querySelectorAll('#event-list-genres input')];
+    for (const input of genreOptions) {
+        input.parentElement.style.setProperty('--genre-color', eventMarkers[input.value].color);
+    }
+    const sourceStatus = document.getElementById('event-source-status');
     const inactiveOption = document.getElementById('show-inactive');
-    const checkedSources = () => new Set(sourceOptions.filter(input => input.checked).map(input => input.value));
-    const allSources = new Set(sourceOptions.map(input => input.value));
-    const lastEventDate = [...Object.keys(summarizeVisibleEvents(geojson, allSources, areaEvents).counts), todayDate].sort().at(-1);
+    const optionValues = inputs => new Set(inputs.map(input => input.value));
+    const readFilters = () => ({
+        sources: optionValues(sourceOptions.filter(input => input.checked)),
+        genres: optionValues(genreOptions.filter(input => input.checked))
+    });
+    const allFilters = { sources: optionValues(sourceOptions), genres: optionValues(genreOptions) };
+    const lastEventDate = [...Object.keys(summarizeVisibleEvents(geojson, allFilters, areaEvents).counts), todayDate].sort().at(-1);
     const maximumDate = addCalendarDays(calendarWeekStart(todayDate, lastEventDate), 6);
-    let enabledSources = checkedSources();
+    let eventFilters = readFilters();
     let calendarEventCounts = {};
     function updateSummary() {
-        const summary = summarizeVisibleEvents(geojson, enabledSources, areaEvents);
-        const dates = Object.keys(summary.counts).sort();
+        const summary = summarizeVisibleEvents(geojson, eventFilters, areaEvents);
+        sourceStatus.hidden = eventFilters.sources.size === sourceOptions.length;
+        sourceStatus.textContent = sourceStatus.hidden ? '' : `${eventFilters.sources.size} of ${sourceOptions.length} sources`;
         document.getElementById('event-info-event-count').textContent = summary.eventCount;
         document.getElementById('event-info-artist-count').textContent = summary.artistCount;
         document.getElementById('event-info-venue-count').textContent = summary.venueCount;
-        document.getElementById('event-info-date-count').textContent = dates.length;
-        document.getElementById('event-info-date-range').hidden = !dates.length;
-        const endDate = document.getElementById('event-info-end-date');
-        endDate.textContent = endDate.dateTime = dates.at(-1) || '';
+        document.getElementById('event-info-date-count').textContent = Object.keys(summary.counts).length;
     }
 
     const updateDate = document.getElementById('event-info-last-update-date');
@@ -1323,14 +1314,21 @@ async function loadMap() {
         container: 'map',
     });
     
-    const markerImages = {
-        showdee: { id: 'marker2', options: { scale: 1 } },
-        ra: { id: 'marker3', options: { scale: 1, color: 'red' } },
-        kopis: { id: 'marker-kopis', options: {
-            scale: 1, color: getComputedStyle(document.documentElement).getPropertyValue('--kopis-color').trim() || '#168472'
-        } }
-    };
-    const eventSheet = setUpEventSheet(map, artists, markerImages, geojson.features, areaEvents, todayDate, maximumDate, selectDate, (scheduled, rowsByVenue) => {
+    const legend = document.getElementById('event-map-legend');
+    const markerKey = document.getElementById('event-marker-key');
+    for (const marker of Object.values(eventMarkers)) {
+        const item = document.createElement('li');
+        item.innerHTML = eventMarkerSvg(marker, 16, 20);
+        item.append(marker.description ? marker.label + ' (' + marker.description + ')' : marker.label);
+        markerKey.append(item);
+    }
+    legend.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && legend.open) {
+            legend.open = false;
+            legend.querySelector('summary').focus();
+        }
+    });
+    const eventSheet = setUpEventSheet(map, artists, geojson.features, areaEvents, todayDate, maximumDate, selectDate, (scheduled, rowsByVenue) => {
         updateActiveVenues(geojson, scheduled, rowsByVenue, inactiveOption.checked);
         map.getSource('places')?.setData(geojson);
         if (!eventSheet.mobile.matches || eventSheet.inlineCalendarOpen()) redrawCalendar();
@@ -1355,7 +1353,7 @@ async function loadMap() {
     });
 
     function refreshDate(limitSearch = false) {
-        eventSheet.update(selectedDate, enabledSources, limitSearch);
+        eventSheet.update(selectedDate, eventFilters, limitSearch);
     }
 
     const calendar = document.getElementById('event-calendar');
@@ -1403,20 +1401,15 @@ async function loadMap() {
         });
     }
 
-    function updateSources() {
-        enabledSources = checkedSources();
-        for (const input of sheetSourceOptions) input.checked = enabledSources.has(input.value);
+    function updateFilters() {
+        eventFilters = readFilters();
         updateSummary();
         refreshDate();
         redrawCalendar();
     }
-    sourceOptions.forEach(input => input.addEventListener('change', updateSources));
-    sheetSourceOptions.forEach(input => input.addEventListener('change', () => {
-        sourceOptions.find(option => option.value === input.value).checked = input.checked;
-        updateSources();
-    }));
+    sourceOptions.forEach(input => input.addEventListener('change', updateFilters));
+    genreOptions.forEach(input => input.addEventListener('change', updateFilters));
     inactiveOption.addEventListener('change', () => refreshDate());
-    for (const input of sheetSourceOptions) input.checked = enabledSources.has(input.value);
     refreshDate();
     redrawCalendar();
 
@@ -1442,37 +1435,9 @@ async function loadMap() {
             id: 'places-active',
             type: 'symbol',
             source: 'places',
-            filter: ['all', ['==', 'active', true], ['==', 'source', 'showdee']],
+            filter: ['==', 'active', true],
             layout: {
-                'icon-image': 'marker2',
-                'icon-size': 1,
-                'icon-anchor': 'bottom',
-                'icon-allow-overlap': true,
-                'icon-ignore-placement': true,
-                'icon-optional': true
-            },
-        },
-        {
-            id: 'places-active-ra',
-            type: 'symbol',
-            source: 'places',
-            filter: ['all', ['==', 'active', true], ['==', 'source', 'ra']],
-            layout: {
-                'icon-image': 'marker3',
-                'icon-size': 1,
-                'icon-anchor': 'bottom',
-                'icon-allow-overlap': true,
-                'icon-ignore-placement': true,
-                'icon-optional': true
-            }
-        },
-        {
-            id: 'places-active-kopis',
-            type: 'symbol',
-            source: 'places',
-            filter: ['all', ['==', 'active', true], ['==', 'source', 'kopis']],
-            layout: {
-                'icon-image': 'marker-kopis',
+                'icon-image': ['get', 'marker'],
                 'icon-size': 1,
                 'icon-anchor': 'bottom',
                 'icon-allow-overlap': true,
@@ -1483,7 +1448,7 @@ async function loadMap() {
     ];
     
     function addEventListeners() {
-        const activeLayers = ['places-active', 'places-active-ra', 'places-active-kopis'];
+        const activeLayers = ['places-active'];
         function dismissMapPanels(keepPreview = false) {
             if (eventSheet.mobile.matches) eventSheet.dismiss(keepPreview);
         }
@@ -1498,6 +1463,7 @@ async function loadMap() {
             if (event.target.closest('.maplibregl-ctrl button, .maplibregl-ctrl summary, .maplibregl-ctrl a')) onMapGesture();
         }, { capture: true });
         map.on('click', (e) => {
+            legend.open = false;
             const layers = [...activeLayers, 'places-inactive'].filter(id => map.getLayer(id));
             if (!layers.length) return dismissMapPanels();
             const exact = map.queryRenderedFeatures(e.point, { layers });
@@ -1519,11 +1485,9 @@ async function loadMap() {
     }
     
     function addToMap() {
-        Object.values(markerImages).forEach(marker => {
-            if (!map.hasImage(marker.id)) {
-                map.addMarkerImage(marker.id, marker.options);
-            }
-        });
+        for (const [type, marker] of Object.entries(eventMarkers)) {
+            if (!map.hasImage(type)) addEventMarkerImage(map, type, marker).catch(console.error);
+        }
         sources.forEach(source => {
             if (!map.getSource(source.id)) {
                 map.addSource(source.id, { type: source.type, data: source.data, generateId: true });
