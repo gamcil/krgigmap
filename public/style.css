@@ -673,6 +673,8 @@ span.flatpickr-weekday {
 
 @media (max-width: 768px) and (display-mode: browser) {
     #map {
+        position: fixed;
+        inset: 0;
         height: 100dvh;
     }
 }
