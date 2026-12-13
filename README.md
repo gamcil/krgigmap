@@ -18,6 +18,8 @@ Fill in the `english` field in `scripts/venue-name-review.json` for names you ap
 
 The updater links a credit when it matches exactly one Korean name, English name, or alias in scripts/artists.json after normalizing case and whitespace. Other credits stay visible as supplied. The generated public/artist-review.json lists their event links and possible matches. Verify a credit against the event before adding it as an alias in scripts/artists.json. The next daily update picks up the alias.
 
+When multiple venues share a name, verify the Showdee listing's address and add its event ID to `showdee_event_ids` on the matching venue or stage in `scripts/venues.json`.
+
 ## Bulk venue refresh
 
 Collect a reusable KOPIS snapshot for the preceding year of popular music activity, then generate a candidate registry.
@@ -26,3 +28,8 @@ Collect a reusable KOPIS snapshot for the preceding year of popular music activi
     node scripts/import-kopis-venues.js /tmp/kopis-snapshot.json /tmp/venues-candidate.json /tmp/kopis-import-report.json
 
 The importer uses names plus a corroborating address or nearby coordinates. It records ambiguous or unusable locations in the report and preserves existing stage pins where it can identify them. Review the candidate before replacing scripts/venues.json. A venue's kopis_id identifies the facility. Each entry in stages carries its own hall ID and can supply coordinates when a more precise pin is available.
+
+For upcoming KOPIS events in the unmatched report, collect just their facility IDs. An optional previous snapshot can supply cached facility details.
+
+    node scripts/collect-kopis-venues.js --unmatched public/unmatched.json /tmp/kopis-upcoming-venues.json
+    node scripts/import-kopis-venues.js /tmp/kopis-upcoming-venues.json /tmp/venues-candidate.json /tmp/kopis-import-report.json

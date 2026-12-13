@@ -83,6 +83,33 @@ test('KOPIS wins duplicate listings while Hall 9 and Hall 10 keep their identiti
     ]);
 });
 
+test('a verified Showdee event ID selects its hall while a shared venue name stays ambiguous', async () => {
+    const common = { source: 'showdee', date: '2026-12-13', location: 'JS 아트홀' };
+    const result = await matchEventsToVenues([
+        { ...common, showdeeId: 862957 },
+        { ...common, showdeeId: 'unverified' }
+    ]);
+    const hall = result.geojson.features.find(pin => pin.properties.kopisFacilityId === 'FC004349');
+    assert.deepEqual(hall.properties.events.map(event => [event.showdeeId, event.stage]), [[862957, 'JS 아트홀 (B1)']]);
+    assert.equal(result.unmatched[0].unmatchedReason, 'ambiguous venue name');
+});
+
+test('Showdee area listings stay on their advertised dates without venue pins', async () => {
+    const common = { source: 'showdee', location: '홍대 클럽 일대', artists: ['와우성탄특급'] };
+    const events = [
+        { ...common, showdeeId: 863022, date: '2026-12-24', startTime: '2026-12-24T00:00:00.000+09:00' },
+        { ...common, showdeeId: 863034, date: '2026-12-25', startTime: '2026-12-25T00:00:00+09:00' }
+    ];
+    const result = await buildEventData(events, '2026-12-13');
+    assert.deepEqual(result.data.areaEvents.map(event => [event.date, event.startTime]), [
+        ['2026-12-24', undefined],
+        ['2026-12-25', undefined]
+    ]);
+    assert.ok(result.data.geo.features.every(feature => !feature.properties.events.length));
+    assert.equal(result.metadata.unmatchedCount, 0);
+    assert.equal(result.metadata.eventCount, 2);
+});
+
 test('WeSA consolidates each festival date with both source and booking links', async () => {
     const dates = ['2026-12-11', '2026-12-12', '2026-12-13'];
     const naver = 'https://booking.naver.com/booking/5/bizes/1527839';

@@ -231,6 +231,7 @@ async function matchEventsToVenues(events) {
         }
     }
     const raVenues = indexIds([...facilities, ...stages], 'ra_id');
+    const showdeeOverrides = indexIds([...facilities, ...stages], 'showdee_event_ids');
     const kopisFacilities = indexIds(facilities, 'kopis_id');
     const kopisStages = indexIds(stages, 'kopis_id');
     const geojson = convertVenuesToGeoJSON(pins);
@@ -255,7 +256,12 @@ async function matchEventsToVenues(events) {
         }
         const location = event.location || '';
         if (event.source === 'showdee') {
-            if (/(?:인근|일대)\s*$/.test(location)) return unresolved('areaEvent');
+            const override = showdeeOverrides.get(String(event.showdeeId));
+            if (override) return resolved(override);
+            if (/(?:인근|일대)\s*$/.test(location)) {
+                const startTime = /T00:00(?::00(?:\.\d+)?)?(?:[+-]|Z|$)/.test(event.startTime) ? undefined : event.startTime;
+                return { event: { ...event, startTime }, area: true };
+            }
             const regionPrefix = containsCityAreaName(location)?.[0] || '';
             const query = normalize(location.slice(regionPrefix.length).replace(/[Cc]lub/, '클럽'));
             const exact = exactNames.get(normalize(location)) || exactNames.get(query);
@@ -293,14 +299,17 @@ async function matchEventsToVenues(events) {
     });
     const kept = mergeKopisDuplicates(records);
     const unmatched = [];
-    for (const { event, pinIndex, stage } of kept) {
-        if (pinIndex === undefined) {
+    const areaEvents = [];
+    for (const { event, pinIndex, stage, area } of kept) {
+        if (area) {
+            areaEvents.push(event);
+        } else if (pinIndex === undefined) {
             unmatched.push(event);
         } else {
             geojson.features[pinIndex].properties.events.push(stage ? { ...event, stage } : event);
         }
     }
-    return { geojson, unmatched, duplicateCount: records.length - kept.length };
+    return { geojson, areaEvents, unmatched, duplicateCount: records.length - kept.length };
 }
 
 module.exports = { matchEventsToVenues, reviewVenueNames };

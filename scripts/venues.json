@@ -1250,7 +1250,9 @@
       "곱창전골",
       "곱창전골",
       "코스모뮤직바",
-      "코스모스뮤직바"
+      "코스모스뮤직바",
+      "COSMOSxRUBY",
+      "코스모스X루비살롱"
     ],
     "_dir": "곱창전골"
   },
@@ -3154,13 +3156,13 @@
     "lat": 37.5331991280705,
     "lng": 126.863984579289,
     "kakaoMaps": "http://place.map.kakao.com/1815986311",
-    "googleMaps": "https://maps.google.com/?cid=15443530078992276397",
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=37.5331991280705,126.863984579289",
     "ra_id": null,
     "name": "JS Art Hall & Music Bar",
     "alias": [
       "JS아트홀"
     ],
-    "address": "94 Dongsung-gil, Jongno District, Seoul",
+    "address": "B1, 36 Deungchon-ro, Yangcheon-gu, Seoul",
     "website": "",
     "naverMaps": "https://map.naver.com/p/entry/place/1753872413",
     "_dir": "4_서울_제이에스아트홀뮤직바_jsarthallmusicbar",
@@ -3168,7 +3170,10 @@
     "stages": [
       {
         "name_ko": "JS 아트홀 (B1)",
-        "kopis_id": "FC004349-01"
+        "kopis_id": "FC004349-01",
+        "showdee_event_ids": [
+          862957
+        ]
       }
     ],
     "phone": "02-6734-4666"
@@ -5378,22 +5383,6 @@
     "_dir": "217_서울_서울커뮤니티라디오_seoulcommunityradio"
   },
   {
-    "name_ko": "우주파 디유니버스웨이브",
-    "address_ko": "제주특별자치도 제주시 탑동로 81",
-    "address_jibun": "제주특별자치도 제주시 삼도이동 1221-10",
-    "lat": 33.51768818413891,
-    "lng": 126.51673055731382,
-    "kakaoMaps": "http://place.map.kakao.com/1121899378",
-    "googleMaps": "https://maps.google.com/?cid=14103493629939584251",
-    "ra_id": null,
-    "name": "Seoul Wave Art Center",
-    "address": "145-35 Jamwon-ro, Seocho District, Seoul",
-    "website": "http://www.seoulwave.co.kr/",
-    "instagram": "https://www.instagram.com/uzupa_theuniversewave",
-    "naverMaps": "https://map.naver.com/p/entry/place/1220394064",
-    "_dir": "157_제주_우주파디유니버스웨이브_seoulwaveartcenter"
-  },
-  {
     "name": "Shelter",
     "address": "Seoul, Yongsan District, Itaewon-dong, 번지 5층 119-8",
     "lat": 37.5348221,
@@ -6351,10 +6340,21 @@
     "alias": [
       "우주파 디유니버스웨이브",
       "UZUPA THE UNIVERSE WAVE",
-      "제주 우주파"
+      "제주 우주파",
+      "우주파 [제주]",
+      "우주파"
     ],
     "instagram": "https://www.instagram.com/uzupa_theuniversewave",
-    "_dir": "제주_우주파"
+    "_dir": "제주_우주파",
+    "kopis_id": "FC005225",
+    "seats": 100,
+    "stages": [
+      {
+        "name_ko": "우주파 [제주]",
+        "kopis_id": "FC005225-01",
+        "seats": 100
+      }
+    ]
   },
   {
     "name": "Vel.R",
@@ -26593,5 +26593,415 @@
       }
     ],
     "seats": 280
+  },
+  {
+    "name_ko": "해남문화예술회관",
+    "address_ko": "전남광주통합특별시 해남군 해남읍 군청길 4",
+    "lat": 34.5735147,
+    "lng": 126.59949159999996,
+    "kopis_imported": true,
+    "kopis_id": "FC000166",
+    "stages": [
+      {
+        "name_ko": "대공연장",
+        "kopis_id": "FC000166-01"
+      },
+      {
+        "name_ko": "야외공연장",
+        "kopis_id": "FC000166-02"
+      }
+    ]
+  },
+  {
+    "name_ko": "태백문화예술회관",
+    "address_ko": "강원특별자치도 태백시 고원로 203 (황지동)",
+    "lat": 37.1719185,
+    "lng": 128.9880057,
+    "kopis_imported": true,
+    "kopis_id": "FC000375",
+    "stages": [
+      {
+        "name_ko": "대공연장",
+        "kopis_id": "FC000375-01"
+      },
+      {
+        "name_ko": "소공연장",
+        "kopis_id": "FC000375-02"
+      },
+      {
+        "name_ko": "야외공연장",
+        "kopis_id": "FC000375-03"
+      }
+    ]
+  },
+  {
+    "name_ko": "칠곡군교육문화회관",
+    "address_ko": "경상북도 칠곡군 왜관읍 관문로1길 32",
+    "lat": 35.9908647,
+    "lng": 128.41762970000002,
+    "kopis_imported": true,
+    "kopis_id": "FC000874",
+    "stages": [
+      {
+        "name_ko": "대공연장",
+        "kopis_id": "FC000874-01"
+      },
+      {
+        "name_ko": "소공연장",
+        "kopis_id": "FC000874-02"
+      },
+      {
+        "name_ko": "야외공연장",
+        "kopis_id": "FC000874-04"
+      }
+    ]
+  },
+  {
+    "name_ko": "평촌아트홀",
+    "address_ko": "경기도 안양시 동안구 평촌대로 76 (호계동)",
+    "lat": 37.3801134,
+    "lng": 126.96406060000004,
+    "kopis_imported": true,
+    "kopis_id": "FC001245",
+    "stages": [
+      {
+        "name_ko": "평촌아트홀",
+        "kopis_id": "FC001245-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "안동실내체육관",
+    "address_ko": "경상북도 안동시 육사로 205 (운흥동)",
+    "lat": 36.559892,
+    "lng": 128.7284671,
+    "kopis_imported": true,
+    "kopis_id": "FC002146",
+    "website": "https://www.andongsisul.or.kr:452/coding/sub3/sub2.asp",
+    "phone": "054-840-6537",
+    "seats": 6209,
+    "stages": [
+      {
+        "name_ko": "안동실내체육관",
+        "kopis_id": "FC002146-01",
+        "seats": 6209
+      }
+    ]
+  },
+  {
+    "name_ko": "건양대학교",
+    "address_ko": "충청남도 논산시 은진면 대학로 121",
+    "lat": 36.1821463,
+    "lng": 127.1086932,
+    "kopis_imported": true,
+    "kopis_id": "FC002396",
+    "stages": [
+      {
+        "name_ko": "문화콘서트홀",
+        "kopis_id": "FC002396-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "다리 소극장",
+    "address_ko": "서울특별시 마포구 월드컵북로2길 49(동교동)",
+    "lat": 37.5572115,
+    "lng": 126.923029,
+    "kopis_imported": true,
+    "kopis_id": "FC002906",
+    "stages": [
+      {
+        "name_ko": "다리 소극장",
+        "kopis_id": "FC002906-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "서울여자대학교",
+    "address_ko": "서울특별시 노원구 화랑로 621(공릉동)",
+    "lat": 37.6287827,
+    "lng": 127.0889915,
+    "kopis_imported": true,
+    "kopis_id": "FC003173",
+    "stages": [
+      {
+        "name_ko": "인문사회관 인사랑당",
+        "kopis_id": "FC003173-01"
+      },
+      {
+        "name_ko": "대강당",
+        "kopis_id": "FC003173-02"
+      }
+    ]
+  },
+  {
+    "name_ko": "책방 곱셈",
+    "address_ko": "서울특별시 마포구 성미산로29길 33(연남동)",
+    "lat": 37.565341,
+    "lng": 126.921804,
+    "kopis_imported": true,
+    "kopis_id": "FC003182",
+    "stages": [
+      {
+        "name_ko": "책방 곱셈",
+        "kopis_id": "FC003182-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "대구MH컨벤션",
+    "address_ko": "대구광역시 동구 동대구로 418 (신천동)",
+    "lat": 35.8678764,
+    "lng": 128.6272017,
+    "kopis_imported": true,
+    "kopis_id": "FC003569",
+    "stages": [
+      {
+        "name_ko": "컨벤션홀",
+        "kopis_id": "FC003569-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "정조테마공연장",
+    "address_ko": "경기도 수원시 팔달구 정조로 817 (팔달로1가)",
+    "lat": 37.2810212,
+    "lng": 127.0162158,
+    "kopis_imported": true,
+    "kopis_id": "FC003664",
+    "stages": [
+      {
+        "name_ko": "정조테마공연장",
+        "kopis_id": "FC003664-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "ASSA",
+    "address_ko": "서울특별시 강서구 마곡중앙8로3길 31 (마곡동)",
+    "lat": 37.5637901,
+    "lng": 126.8367423,
+    "kopis_imported": true,
+    "kopis_id": "FC003959",
+    "stages": [
+      {
+        "name_ko": "아트홀",
+        "kopis_id": "FC003959-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "칼디커피",
+    "address_ko": "서울특별시 마포구 와우산로29길 54 (서교동)",
+    "lat": 37.5559664,
+    "lng": 126.9272959,
+    "kopis_imported": true,
+    "kopis_id": "FC004401",
+    "stages": [
+      {
+        "name_ko": "칼디커피",
+        "kopis_id": "FC004401-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "시흥아트센터",
+    "address_ko": "경기도 시흥시 서울대학로 255 (배곧동)",
+    "lat": 37.369613,
+    "lng": 126.72345,
+    "kopis_imported": true,
+    "kopis_id": "FC005066",
+    "stages": [
+      {
+        "name_ko": "대공연장",
+        "kopis_id": "FC005066-01"
+      },
+      {
+        "name_ko": "소공연장",
+        "kopis_id": "FC005066-02"
+      }
+    ]
+  },
+  {
+    "name_ko": "대전대학교",
+    "address_ko": "대전광역시 동구 대학로 62 (용운동)",
+    "lat": 36.335985,
+    "lng": 127.462942,
+    "kopis_imported": true,
+    "kopis_id": "FC005079",
+    "stages": [
+      {
+        "name_ko": "MACC(맥센터)",
+        "kopis_id": "FC005079-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "트리라이크스워터",
+    "address_ko": "서울특별시 중구 퇴계로41길 48 (인현동2가)",
+    "lat": 37.563893,
+    "lng": 126.996095,
+    "kopis_imported": true,
+    "kopis_id": "FC005107",
+    "stages": [
+      {
+        "name_ko": "트리라이크스워터",
+        "kopis_id": "FC005107-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "브릭홀 [부산]",
+    "address_ko": "부산광역시 남구 용소로19번길 10 (대연동)",
+    "lat": 35.135732,
+    "lng": 129.101365,
+    "kopis_imported": true,
+    "kopis_id": "FC005131",
+    "stages": [
+      {
+        "name_ko": "브릭홀 [부산]",
+        "kopis_id": "FC005131-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "부전교회",
+    "address_ko": "부산광역시 동래구 중앙대로 1276 (사직동)",
+    "lat": 35.200076,
+    "lng": 129.078527,
+    "kopis_imported": true,
+    "kopis_id": "FC005191",
+    "stages": [
+      {
+        "name_ko": "이음홀",
+        "kopis_id": "FC005191-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "그림라이브하우스",
+    "address_ko": "서울특별시 서대문구 연희로 14 (창천동)",
+    "lat": 37.560069,
+    "lng": 126.926862,
+    "kopis_imported": true,
+    "kopis_id": "FC005192",
+    "stages": [
+      {
+        "name_ko": "그림라이브하우스",
+        "kopis_id": "FC005192-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "더 윈드",
+    "address_ko": "서울특별시 마포구 잔다리로6길 5 (서교동)",
+    "lat": 37.552141,
+    "lng": 126.919435,
+    "kopis_imported": true,
+    "kopis_id": "FC005209",
+    "stages": [
+      {
+        "name_ko": "더 윈드",
+        "kopis_id": "FC005209-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "디딤돌교회",
+    "address_ko": "대전광역시 서구 도안동로 255 (도안동)",
+    "lat": 36.327502,
+    "lng": 127.347334,
+    "kopis_imported": true,
+    "kopis_id": "FC005214",
+    "stages": [
+      {
+        "name_ko": "디딤돌교회",
+        "kopis_id": "FC005214-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "카야스테이지",
+    "address_ko": "서울특별시 강남구 논현로34길 11 (도곡동)",
+    "lat": 37.484652,
+    "lng": 127.042851,
+    "kopis_imported": true,
+    "kopis_id": "FC005216",
+    "stages": [
+      {
+        "name_ko": "카야스테이지",
+        "kopis_id": "FC005216-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "신촌 201P",
+    "address_ko": "서울특별시 서대문구 연세로7안길 17 (창천동)",
+    "lat": 37.558024,
+    "lng": 126.935882,
+    "kopis_imported": true,
+    "kopis_id": "FC005223",
+    "stages": [
+      {
+        "name_ko": "신촌 201P",
+        "kopis_id": "FC005223-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "페어링",
+    "address_ko": "서울특별시 종로구 대학로14길 24 (혜화동)",
+    "lat": 37.584404,
+    "lng": 127.002679,
+    "kopis_imported": true,
+    "kopis_id": "FC005231",
+    "stages": [
+      {
+        "name_ko": "페어링",
+        "kopis_id": "FC005231-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "금잔커피앤디저트",
+    "address_ko": "경기도 화성시 병점구 세자로 465 (안녕동)",
+    "lat": 37.205537,
+    "lng": 126.985247,
+    "kopis_imported": true,
+    "kopis_id": "FC005240",
+    "stages": [
+      {
+        "name_ko": "금잔커피앤디저트",
+        "kopis_id": "FC005240-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "송도문화마루",
+    "address_ko": "인천광역시 연수구 랜드마크로94번길 21 (송도동)",
+    "lat": 37.41618,
+    "lng": 126.617483,
+    "kopis_imported": true,
+    "kopis_id": "FC005243",
+    "stages": [
+      {
+        "name_ko": "마루스테이지",
+        "kopis_id": "FC005243-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "카페 어게인 74",
+    "address_ko": "대구광역시 달서구 평리로 74 (용산동)",
+    "lat": 35.858555,
+    "lng": 128.532413,
+    "kopis_imported": true,
+    "kopis_id": "FC005250",
+    "stages": [
+      {
+        "name_ko": "카페 어게인 74",
+        "kopis_id": "FC005250-01"
+      }
+    ]
   }
 ]

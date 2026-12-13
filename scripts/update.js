@@ -21,8 +21,8 @@ const fs = require('fs');
 const path = require('node:path');
 
 async function buildEventData(events, updateDate) {
-    const { geojson, unmatched, duplicateCount } = await matchEventsToVenues(events);
-    const artistEvents = [...geojson.features.flatMap(feature => feature.properties.events), ...unmatched]
+    const { geojson, areaEvents, unmatched, duplicateCount } = await matchEventsToVenues(events);
+    const artistEvents = [...geojson.features.flatMap(feature => feature.properties.events), ...areaEvents, ...unmatched]
         .filter(event => event.source !== 'ra');
     const { matchedEvents, matchedArtists, unmatchedArtists, artistReview } = await matchEventsToArtists(artistEvents);
     matchedEvents.forEach((event, index) => {
@@ -41,7 +41,7 @@ async function buildEventData(events, updateDate) {
         });
     }
     return {
-        data: { geo: geojson, artists: matchedArtists },
+        data: { geo: geojson, areaEvents, artists: matchedArtists },
         unmatched: [unmatchedArtists, ...unmatched.map(event => {
             if (event.source !== 'kopis') return event;
             const { imgSrc, ...listing } = event;
@@ -81,8 +81,8 @@ async function main() {
     const { data, unmatched, metadata, duplicateCount, kopisPosters, artistReview } = await buildEventData(
         [...kopisEvents, ...showdeeEvents, ...raEvents], startDateStr
     );
-    console.log('Matched ' + (metadata.eventCount - metadata.unmatchedCount) + '/' + metadata.eventCount +
-        ' events to venues; preferred KOPIS for ' + duplicateCount + ' duplicate listings');
+    console.log('Listed ' + (metadata.eventCount - metadata.unmatchedCount) + '/' + metadata.eventCount +
+        ' events, including ' + data.areaEvents.length + ' area listings. Preferred KOPIS for ' + duplicateCount + ' duplicate listings.');
     for (const [file, value] of Object.entries({ data, unmatched, metadata })) {
         fs.writeFileSync(path.resolve(__dirname, '../public', file + '.json'), JSON.stringify(value, null, 2));
     }
