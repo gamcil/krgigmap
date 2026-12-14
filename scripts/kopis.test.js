@@ -160,6 +160,37 @@ test('MPMG merges the same Interpark and NOL product at Lounge M.', async () => 
     assert.equal(separate.stage, 'LOUNGE M.');
 });
 
+test('29CM category parameters do not split a Musinsa Garage show across sources', async () => {
+    const ticket = 'https://ticket.29cm.co.kr/catalog/4378143';
+    const showdeeLink = ticket + '?categoryLargeCode=312100100&categoryMediumCode=312103100&categorySmallCode=';
+    const shows = [['2026-12-24', '20:00'], ['2026-12-25', '18:00']];
+    const events = shows.flatMap(([date, time]) => [
+        {
+            source: 'kopis', date, kopisId: 'PF307319', kopisFacilityId: 'FC002949', kopisStageId: 'FC002949-01',
+            title: '키라라 연말 단독 콘서트: 고마워 죽겠네', showingTimes: [time], ticketUrls: [ticket]
+        },
+        {
+            source: 'showdee', date, location: '무신사 개러지', startTime: date + 'T' + time + ':00+09:00',
+            artists: ['키라라'], eventUrl: showdeeLink
+        }
+    ]);
+    const { geojson, duplicateCount, unmatched } = await matchEventsToVenues([
+        ...events,
+        { ...events[1], artists: ['다른 공연'], eventUrl: 'https://ticket.29cm.co.kr/catalog/1234567' }
+    ]);
+    assert.deepEqual(unmatched, []);
+    assert.equal(duplicateCount, 2);
+    const pin = geojson.features.find(feature => feature.properties.kopisFacilityId === 'FC002949');
+    const merged = pin.properties.events.filter(event => event.source === 'kopis');
+    assert.deepEqual(merged.map(event => [event.date, event.showingTimes[0]]), shows);
+    for (const event of merged) {
+        assert.deepEqual(event.ticketUrls, [ticket]);
+        assert.deepEqual(event.artists, ['키라라']);
+        assert.deepEqual(event.additionalSources, [{ source: 'showdee', url: showdeeLink }]);
+    }
+    assert.deepEqual(pin.properties.events.filter(event => event.source === 'showdee').map(event => event.artists), [['다른 공연']]);
+});
+
 test('Showdee area listings stay on their advertised dates without venue pins', async () => {
     const common = { source: 'showdee', location: '홍대 클럽 일대', artists: ['와우성탄특급'] };
     const events = [

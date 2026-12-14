@@ -8657,14 +8657,22 @@
               "showingTimes": [
                 "20:00"
               ],
-              "artists": [],
+              "artists": [
+                95
+              ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307319",
               "ticketUrls": [
                 "https://ticket.29cm.co.kr/catalog/4378143"
               ],
               "entry": "전석 66,000원",
               "stage": "무신사 개러지 (구. 왓챠홀)",
-              "title_en": "Kirara Year-End Solo Concert: Thank You, I'm Done"
+              "title_en": "Kirara Year-End Solo Concert: Thank You, I'm Done",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.29cm.co.kr/catalog/4378143?categoryLargeCode=312100100&categoryMediumCode=312103100&categorySmallCode="
+                }
+              ]
             },
             {
               "source": "kopis",
@@ -8678,14 +8686,22 @@
               "showingTimes": [
                 "18:00"
               ],
-              "artists": [],
+              "artists": [
+                95
+              ],
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF307319",
               "ticketUrls": [
                 "https://ticket.29cm.co.kr/catalog/4378143"
               ],
               "entry": "전석 66,000원",
               "stage": "무신사 개러지 (구. 왓챠홀)",
-              "title_en": "Kirara Year-End Solo Concert: Thank You, I'm Done"
+              "title_en": "Kirara Year-End Solo Concert: Thank You, I'm Done",
+              "additionalSources": [
+                {
+                  "source": "showdee",
+                  "url": "https://ticket.29cm.co.kr/catalog/4378143?categoryLargeCode=312100100&categoryMediumCode=312103100&categorySmallCode="
+                }
+              ]
             },
             {
               "source": "kopis",
@@ -8837,34 +8853,6 @@
               ],
               "entry": "전석 55,000원",
               "stage": "무신사 개러지 (구. 왓챠홀)"
-            },
-            {
-              "showdeeId": 863024,
-              "source": "showdee",
-              "artists": [
-                95
-              ],
-              "location": "무신사 개러지",
-              "region": "hongdae",
-              "date": "2026-12-24",
-              "startTime": "2026-12-24T20:00:00.000+09:00",
-              "eventUrl": "https://ticket.29cm.co.kr/catalog/4378143?categoryLargeCode=312100100&categoryMediumCode=312103100&categorySmallCode=",
-              "entry": "예매 링크",
-              "imgSrc": null
-            },
-            {
-              "showdeeId": 863038,
-              "source": "showdee",
-              "artists": [
-                95
-              ],
-              "location": "무신사 개러지",
-              "region": "hongdae",
-              "date": "2026-12-25",
-              "startTime": "2026-12-25T18:00:00.000+09:00",
-              "eventUrl": "https://ticket.29cm.co.kr/catalog/4378143?categoryLargeCode=312100100&categoryMediumCode=312103100&categorySmallCode=",
-              "entry": "예매 링크",
-              "imgSrc": null
             }
           ]
         }

@@ -24,8 +24,10 @@ function ticketKey(value) {
             && url.searchParams.get('GoodsCode');
         const product = nolProduct || interparkProduct;
         if (product && /^\d+$/.test(product)) return 'nol.yanolja.com/ticket/products/' + product;
+        const is29cmCatalog = host === 'ticket.29cm.co.kr' && /^\/catalog\/\d+$/.test(pathname);
         for (const key of [...url.searchParams.keys()]) {
-            if (/^(?:utm_|fbclid$|igsh$|gclid$)/i.test(key)) url.searchParams.delete(key);
+            if (/^(?:utm_|fbclid$|igsh$|gclid$)/i.test(key) ||
+                (is29cmCatalog && /^category(?:Large|Medium|Small)Code$/.test(key))) url.searchParams.delete(key);
         }
         url.searchParams.sort();
         return host + pathname + url.search;
