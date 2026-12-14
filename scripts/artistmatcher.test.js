@@ -10,6 +10,14 @@ test('the published n@di alias resolves to 나디', async () => {
     assert.deepEqual(result.artistReview, []);
 });
 
+test('the imported Homecomings tour credit resolves to the band', async () => {
+    const result = await matchEventsToArtists([{ artists: ['Homecomings 내한'] }]);
+    assert.deepEqual(result.matchedEvents[0].artists, [0]);
+    assert.equal(result.matchedArtists[0].name, 'Homecomings');
+    assert.equal(result.matchedArtists[0].country, 'JP');
+    assert.deepEqual(result.artistReview, []);
+});
+
 test('similar names and punctuation variants stay as credits until approved', async () => {
     const eventUrl = 'https://example.com/event';
     const events = [{ artists: ['n@di', '  LANDINGGEAR  '], eventUrl }];
