@@ -46,28 +46,14 @@ function localTime(value) {
 
 function comparable(event) {
     const date = listingDate(event);
-    const startsOnListingDate = event.source !== 'ra' || event.startTime?.slice(0, 10) === date;
+    const time = event.source !== 'ra' || event.startTime?.slice(0, 10) === date
+        ? localTime(event.startTime) : undefined;
     return {
         title: titleKey(event),
-        tickets: [event.eventUrl, ...(event.ticketUrls || [])].map(ticketKey).filter(Boolean),
+        times: event.showingTimes?.length ? event.showingTimes : [time].filter(Boolean),
         artists: [...new Set((event.artists || []).filter(name => typeof name === 'string').map(normalized).filter(Boolean))].sort(),
-        times: event.showingTimes?.length ? event.showingTimes : startsOnListingDate ? [localTime(event.startTime)].filter(Boolean) : []
+        tickets: [event.eventUrl, ...(event.ticketUrls || [])].map(ticketKey).filter(Boolean)
     };
-}
-
-function samePerformance(a, b) {
-    const left = a.comparable;
-    const right = b.comparable;
-    const differentStages = a.stageIndex !== undefined && b.stageIndex !== undefined && a.stageIndex !== b.stageIndex;
-    const sameVenue = a.venueIndex !== undefined && a.venueIndex === b.venueIndex && !differentStages;
-    const sameTicket = left.tickets.some(url => right.tickets.includes(url));
-    const timeAgrees = left.times.some(time => right.times.includes(time));
-    if (sameTicket && !differentStages && (sameVenue || a.venueIndex === undefined || b.venueIndex === undefined)) return true;
-    if (!sameVenue || (left.times.length && right.times.length && !timeAgrees)) return false;
-    if (left.title.length >= 4 && left.title === right.title) return true;
-    const sharedLineup = left.artists.length && left.artists.length === right.artists.length &&
-        left.artists.every((artist, index) => artist === right.artists[index]);
-    return Boolean(sharedLineup && timeAgrees && (left.artists.length > 1 || !left.title || !right.title));
 }
 
 function bookingLinks(event) {
@@ -80,14 +66,61 @@ function bookingLinks(event) {
     });
 }
 
+function overlaps(left, right) {
+    return left.some(value => right.includes(value));
+}
+
+function sameUndrListing(record, candidate) {
+    const left = record.comparable;
+    const right = candidate.comparable;
+    const { event } = record;
+    const other = candidate.event;
+    if (!left.title || left.title !== right.title ||
+        event.undrVenueId !== other.undrVenueId || event.undrLocationId !== other.undrLocationId) return false;
+    if (left.times.length && (event.eventUrl !== other.eventUrl ||
+        !left.times.every(time => right.times.includes(time)))) return false;
+    if (left.artists.length && right.artists.length && !overlaps(left.artists, right.artists)) return false;
+    const leftTickets = bookingLinks(event).map(ticketKey);
+    const rightTickets = bookingLinks(other).map(ticketKey);
+    return !leftTickets.length || !rightTickets.length || overlaps(leftTickets, rightTickets);
+}
+
+function samePerformance(record, candidate) {
+    const left = record.comparable;
+    const right = candidate.comparable;
+    const sameStage = record.stageIndex === undefined || candidate.stageIndex === undefined ||
+        record.stageIndex === candidate.stageIndex;
+    if (!sameStage) return false;
+    const sameVenue = record.venueIndex !== undefined && record.venueIndex === candidate.venueIndex;
+    const undr = record.event.source === 'undr';
+    const timeAgrees = overlaps(left.times, right.times);
+    // undr.live announcements often cover several sets. Only booking URLs can match across sources.
+    if (undr && (!sameVenue || !timeAgrees)) return false;
+    const sharedTicket = undr
+        ? overlaps(bookingLinks(record.event).map(ticketKey), bookingLinks(candidate.event).map(ticketKey))
+        : overlaps(left.tickets, right.tickets);
+    if (sharedTicket && (sameVenue || record.venueIndex === undefined)) return true;
+    if (!sameVenue || (left.times.length && right.times.length && !timeAgrees)) return false;
+    const englishTitle = undr ? titleKey({ ...record.event, title: record.event.title_en }) : '';
+    if (right.title.length >= 4 && (left.title === right.title || englishTitle === right.title)) return true;
+    return timeAgrees && left.artists.length > 0 && left.artists.length === right.artists.length &&
+        left.artists.every((artist, index) => artist === right.artists[index]) &&
+        (left.artists.length > 1 || (!undr && (!left.title || !right.title)));
+}
+
 function mergeListing(primary, secondary) {
-    const other = secondary.event;
     const merged = primary.event;
-    if (other.artists?.length) {
-        if (!merged.artists?.length) merged.artists = other.artists;
-        else if (other.source === 'showdee') {
-            merged.artists = [...new Set([...merged.artists, ...other.artists])];
-        }
+    const other = secondary.event;
+    const sameSource = merged.source === other.source;
+    if (other.artists?.length && (!merged.artists?.length || sameSource || other.source === 'showdee')) {
+        merged.artists = [...new Set([...(merged.artists || []), ...other.artists])];
+    }
+    if (sameSource) {
+        if (!merged.ticketUrls?.length) merged.ticketUrls = other.ticketUrls;
+        if (other.title_en && !merged.title_en) merged.title_en = other.title_en;
+        if (other.entry && !merged.entry) merged.entry = other.entry;
+        primary.comparable = comparable(merged);
+        return;
     }
     const links = new Map();
     for (const link of [...bookingLinks(merged), ...bookingLinks(other)]) {
@@ -101,71 +134,60 @@ function mergeListing(primary, secondary) {
     if (!sources.some(source => source.source === other.source && source.url === other.eventUrl)) {
         merged.additionalSources = [...sources, { source: other.source, url: other.eventUrl }];
     }
+    if (other.source === 'undr') {
+        merged.genre = 'jazz';
+        merged.undrId = other.undrId;
+        if (other.entry && !merged.entry) merged.entry = other.entry;
+    }
 }
 
-function mergeKopisDuplicates(records) {
-    const kopisByDate = new Map();
+function mergeEventDuplicates(records) {
+    const byDate = new Map();
     for (const record of records) {
-        record.comparable = comparable(record.event);
-        if (record.event.source !== 'kopis' || record.venueIndex === undefined) continue;
         const date = listingDate(record.event);
         if (!date) continue;
-        if (!kopisByDate.has(date)) kopisByDate.set(date, []);
-        kopisByDate.get(date).push(record);
+        record.comparable = comparable(record.event);
+        if (!byDate.has(date)) byDate.set(date, []);
+        byDate.get(date).push(record);
     }
-    return records.filter(record => {
-        if (record.event.source === 'kopis' || record.event.source === 'undr') return true;
-        const matches = (kopisByDate.get(listingDate(record.event)) || []).filter(kopis => samePerformance(record, kopis));
-        if (matches.length !== 1) return true;
-        mergeListing(matches[0], record);
-        return false;
-    });
-}
 
-function sameUndrPerformance(undr, candidate) {
-    if (undr.venueIndex !== candidate.venueIndex ||
-        (undr.stageIndex !== undefined && candidate.stageIndex !== undefined && undr.stageIndex !== candidate.stageIndex)) return false;
-    const left = undr.comparable;
-    const right = candidate.comparable;
-    if (!left.times.some(time => right.times.includes(time))) return false;
-    const tickets = new Set(bookingLinks(undr.event).map(ticketKey).filter(Boolean));
-    if (bookingLinks(candidate.event).some(link => tickets.has(ticketKey(link)))) return true;
-    if (left.title.length >= 4 && left.title === right.title) return true;
-    const english = titleKey({ ...undr.event, title: undr.event.title_en });
-    if (english.length >= 4 && english === right.title) return true;
-    return left.artists.length > 1 && left.artists.length === right.artists.length
-        && left.artists.every((artist, i) => artist === right.artists[i]);
-}
-
-function mergeUndrDuplicates(records) {
-    const candidatesByDate = new Map();
-    for (const record of records) {
-        const date = listingDate(record.event);
-        if (!date || record.venueIndex === undefined || record.event.source === 'undr') continue;
-        if (!candidatesByDate.has(date)) candidatesByDate.set(date, []);
-        candidatesByDate.get(date).push(record);
-    }
-    const matchesByCandidate = new Map();
-    for (const record of records) {
-        if (record.event.source !== 'undr' || record.venueIndex === undefined) continue;
-        const candidates = candidatesByDate.get(listingDate(record.event)) || [];
-        const matches = candidates.filter(candidate => sameUndrPerformance(record, candidate));
-        if (matches.length !== 1) continue;
-        const [candidate] = matches;
-        if (!matchesByCandidate.has(candidate)) matchesByCandidate.set(candidate, []);
-        matchesByCandidate.get(candidate).push(record);
-    }
     const removed = new Set();
-    for (const [primary, matches] of matchesByCandidate) {
-        if (matches.length !== 1) continue;
-        const [undr] = matches;
-        mergeListing(primary, undr);
-        primary.event.genre = 'jazz';
-        primary.event.undrId = undr.event.undrId;
-        primary.event.entry ||= undr.event.entry;
-        removed.add(undr);
+    function merge(primary, secondary) {
+        mergeListing(primary, secondary);
+        removed.add(secondary);
+    }
+
+    for (const day of byDate.values()) {
+        const undr = day.filter(record => record.event.source === 'undr' && !record.event.branchUnspecified)
+            .sort((a, b) => b.comparable.times.length - a.comparable.times.length);
+        const timed = [];
+        for (const record of undr) {
+            const matches = timed.filter(candidate => sameUndrListing(record, candidate));
+            if (matches.length === 1) merge(matches[0], record);
+            else if (record.comparable.times.length) timed.push(record);
+        }
+
+        const nonUndr = day.filter(record => record.event.source !== 'undr');
+        const kopis = nonUndr.filter(record => record.event.source === 'kopis' && record.venueIndex !== undefined);
+        for (const record of nonUndr.filter(record => record.event.source !== 'kopis')) {
+            const matches = kopis.filter(candidate => samePerformance(record, candidate));
+            if (matches.length === 1) merge(matches[0], record);
+        }
+
+        const undrMatches = new Map();
+        const candidates = nonUndr.filter(record => !removed.has(record) && record.venueIndex !== undefined);
+        for (const record of undr.filter(record => !removed.has(record) && record.venueIndex !== undefined)) {
+            const matches = candidates.filter(candidate => samePerformance(record, candidate));
+            if (matches.length !== 1) continue;
+            const [candidate] = matches;
+            if (!undrMatches.has(candidate)) undrMatches.set(candidate, []);
+            undrMatches.get(candidate).push(record);
+        }
+        for (const [candidate, matches] of undrMatches) {
+            if (matches.length === 1) merge(candidate, matches[0]);
+        }
     }
     return records.filter(record => !removed.has(record));
 }
 
-module.exports = { mergeKopisDuplicates, mergeUndrDuplicates };
+module.exports = { mergeEventDuplicates };

@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const Fuse = require('fuse.js');
 const hangul = require('es-hangul');
-const { mergeKopisDuplicates, mergeUndrDuplicates } = require('./eventduplicates.js');
+const { mergeEventDuplicates } = require('./eventduplicates.js');
 const { venueDisplayName } = require('./venue-details.js');
 const venueNameReviewPath = path.resolve(__dirname, 'venue-name-review.json');
 
@@ -307,7 +307,7 @@ async function matchEventsToVenues(events) {
         }
         return unresolved('unknown event source');
     });
-    const kept = mergeUndrDuplicates(mergeKopisDuplicates(records));
+    const kept = mergeEventDuplicates(records);
     const unmatched = [];
     const areaEvents = [];
     for (const { event, pinIndex, stage, area } of kept) {

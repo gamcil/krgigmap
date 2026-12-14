@@ -136,3 +136,47 @@ test('undr uses a unique branch booking page and keeps other branchless shows vi
     assert.equal(areaEvents[0].branchUnspecified, true);
     assert.equal(areaEvents[0].venueCoordinates, undefined);
 });
+
+test('an undr schedule listing without a time merges into the matching timed performance', async t => {
+    const listing = {
+        venue_id: entry55, venue_location_id: 'sadang', title: '류다빈 트리오',
+        musicians: [{ name_ko: '전창민' }, { name_ko: '이은마루' }]
+    };
+    mockFeeds(t, {
+        'events.ko.json': [
+            { ...listing, id: 'schedule', datetime: date + 'T00:00:00+09:00', source_url: announcement, price: '20,000원' },
+            { ...listing, id: 'timed', datetime: date + 'T20:00:00+09:00', source_url: announcement + 'detail' },
+            { ...listing, id: 'other-branch', venue_location_id: 'seongsu', datetime: date + 'T00:00:00+09:00', source_url: announcement }
+        ]
+    });
+    const { geojson, duplicateCount } = await matchEventsToVenues(await fetchUndrEvents(date, date));
+    const listings = geojson.features.flatMap(pin => pin.properties.events);
+    assert.equal(duplicateCount, 1);
+    const event = listings.find(row => row.undrLocationId === 'sadang');
+    assert.equal(event.undrId, 'timed');
+    assert.deepEqual(event.showingTimes, ['20:00']);
+    assert.deepEqual(event.artists, ['전창민', '이은마루']);
+    assert.equal(event.entry, '20,000원');
+    assert.ok(listings.some(row => row.undrId === 'other-branch'));
+});
+
+test('undr keeps separate sets and leaves untimed rows alone when either set could match', async t => {
+    const listing = {
+        venue_id: entry55, venue_location_id: 'sadang', title: '재즈 트리오', source_url: announcement
+    };
+    mockFeeds(t, {
+        'events.ko.json': [
+            { ...listing, id: 'early', datetime: date + 'T19:00:00+09:00' },
+            { ...listing, id: 'late', datetime: date + 'T21:00:00+09:00' },
+            { ...listing, id: 'untimed', datetime: date + 'T00:00:00+09:00' },
+            { ...listing, id: 'full-schedule', title: '다른 트리오', datetime: date + 'T19:00:00+09:00', sets: [{ time: '21:00' }] },
+            { ...listing, id: 'partial-schedule', title: '다른 트리오', datetime: date + 'T21:00:00+09:00' }
+        ]
+    });
+    const { geojson, duplicateCount } = await matchEventsToVenues(await fetchUndrEvents(date, date));
+    const listings = geojson.features.flatMap(pin => pin.properties.events);
+    assert.equal(duplicateCount, 1);
+    assert.deepEqual(listings.map(event => [event.undrId, event.showingTimes]), [
+        ['early', ['19:00']], ['late', ['21:00']], ['untimed', undefined], ['full-schedule', ['19:00', '21:00']]
+    ]);
+});
