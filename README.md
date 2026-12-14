@@ -1,12 +1,14 @@
 # krgigmap
 
-The daily update reads Showdee, Resident Advisor, and the KOPIS popular, classical, and gugak feeds. All music genres are enabled by default in the event browser. Configure the KOPIS key as the GitHub Actions secret KOPIS_SERVICE_KEY or set it in the local environment. A KOPIS event takes precedence when the ticket link, title, or lineup identifies a duplicate on the same day. Venue and stage IDs keep separate performances at the same site distinct.
+The daily update reads Showdee, Resident Advisor, the KOPIS popular, classical, and gugak feeds, and the public undr.live Jazz feed. All music genres are enabled by default in the event browser. Configure the KOPIS key as the GitHub Actions secret KOPIS_SERVICE_KEY or set it in the local environment. Venue and stage IDs keep separate performances at the same site distinct.
 
 Run the updater with npm install completed.
 
     node scripts/update.js
 
 Local updates save one complete Showdee snapshot per Korean calendar date under scripts/.cache. Set SHOWDEE_SNAPSHOT to an existing snapshot to reuse it on a later day or in development. The updater also saves to that path if the file is missing.
+
+undr.live supplies English titles alongside the Korean listings. Its events match the `undr_id` field on venues and stages in `scripts/venues.json`, using the exact `venue_id:venue_location_id` pair. A listing without a specific branch can use a booking page that identifies exactly one branch. If the feed gives no unique branch, the listing appears in Events as “Branch not specified” without a pin. Duplicate listings retain their original source and add undr.live attribution and the Jazz genre. Review unknown location pairs in `public/unmatched.json` before adding them to the registry. The [English venues](https://undr.live/api/seoul/jazz/venues.en.json) and [venue master](https://undr.live/api/seoul/jazz/venue-masters.json) feeds provide branch names, addresses, and booking links.
 
 The map reads one flyer path per KOPIS performance from public/kopis-posters.json when a KOPIS popup opens. It loads the original image from KOPIS when the flyer is expanded. Venue popups use map links based on the address or pin when KOPIS supplies no equivalent.
 

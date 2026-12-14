@@ -71,7 +71,7 @@ function samePerformance(a, b) {
 function bookingLinks(event) {
     if (event.source === 'kopis') return event.ticketUrls || [];
     const links = [...(event.ticketUrls || [])];
-    if (event.source === 'ra' || !links.length) links.push(event.eventUrl);
+    if (event.source === 'ra' || (event.source !== 'undr' && !links.length)) links.push(event.eventUrl);
     return links.filter(value => {
         const key = ticketKey(value);
         return key && !/^(?:instagram\.com|facebook\.com|youtu\.be|youtube\.com)(?:\/|$)/i.test(key);
@@ -112,7 +112,7 @@ function mergeKopisDuplicates(records) {
         kopisByDate.get(date).push(record);
     }
     return records.filter(record => {
-        if (record.event.source === 'kopis') return true;
+        if (record.event.source === 'kopis' || record.event.source === 'undr') return true;
         const matches = (kopisByDate.get(listingDate(record.event)) || []).filter(kopis => samePerformance(record, kopis));
         if (matches.length !== 1) return true;
         mergeListing(matches[0], record);
@@ -120,4 +120,50 @@ function mergeKopisDuplicates(records) {
     });
 }
 
-module.exports = { mergeKopisDuplicates };
+function sameUndrPerformance(undr, candidate) {
+    if (undr.venueIndex !== candidate.venueIndex ||
+        (undr.stageIndex !== undefined && candidate.stageIndex !== undefined && undr.stageIndex !== candidate.stageIndex)) return false;
+    const left = undr.comparable;
+    const right = candidate.comparable;
+    if (!left.times.some(time => right.times.includes(time))) return false;
+    const tickets = new Set(bookingLinks(undr.event).map(ticketKey).filter(Boolean));
+    if (bookingLinks(candidate.event).some(link => tickets.has(ticketKey(link)))) return true;
+    if (left.title.length >= 4 && left.title === right.title) return true;
+    const english = titleKey({ ...undr.event, title: undr.event.title_en });
+    if (english.length >= 4 && english === right.title) return true;
+    return left.artists.length > 1 && left.artists.length === right.artists.length
+        && left.artists.every((artist, i) => artist === right.artists[i]);
+}
+
+function mergeUndrDuplicates(records) {
+    const candidatesByDate = new Map();
+    for (const record of records) {
+        const date = listingDate(record.event);
+        if (!date || record.venueIndex === undefined || record.event.source === 'undr') continue;
+        if (!candidatesByDate.has(date)) candidatesByDate.set(date, []);
+        candidatesByDate.get(date).push(record);
+    }
+    const matchesByCandidate = new Map();
+    for (const record of records) {
+        if (record.event.source !== 'undr' || record.venueIndex === undefined) continue;
+        const candidates = candidatesByDate.get(listingDate(record.event)) || [];
+        const matches = candidates.filter(candidate => sameUndrPerformance(record, candidate));
+        if (matches.length !== 1) continue;
+        const [candidate] = matches;
+        if (!matchesByCandidate.has(candidate)) matchesByCandidate.set(candidate, []);
+        matchesByCandidate.get(candidate).push(record);
+    }
+    const removed = new Set();
+    for (const [primary, matches] of matchesByCandidate) {
+        if (matches.length !== 1) continue;
+        const [undr] = matches;
+        mergeListing(primary, undr);
+        primary.event.genre = 'jazz';
+        primary.event.undrId = undr.event.undrId;
+        primary.event.entry ||= undr.event.entry;
+        removed.add(undr);
+    }
+    return records.filter(record => !removed.has(record));
+}
+
+module.exports = { mergeKopisDuplicates, mergeUndrDuplicates };

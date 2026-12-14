@@ -1,17 +1,18 @@
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.mjs';
 
-// Indie and Classical glyph credits are in marker-icon-licenses.txt.
+// Third-party glyph credits are in marker-icon-licenses.txt.
 const eventMarkers = {
     indie: { label: 'Indie', color: '#087e7b', glyph: '<svg x="-1" y="-1" width="18" height="18" viewBox="0 0 32 32" fill="#fff" stroke="none"><path d="M30.8,2.6l-1.4-1.4c-0.3-0.3-0.9-0.4-1.3-0.1l-4.3,2.9c-0.2,0.2-0.4,0.4-0.4,0.7c0,0.3,0.1,0.6,0.3,0.8l0,0l-5.3,5.3 L1.8,15.9c-0.4,0.1-0.7,0.5-0.7,0.9c0,0.4,0.2,0.8,0.6,1l9,3.5l3.5,9c0.1,0.4,0.5,0.6,0.9,0.6c0,0,0,0,0,0c0.4,0,0.8-0.3,0.9-0.7 L21.4,13l-2.5,2.5c-0.4,0.4-1,0.4-1.4,0c-0.2-0.2-0.3-0.5-0.3-0.7l7.9-7.9l0.7,0.7c0,0,0,0,0,0l0.7,0.7c0.2,0.2,0.4,0.3,0.7,0.3 c0,0,0.1,0,0.1,0c0.3,0,0.6-0.2,0.7-0.4l2.9-4.3C31.2,3.5,31.2,3,30.8,2.6z M15.8,20.5c-0.2,0.2-0.5,0.3-0.7,0.3s-0.5-0.1-0.7-0.3 l-2.9-2.9c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l2.9,2.9C16.2,19.5,16.2,20.1,15.8,20.5z"/></svg>' },
     electronic: { label: 'Electronic', color: '#7151b5', glyph: '<path d="M1 8h2l2-4 3 8 3-8 2 4h2"/>' },
     gigs: { label: 'Popular music', color: '#a93461', glyph: '<path d="M7 11V3l7-2v8"/><ellipse cx="4.5" cy="11.5" rx="2.5" ry="2"/><ellipse cx="11.5" cy="9.5" rx="2.5" ry="2"/>' },
+    jazz: { label: 'Jazz', color: '#526c26', glyph: '<svg x="-1" y="-1" width="18" height="18" viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M4,2A1,1 0 0,0 3,3A1,1 0 0,0 4,4A3,3 0 0,1 7,7V8.66L7,15.5C7,19.1 9.9,22 13.5,22C17.1,22 20,19.1 20,15.5V13A1,1 0 0,0 21,12A1,1 0 0,0 20,11H14A1,1 0 0,0 13,12A1,1 0 0,0 14,13V15A1,1 0 0,1 13,16A1,1 0 0,1 12,15V11A1,1 0 0,0 13,10A1,1 0 0,0 12,9V8A1,1 0 0,0 13,7A1,1 0 0,0 12,6V5.5A3.5,3.5 0 0,0 8.5,2H4Z"/></svg>' },
     classical: { label: 'Classical', color: '#2264a4', glyph: '<svg x="-1" y="-1" width="18" height="18" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.586 21.414a2 2 0 0 0 3.378-1.791L11.036 4.377a2 2 0 1 1 3.378 1.037C12.414 7.414 7 8 7 13a5 5 0 0 0 5 5a5 4 0 0 0 5-4a3 3 0 0 0-3-3a3 2 0 0 0-3 2"/></svg>' },
     gugak: { label: 'Gugak', description: 'Korean traditional music', color: '#a75111', glyph: '<ellipse cx="8" cy="7" rx="6.5" ry="2.5"/><path d="M1.5 7v4.5a6.5 2.5 0 0 0 13 0V7M8 9.5V14m-4-5 0 4m8-4v4M8 7l4-5m-7 5L2 2"/>' },
     mixed: { label: 'Multiple genres', color: '#525a65', glyph: '<path d="m1 5 7-4 7 4-7 4-7-4Zm0 5 7 4 7-4"/>' }
 };
 
 function eventMarkerType(event) {
-    if (event.genre === 'classical' || event.genre === 'gugak') return event.genre;
+    if (event.genre === 'classical' || event.genre === 'gugak' || event.genre === 'jazz') return event.genre;
     const sources = [event.source, ...(event.additionalSources || []).map(item => item.source)];
     if (sources.includes('ra')) return 'electronic';
     if (sources.includes('showdee')) return 'indie';
@@ -132,7 +133,7 @@ function safeHttpUrl(value) {
     }
 }
 
-const eventSourceLabels = { ra: 'Resident Advisor', showdee: '쇼디락스', kopis: 'KOPIS' };
+const eventSourceLabels = { ra: 'Resident Advisor', showdee: '쇼디락스', kopis: 'KOPIS', undr: 'undr.live' };
 
 function externalLink(label, href, className) {
     const link = document.createElement('a');
@@ -658,7 +659,7 @@ function renderEventDetail(feature, event, artists, openFlyer) {
         const translation = document.createElement('p');
         translation.className = 'event-title-translation';
         translation.lang = 'en';
-        translation.title = 'Machine-translated title';
+        translation.title = event.source === 'undr' ? 'English title from undr.live' : 'Machine-translated title';
         translation.textContent = englishTitle;
         intro.append(translation);
     }
@@ -680,7 +681,9 @@ function renderEventDetail(feature, event, artists, openFlyer) {
     const venue = document.createElement('p');
     venue.className = (props.area ? 'event-area-location' : 'event-preview-venue') + ' event-meta-row';
     const location = document.createElement('span');
-    location.textContent = props.area ? props.name + ' · Venue not specified' : venueDisplayName(props);
+    location.textContent = props.area
+        ? props.name + (event.branchUnspecified ? ' · Branch not specified' : ' · Venue not specified')
+        : venueDisplayName(props);
     if (location.textContent) {
         venue.append(document.getElementById('event-location-icon').content.cloneNode(true), location);
         intro.append(venue);
@@ -970,7 +973,7 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
             if (feature.properties.area) {
                 const areaLabel = document.createElement('span');
                 areaLabel.className = 'event-area-label';
-                areaLabel.textContent = 'Area event';
+                areaLabel.textContent = event.branchUnspecified ? 'Branch not specified' : 'Area event';
                 meta.append(' ', areaLabel);
             }
             if (event === listButton?.event) focusedRow = button;

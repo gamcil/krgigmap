@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const Fuse = require('fuse.js');
 const hangul = require('es-hangul');
-const { mergeKopisDuplicates } = require('./eventduplicates.js');
+const { mergeKopisDuplicates, mergeUndrDuplicates } = require('./eventduplicates.js');
 const { venueDisplayName } = require('./venue-details.js');
 const venueNameReviewPath = path.resolve(__dirname, 'venue-name-review.json');
 
@@ -231,6 +231,7 @@ async function matchEventsToVenues(events) {
         }
     }
     const raVenues = indexIds([...facilities, ...stages], 'ra_id');
+    const undrVenues = indexIds([...facilities, ...stages], 'undr_id');
     const showdeeOverrides = indexIds([...facilities, ...stages], 'showdee_event_ids');
     const kopisFacilities = indexIds(facilities, 'kopis_id');
     const kopisStages = indexIds(stages, 'kopis_id');
@@ -249,6 +250,15 @@ async function matchEventsToVenues(events) {
             if (stage && (!facility || facility.venueIndex === stage.venueIndex)) return resolved(stage);
             if (!stage && facility) return resolved(facility);
             return unresolved('KOPIS venue ID is unmapped or ambiguous');
+        }
+        if (event.source === 'undr') {
+            if (event.branchUnspecified) return { event: { ...event }, area: true };
+            const match = undrVenues.get(event.undrVenueId + ':' + event.undrLocationId);
+            if (!match) return unresolved('undr.live venue and location ID pair is unmapped or ambiguous');
+            const record = resolved(match);
+            delete record.event.venueAddress;
+            delete record.event.venueCoordinates;
+            return record;
         }
         if (event.ra_id) {
             const match = raVenues.get(String(event.ra_id));
@@ -297,7 +307,7 @@ async function matchEventsToVenues(events) {
         }
         return unresolved('unknown event source');
     });
-    const kept = mergeKopisDuplicates(records);
+    const kept = mergeUndrDuplicates(mergeKopisDuplicates(records));
     const unmatched = [];
     const areaEvents = [];
     for (const { event, pinIndex, stage, area } of kept) {

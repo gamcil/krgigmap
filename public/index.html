@@ -21,10 +21,10 @@
 
   <!-- Local CSS-->
   <link rel="stylesheet" href="./icons.lucide.css">
-  <link rel="stylesheet" href="./style.css?v=61">
+  <link rel="stylesheet" href="./style.css?v=62">
 
   <!-- App -->
-  <script type="module" src="./script.js?v=59"></script>
+  <script type="module" src="./script.js?v=61"></script>
 
   <template id="popup-event-template">
     <div class="popup-event">
@@ -103,6 +103,7 @@
             <a href="https://showdeerocks.com/">쇼디락스</a>
             <a href="https://ra.co" aria-label="RA (Resident Advisor)">RA</a>
             <a href="https://kopis.or.kr/" title="(재)예술경영지원센터 공연예술통합전산망">KOPIS</a>
+            <a href="https://undr.live/seoul/jazz/events.html">undr.live</a>
           </div>
         </div>
         <div id="event-info-header">
@@ -111,6 +112,7 @@
               <label class="filter-showdee"><input type="checkbox" name="event-source" value="showdee" checked> 쇼디락스</label>
               <label class="filter-ra"><input type="checkbox" name="event-source" value="ra" checked> RA</label>
               <label class="filter-kopis"><input type="checkbox" name="event-source" value="kopis" checked> KOPIS</label>
+              <label class="filter-undr"><input type="checkbox" name="event-source" value="undr" checked> undr.live</label>
             </fieldset>
             <label class="event-inactive-toggle">
               <input type="checkbox" id="show-inactive" role="switch">
@@ -158,6 +160,7 @@
           <label><input type="checkbox" value="indie" checked><span>Indie</span></label>
           <label><input type="checkbox" value="electronic" checked><span>Electronic</span></label>
           <label><input type="checkbox" value="gigs" checked><span>Popular music</span></label>
+          <label><input type="checkbox" value="jazz" checked><span>Jazz</span></label>
           <label><input type="checkbox" value="classical" checked><span>Classical</span></label>
           <label><input type="checkbox" value="gugak" checked><span>Gugak</span></label>
         </fieldset>

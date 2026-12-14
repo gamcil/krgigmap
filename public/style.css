@@ -556,6 +556,7 @@ body,
 .filter-showdee { --filter-color: #098fb1; }
 .filter-ra { --filter-color: #a90000; }
 .filter-kopis { --filter-color: var(--kopis-color); }
+.filter-undr { --filter-color: #526c26; }
 
 #event-calendar {
     z-index: 9999;

@@ -15,6 +15,7 @@
 const { loadShowdeeEvents } = require('./showdee.js');
 const { fetchRAEvents } = require('./ra.js');
 const { fetchKopisEvents, kopisPosterPath } = require('./kopis.js');
+const { fetchUndrEvents } = require('./undr.js');
 const { matchEventsToVenues } = require('./venuematcher.js');
 const { matchEventsToArtists } = require('./artistmatcher.js');
 const fs = require('fs');
@@ -72,17 +73,18 @@ async function main() {
     if (!kopisKey && fs.existsSync(previousMetadata) && JSON.parse(fs.readFileSync(previousMetadata)).kopisEventCount) {
         throw new Error('KOPIS_SERVICE_KEY is required to refresh data that already includes KOPIS');
     }
-    // Validate KOPIS first so that an authentication failure does not fetch Showdee.
+    const undrEvents = await fetchUndrEvents(startDateStr, endDateStr);
+    // Validate KOPIS before fetching Showdee.
     const kopisEvents = kopisKey ? await fetchKopisEvents(startDateStr, endDateStr, kopisKey) : [];
     const showdeeSnapshot = process.env.SHOWDEE_SNAPSHOT ||
         path.join(__dirname, '.cache', 'showdee-' + startDateStr + '.json');
     const showdeeEvents = await loadShowdeeEvents(showdeeSnapshot);
     const raEvents = await fetchRAEvents(startDateStr, endDateStr);
     const { data, unmatched, metadata, duplicateCount, kopisPosters, artistReview } = await buildEventData(
-        [...kopisEvents, ...showdeeEvents, ...raEvents], startDateStr
+        [...kopisEvents, ...showdeeEvents, ...raEvents, ...undrEvents], startDateStr
     );
     console.log('Listed ' + (metadata.eventCount - metadata.unmatchedCount) + '/' + metadata.eventCount +
-        ' events, including ' + data.areaEvents.length + ' area listings. Preferred KOPIS for ' + duplicateCount + ' duplicate listings.');
+        ' events, including ' + data.areaEvents.length + ' area listings. Consolidated ' + duplicateCount + ' duplicate listings.');
     for (const [file, value] of Object.entries({ data, unmatched, metadata })) {
         fs.writeFileSync(path.resolve(__dirname, '../public', file + '.json'), JSON.stringify(value, null, 2));
     }
