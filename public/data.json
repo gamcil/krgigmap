@@ -313,6 +313,61 @@
               ],
               "source": "ra",
               "ra_id": 198937
+            },
+            {
+              "date": "2026-12-18T00:00:00.000",
+              "startTime": "2026-12-18T22:00:00.000",
+              "endTime": "2026-12-19T06:00:00.000",
+              "eventUrl": "https://ra.co/events/2608294",
+              "title": "Bolero: 'PLUG&PLAY'",
+              "location": "Bolero",
+              "artists": [
+                "ANDOW",
+                "KINGMCK",
+                "KOLLIN",
+                "SKiiDA",
+                "TWELVEY",
+                "rom (6)",
+                "BAAWLA"
+              ],
+              "source": "ra",
+              "ra_id": 198937
+            },
+            {
+              "date": "2026-12-19T00:00:00.000",
+              "startTime": "2026-12-19T22:00:00.000",
+              "endTime": "2026-12-20T06:00:00.000",
+              "eventUrl": "https://ra.co/events/2608298",
+              "title": "Bolero: BASH ORIGINAL",
+              "location": "Bolero",
+              "artists": [
+                "DOBERMAN",
+                "SKiiDA",
+                "Multivsn",
+                "HVPRK"
+              ],
+              "source": "ra",
+              "ra_id": 198937
+            },
+            {
+              "date": "2026-12-25T00:00:00.000",
+              "startTime": "2026-12-25T22:00:00.000",
+              "endTime": "2026-12-26T06:00:00.000",
+              "eventUrl": "https://ra.co/events/2608416",
+              "title": "BRIDGE presents RHR",
+              "location": "Bolero",
+              "artists": [
+                "RHR",
+                "rom (6)",
+                "BAAWLA",
+                "MOHO (1)",
+                "rue (3)",
+                "YENN (2)",
+                "Juuno",
+                "SEOL"
+              ],
+              "source": "ra",
+              "ra_id": 198937
             }
           ]
         }
@@ -2824,7 +2879,8 @@
                 "https://booking.naver.com/booking/12/bizes/1794389"
               ],
               "entry": "전석 20,000원",
-              "stage": "함지홀(대공연장)"
+              "stage": "함지홀(대공연장)",
+              "title_en": "Eoul Art Center Year-End Concert: Moments That Shine Because of Togetherness [Daegu]"
             }
           ]
         }
@@ -2901,7 +2957,8 @@
                 "http://www.ticketlink.co.kr/product/67499"
               ],
               "entry": "전석 20,000원",
-              "stage": "청룡홀"
+              "stage": "청룡홀",
+              "title_en": "Kim Hye-rin Chamber Music Recital [Daegu]"
             },
             {
               "source": "kopis",
@@ -2922,7 +2979,8 @@
                 "http://www.ticketlink.co.kr/product/67080"
               ],
               "entry": "전석 30,000원",
-              "stage": "청룡홀"
+              "stage": "청룡홀",
+              "title_en": "DSAC Brand Concert, Playlist: Untitled Season IV, Winter"
             }
           ]
         }
@@ -3768,7 +3826,28 @@
           "googleMaps": "https://maps.google.com/?cid=3605372474081004137",
           "naverMaps": "https://map.naver.com/p/entry/place/37392237",
           "ra_id": null,
-          "events": []
+          "events": [
+            {
+              "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308934",
+              "kopisFacilityId": "FC001224",
+              "kopisStageId": "FC001224-01",
+              "title": "RAP HOUSE VOL.57",
+              "location": "플렉스라운지 (구. 스테이라운지, 구. 인디팍) (플렉스라운지 (구. 스테이라운지, 구. 인디팍))",
+              "date": "2026-12-18",
+              "showingTimes": [
+                "20:30"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308934",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017620"
+              ],
+              "entry": "스탠딩 38,000원",
+              "stage": "플렉스라운지 (구. 스테이라운지, 구. 인디팍)"
+            }
+          ]
         }
       },
       {
@@ -4743,6 +4822,32 @@
             },
             {
               "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308925",
+              "kopisFacilityId": "FC000018",
+              "kopisStageId": "FC000018-01",
+              "title": "변진섭 전국투어 콘서트: 변천사 시즌 2.7: 타임머신 [안산]",
+              "location": "안산문화예술의전당 (해돋이극장)",
+              "date": "2027-01-23",
+              "showingTimes": [
+                "18:00"
+              ],
+              "artists": [
+                "변진섭"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308925",
+              "ticketUrls": [
+                "http://www.ticketlink.co.kr/product/67638",
+                "https://booking.naver.com/booking/12/bizes/1802177",
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017647",
+                "https://ticket.yes24.com/Perf/61562"
+              ],
+              "entry": "VIP석 143,000원, R석 121,000원, S석 99,000원, A석 77,000원",
+              "stage": "해돋이극장",
+              "title_en": "Jeon Jin-seop National Tour Concert: Jeon Cheonsa Season 2.7: Time Machine [Ansan]"
+            },
+            {
+              "source": "kopis",
               "genre": "classical",
               "kopisId": "PF308275",
               "kopisFacilityId": "FC000018",
@@ -4761,7 +4866,8 @@
                 "https://ticket.yes24.com/Perf/61262"
               ],
               "entry": "전석무료",
-              "stage": "달맞이극장"
+              "stage": "달맞이극장",
+              "title_en": "Dream Orchestra Ansan Hey there?! Orchestra Regular Performance"
             },
             {
               "source": "kopis",
@@ -4786,7 +4892,8 @@
                 "https://ticket.yes24.com/Perf/60854"
               ],
               "entry": "R석 30,000원, S석 20,000원, A석 10,000원",
-              "stage": "달맞이극장"
+              "stage": "달맞이극장",
+              "title_en": "Melancholy in Christmas by Ku Ja-beom [Ansan]"
             }
           ]
         }
@@ -5683,7 +5790,8 @@
                 "https://artscenter.junggu.ulsan.kr/01_Menu/01_view.do?prcValue=P0001934&searchCat1=PFMANC"
               ],
               "entry": "전석 30,000원",
-              "stage": "함월홀 (2층)"
+              "stage": "함월홀 (2층)",
+              "title_en": "Hwang Su-mi x Lee Dong-kyu: So Beautiful a Winter [Ulsan]"
             }
           ]
         }
@@ -5985,7 +6093,8 @@
                   "url": "https://ticket.melon.com/performance/index.htm?prodId=214464"
                 }
               ],
-              "stage": "라이브홀"
+              "stage": "라이브홀",
+              "title_en": "Dadada Christmas Party"
             },
             {
               "source": "kopis",
@@ -6153,7 +6262,8 @@
                   "url": "https://ticket.melon.com/performance/index.htm?prodId=214301"
                 }
               ],
-              "stage": "라이브홀"
+              "stage": "라이브홀",
+              "title_en": "one over n"
             },
             {
               "source": "kopis",
@@ -7234,7 +7344,8 @@
                   "url": "https://nol.yanolja.com/ticket/products/26016852"
                 }
               ],
-              "stage": "LOUNGE M."
+              "stage": "LOUNGE M.",
+              "title_en": "78LIVE, Men And Them"
             }
           ]
         }
@@ -7356,7 +7467,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7381,7 +7493,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7406,7 +7519,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7432,7 +7546,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7457,7 +7572,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7482,7 +7598,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7508,7 +7625,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7533,7 +7651,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7558,7 +7677,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7584,7 +7704,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7609,7 +7730,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7634,7 +7756,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7660,7 +7783,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7685,7 +7809,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7710,7 +7835,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7736,7 +7862,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7761,7 +7888,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7786,7 +7914,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7812,7 +7941,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7837,7 +7967,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7862,7 +7993,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7888,7 +8020,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7913,7 +8046,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7938,7 +8072,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7964,7 +8099,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -7989,7 +8125,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -8014,7 +8151,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -8040,7 +8178,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -8065,7 +8204,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -8090,7 +8230,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -8116,7 +8257,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -8141,7 +8283,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             },
             {
               "source": "kopis",
@@ -8166,7 +8309,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015653"
               ],
               "entry": "전석 20,000원",
-              "stage": "엠팟홀 (구. 삼익아트홀)"
+              "stage": "엠팟홀 (구. 삼익아트홀)",
+              "title_en": "Samik Jailer Artist Series II. Professor and Student - Bridging the Heritage of Music (Nov 2026–Feb 2027)"
             }
           ]
         }
@@ -8665,14 +8809,14 @@
                 "https://ticket.29cm.co.kr/catalog/4378143"
               ],
               "entry": "전석 66,000원",
-              "stage": "무신사 개러지 (구. 왓챠홀)",
-              "title_en": "Kirara Year-End Solo Concert: Thank You, I'm Done",
               "additionalSources": [
                 {
                   "source": "showdee",
                   "url": "https://ticket.29cm.co.kr/catalog/4378143?categoryLargeCode=312100100&categoryMediumCode=312103100&categorySmallCode="
                 }
-              ]
+              ],
+              "stage": "무신사 개러지 (구. 왓챠홀)",
+              "title_en": "KIRARA Year-End Exclusive Concert: I'm So Sorry"
             },
             {
               "source": "kopis",
@@ -8694,14 +8838,14 @@
                 "https://ticket.29cm.co.kr/catalog/4378143"
               ],
               "entry": "전석 66,000원",
-              "stage": "무신사 개러지 (구. 왓챠홀)",
-              "title_en": "Kirara Year-End Solo Concert: Thank You, I'm Done",
               "additionalSources": [
                 {
                   "source": "showdee",
                   "url": "https://ticket.29cm.co.kr/catalog/4378143?categoryLargeCode=312100100&categoryMediumCode=312103100&categorySmallCode="
                 }
-              ]
+              ],
+              "stage": "무신사 개러지 (구. 왓챠홀)",
+              "title_en": "KIRARA Year-End Exclusive Concert: I'm So Sorry"
             },
             {
               "source": "kopis",
@@ -8852,7 +8996,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016479"
               ],
               "entry": "전석 55,000원",
-              "stage": "무신사 개러지 (구. 왓챠홀)"
+              "stage": "무신사 개러지 (구. 왓챠홀)",
+              "title_en": "Obang Shin & Year-End Concert"
             }
           ]
         }
@@ -10990,6 +11135,26 @@
             214907
           ],
           "events": [
+            {
+              "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308935",
+              "kopisFacilityId": "FC001906",
+              "kopisStageId": "FC001906-03",
+              "title": "ANFISA LETYAGO",
+              "location": "에스팩토리 (D동)",
+              "date": "2026-12-18",
+              "showingTimes": [
+                "20:00"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308935",
+              "ticketUrls": [
+                "https://kream.co.kr/products/1223832"
+              ],
+              "entry": "얼리버드 1차 35,000원",
+              "stage": "D동"
+            },
             {
               "date": "2026-12-18T00:00:00.000",
               "startTime": "2026-12-18T20:00:00.000",
@@ -14611,6 +14776,28 @@
             {
               "source": "kopis",
               "genre": "gigs",
+              "kopisId": "PF308932",
+              "kopisFacilityId": "FC000205",
+              "kopisStageId": "FC000205-01",
+              "title": "Shinsei Kamattechan (신세이 카맛테쨩) Extra Live: 17세의 처방전 [서울]",
+              "location": "예스24 라이브홀 (구. 악스코리아) (예스24 라이브홀 (구. 악스코리아))",
+              "date": "2027-02-21",
+              "showingTimes": [
+                "19:00"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308932",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214468",
+                "https://ticket.yes24.com/Perf/61528"
+              ],
+              "entry": "스탠딩 110,000원, 지정석 110,000원",
+              "stage": "예스24 라이브홀 (구. 악스코리아)",
+              "title_en": "Shinsei Kamattechan Extra Live: Prescription for 17 [Seoul]"
+            },
+            {
+              "source": "kopis",
+              "genre": "gigs",
               "kopisId": "PF307003",
               "kopisFacilityId": "FC000205",
               "kopisStageId": "FC000205-01",
@@ -14630,6 +14817,26 @@
               "entry": "지정석 143,000원, 스탠딩석 132,000원",
               "stage": "예스24 라이브홀 (구. 악스코리아)",
               "title_en": "The Hayley Williams Show Live in South Korea"
+            },
+            {
+              "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308876",
+              "kopisFacilityId": "FC000205",
+              "kopisStageId": "FC000205-01",
+              "title": "THE ORAL CIGARETTES: WHAT'S GOOD? ASIA in Seoul",
+              "location": "예스24 라이브홀 (구. 악스코리아) (예스24 라이브홀 (구. 악스코리아))",
+              "date": "2027-04-03",
+              "showingTimes": [
+                "18:00"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308876",
+              "ticketUrls": [
+                "https://ticket.yes24.com/Perf/61287"
+              ],
+              "entry": "스탠딩 110,000원, 지정석 110,000원",
+              "stage": "예스24 라이브홀 (구. 악스코리아)"
             }
           ]
         }
@@ -15144,7 +15351,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016036"
               ],
               "entry": "전석무료",
-              "stage": "영등포아트홀"
+              "stage": "영등포아트홀",
+              "title_en": "Focus Art Connect: Winter Night Classics with Geum Nansa"
             },
             {
               "source": "kopis",
@@ -15168,7 +15376,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014827"
               ],
               "entry": "전석 50,000원",
-              "stage": "영등포아트홀"
+              "stage": "영등포아트홀",
+              "title_en": "Yeongdeungpo Art Hall Special Performance, Year-End Concert: Musical & Symphony"
             },
             {
               "source": "kopis",
@@ -15192,7 +15401,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017579"
               ],
               "entry": "전석 35,000원",
-              "stage": "영등포아트홀"
+              "stage": "영등포아트홀",
+              "title_en": "New Year Concert at Yeongdeungpo Art Hall"
             }
           ]
         }
@@ -16577,6 +16787,27 @@
             {
               "source": "kopis",
               "genre": "gigs",
+              "kopisId": "PF308910",
+              "kopisFacilityId": "FC004500",
+              "kopisStageId": "FC004500-01",
+              "title": "먼데이프로젝트 시즌9, SHOUT OUT: ATO X 피싱걸스 X 화노",
+              "location": "우무지 (우무지)",
+              "date": "2026-12-28",
+              "showingTimes": [
+                "19:30"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308910",
+              "ticketUrls": [
+                "https://ticket.melon.com/performance/index.htm?prodId=214501"
+              ],
+              "entry": "스탠딩 33,000원",
+              "stage": "우무지",
+              "title_en": "Monday Project Season 9, SHOUT OUT: ATO X Pishing Girls X Hwano"
+            },
+            {
+              "source": "kopis",
+              "genre": "gigs",
               "kopisId": "PF308865",
               "kopisFacilityId": "FC004500",
               "kopisStageId": "FC004500-01",
@@ -16598,7 +16829,8 @@
                 "https://ticket.melon.com/performance/index.htm?prodId=214505"
               ],
               "entry": "현장판매 40,000원, 사전예약 35,000원",
-              "stage": "우무지"
+              "stage": "우무지",
+              "title_en": "PATCHWORK Vol.4 Vrett x Taste Shop x AIRY"
             },
             {
               "source": "kopis",
@@ -17374,6 +17606,38 @@
           "ra_id": 242471,
           "events": [
             {
+              "date": "2026-12-18T00:00:00.000",
+              "startTime": "2026-12-18T23:00:00.000",
+              "endTime": "2026-12-19T06:00:00.000",
+              "eventUrl": "https://ra.co/events/2608288",
+              "title": "HARD TECHNO RAVE: XIDI X SEORIN",
+              "location": "Luka",
+              "artists": [
+                "PONGPONG",
+                "D.E.F",
+                "Rivako"
+              ],
+              "source": "ra",
+              "ra_id": 242471
+            },
+            {
+              "date": "2026-12-19T00:00:00.000",
+              "startTime": "2026-12-19T23:00:00.000",
+              "endTime": "2026-12-20T06:00:00.000",
+              "eventUrl": "https://ra.co/events/2608308",
+              "title": "HARDSTEP: DUBSTEP X HARD TECHNO NIGHT",
+              "location": "Luka",
+              "artists": [
+                "PONGPONG",
+                "Loxxey",
+                "Carbonatez",
+                "D.E.F",
+                "Pennywize"
+              ],
+              "source": "ra",
+              "ra_id": 242471
+            },
+            {
               "date": "2026-12-20T00:00:00.000",
               "startTime": "2026-12-20T19:00:00.000",
               "endTime": "2026-12-20T23:00:00.000",
@@ -17644,7 +17908,8 @@
                 "https://booking.naver.com/booking/12/bizes/1800186"
               ],
               "entry": "R석 77,000원, S석 66,000원, A석 55,000원",
-              "stage": "아양홀"
+              "stage": "아양홀",
+              "title_en": "Anmis Music Festival [Daegu]"
             },
             {
               "source": "kopis",
@@ -17692,7 +17957,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26011164"
               ],
               "entry": "R석 90,000원, S석 70,000원, A석 50,000원",
-              "stage": "아양홀"
+              "stage": "아양홀",
+              "title_en": "Japan Animation Concert: December Gift [Daegu]"
             }
           ]
         }
@@ -19260,7 +19526,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017650"
               ],
               "entry": "전석 20,000원",
-              "stage": "재즈클럽 그루브"
+              "stage": "재즈클럽 그루브",
+              "title_en": "British GROOVE: British jazz guitarist Lee Jones's tour in Korea"
             }
           ]
         }
@@ -20337,7 +20604,8 @@
                 "https://booking.naver.com/booking/12/bizes/1505567"
               ],
               "entry": "전석 30,000원",
-              "stage": "부평문화사랑방"
+              "stage": "부평문화사랑방",
+              "title_en": "Parisarirang and After That [Bupyeong]"
             }
           ]
         }
@@ -22084,6 +22352,26 @@
           "googleMaps": "https://maps.google.com/?cid=14764964059300925240&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
           "naverMaps": "https://map.naver.com/p/entry/place/2073697768?placePath=%2Fhome",
           "events": [
+            {
+              "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308901",
+              "kopisFacilityId": "FC005063",
+              "kopisStageId": "FC005063-01",
+              "title": "PROJECT EXP (12.17)",
+              "location": "감마홀 [홍대]  (감마홀 [홍대] )",
+              "date": "2026-12-17",
+              "showingTimes": [
+                "19:10"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308901",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/5/bizes/1208279"
+              ],
+              "entry": "전석 15,000원",
+              "stage": "감마홀 [홍대]"
+            },
             {
               "source": "kopis",
               "genre": "gigs",
@@ -24916,7 +25204,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016464"
               ],
               "entry": "전석 25,000원",
-              "stage": "용인포은아트홀"
+              "stage": "용인포은아트홀",
+              "title_en": "Kids Classical Year-End Special Performance: MERRY POPMAS! [Yongin]"
             },
             {
               "source": "kopis",
@@ -24940,7 +25229,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014728"
               ],
               "entry": "R석 80,000원, S석 60,000원",
-              "stage": "용인포은아트홀"
+              "stage": "용인포은아트홀",
+              "title_en": "Christmas Concert: Yukki Kuratomo & Friends [Yongin]"
             }
           ]
         }
@@ -25180,7 +25470,8 @@
                 "https://booking.naver.com/booking/5/bizes/1790186"
               ],
               "entry": "전석 50,000원",
-              "stage": "전포와일드클럽"
+              "stage": "전포와일드클럽",
+              "title_en": "Christmas Cinema Classic: A Movie Christmas [Busan]"
             }
           ]
         }
@@ -25720,7 +26011,37 @@
           "kakaoMaps": "http://place.map.kakao.com/1901237717",
           "naverMaps": "https://naver.me/5Xc3eMrr",
           "ra_id": 294165,
-          "events": []
+          "events": [
+            {
+              "date": "2026-12-18T00:00:00.000",
+              "startTime": "2026-12-18T19:30:00.000",
+              "endTime": "2026-12-19T02:30:00.000",
+              "eventUrl": "https://ra.co/events/2608324",
+              "title": "MUA HAUS: Your Night Starts Here — Deep House in Itaewon • Free Entry",
+              "location": "MUA Haus Seoul",
+              "artists": [
+                "Yuriko (2)"
+              ],
+              "source": "ra",
+              "ra_id": 294165
+            },
+            {
+              "date": "2026-12-19T00:00:00.000",
+              "startTime": "2026-12-19T19:00:00.000",
+              "endTime": "2026-12-20T02:00:00.000",
+              "eventUrl": "https://ra.co/events/2608326",
+              "title": "MUA HAUS: Your Night Starts Here — Deep House in Itaewon • Free Entry",
+              "location": "MUA Haus Seoul",
+              "artists": [
+                "JIHEE KIM",
+                "Hyunsung",
+                "Arondight",
+                "Adroit Joe"
+              ],
+              "source": "ra",
+              "ra_id": 294165
+            }
+          ]
         }
       },
       {
@@ -26313,7 +26634,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017624"
               ],
               "entry": "전석 20,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "Son Hye-mi Piano Solo Concert"
             },
             {
               "source": "kopis",
@@ -26336,7 +26658,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017352"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Lee Ye-jin's Homecoming Flute Solo Concert"
             },
             {
               "source": "kopis",
@@ -26359,7 +26682,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017520"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Violin Solo Concert by Yoo Hyo-jeong"
             },
             {
               "source": "kopis",
@@ -26381,7 +26705,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016933"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Jeon Se-yoon Piano Solo Concert"
             },
             {
               "source": "kopis",
@@ -26404,7 +26729,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017350"
               ],
               "entry": "전석 20,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "First Duo Win Regular Performance"
             },
             {
               "source": "kopis",
@@ -26427,7 +26753,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017430"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Jeong Young-an Solo Cello Recital: Classical Romance"
             },
             {
               "source": "kopis",
@@ -26456,7 +26783,8 @@
                 "https://ticket.yes24.com/Perf/61476"
               ],
               "entry": "R석 30,000원, S석 20,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Baroque at Modern Song of the Year Concert"
             },
             {
               "source": "kopis",
@@ -26479,7 +26807,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017248"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Lee Si-hyun Piano Recital"
             },
             {
               "source": "kopis",
@@ -26506,7 +26835,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017262"
               ],
               "entry": "R석 50,000원, S석 30,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Solis Festival Ensemble Regular Performance"
             },
             {
               "source": "kopis",
@@ -26534,7 +26864,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017114"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "6th Ensemble Sembola Regular Performance"
             },
             {
               "source": "kopis",
@@ -26562,7 +26893,8 @@
                 "https://ticket.yes24.com/Perf/61484"
               ],
               "entry": "전석 50,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Christmas Concert Plus"
             },
             {
               "source": "kopis",
@@ -26582,7 +26914,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017184"
               ],
               "entry": "R석 50,000원, S석 40,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Plus Chamber Group Year-End Concert: Classical Dinner"
             },
             {
               "source": "kopis",
@@ -26605,7 +26938,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017149"
               ],
               "entry": "전석 50,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "Hong Seung-ah Baroque Cello Solo Recital"
             },
             {
               "source": "kopis",
@@ -26633,7 +26967,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017089"
               ],
               "entry": "전석 20,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "The 40th Pianomo Regular Concert: Two Masters Legacy of Harmony"
             },
             {
               "source": "kopis",
@@ -26659,7 +26994,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017092"
               ],
               "entry": "전석 50,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "La Flutistico Christmas Story"
             },
             {
               "source": "kopis",
@@ -26682,7 +27018,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017128"
               ],
               "entry": "전석 30,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Kim Hyun-nam Violin Solo Concert: Folk Dances of the 20th Century"
             },
             {
               "source": "kopis",
@@ -26704,7 +27041,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016977"
               ],
               "entry": "전석 20,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "Seonggin-su Piano Solo Concert"
             },
             {
               "source": "kopis",
@@ -26729,7 +27067,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016911"
               ],
               "entry": "전석 50,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Christmas Concert!"
             },
             {
               "source": "kopis",
@@ -26751,7 +27090,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016866"
               ],
               "entry": "전석 30,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Jung Jae-won Piano Solo Concert, Beethoven Sonatas Series with Commentary VII: Waldstein & Appassionata"
             },
             {
               "source": "kopis",
@@ -26775,7 +27115,8 @@
                 "https://ticket.yes24.com/Perf/61413"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Ine-Sae Violin Solo Concert"
             },
             {
               "source": "kopis",
@@ -26797,7 +27138,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016597"
               ],
               "entry": "전석 20,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "Cheon Pilwo Piano Solo Concert"
             },
             {
               "source": "kopis",
@@ -26821,7 +27163,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016085"
               ],
               "entry": "전석 20,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "First Hyeonang Ensemble Regular Performance"
             },
             {
               "source": "kopis",
@@ -26846,7 +27189,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016675"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Soprano Lee Jung-min Solo Concert"
             },
             {
               "source": "kopis",
@@ -26871,7 +27215,8 @@
                 "https://ticket.yes24.com/Perf/61238"
               ],
               "entry": "R석 120,000원, S석 90,000원, A석 70,000원, B석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Romantic Masterpieces: Tchaikovsky & Rachmaninoff [Seoul]"
             },
             {
               "source": "kopis",
@@ -26896,7 +27241,8 @@
                 "https://ticket.yes24.com/Perf/61131"
               ],
               "entry": "R석 110,000원, S석 80,000원, A석 60,000원, B석 40,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Kim Sun-wook Beethoven Piano Sonatas Complete Series I (01.13)"
             },
             {
               "source": "kopis",
@@ -26925,7 +27271,8 @@
                 "https://ticket.yes24.com/Perf/61217"
               ],
               "entry": "R석 140,000원, S석 120,000원, A석 90,000원, B석 60,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Filharmonics China Tour [Seoul Seocho] (Dec. 22)"
             },
             {
               "source": "kopis",
@@ -26952,7 +27299,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016533"
               ],
               "entry": "전석 30,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Seonmin Percussion Recital"
             },
             {
               "source": "kopis",
@@ -26981,7 +27329,8 @@
                 "https://ticket.yes24.com/Perf/61564"
               ],
               "entry": "전석 50,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Christmas Concert"
             },
             {
               "source": "kopis",
@@ -27005,7 +27354,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015788"
               ],
               "entry": "전석 20,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "The 5th Arts & Life SSP Regular Concert: COSMOS"
             },
             {
               "source": "kopis",
@@ -27029,7 +27379,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016107"
               ],
               "entry": "전석 30,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Kim Mi-kyung Double Bass Solo Recital"
             },
             {
               "source": "kopis",
@@ -27057,7 +27408,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016431"
               ],
               "entry": "전석 20,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Ire Ensemble Regular Performance"
             },
             {
               "source": "kopis",
@@ -27077,7 +27429,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016309"
               ],
               "entry": "전석 50,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "Jason Bae Piano Recital"
             },
             {
               "source": "kopis",
@@ -27099,7 +27452,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015171"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Hong Su-min Piano Solo Recital"
             },
             {
               "source": "kopis",
@@ -27123,7 +27477,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016223"
               ],
               "entry": "전석 50,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "Christmas Concert"
             },
             {
               "source": "kopis",
@@ -27145,7 +27500,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016031"
               ],
               "entry": "전석 30,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "An Ryehong Piano Solo Concert"
             },
             {
               "source": "kopis",
@@ -27170,7 +27526,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015656"
               ],
               "entry": "전석 30,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Jang Jong-seon Clarinet Solo Concert"
             },
             {
               "source": "kopis",
@@ -27198,7 +27555,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015738"
               ],
               "entry": "R석 50,000원, S석 30,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "19th Ensemble Our Regular Concert"
             },
             {
               "source": "kopis",
@@ -27224,7 +27582,8 @@
                 "https://ticket.yes24.com/Perf/60930"
               ],
               "entry": "R석 130,000원, S석 100,000원, A석 70,000원, B석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "New Year Concert by I Mujichi"
             },
             {
               "source": "kopis",
@@ -27247,7 +27606,8 @@
                 "https://ticket.yes24.com/Perf/61459"
               ],
               "entry": "R석 50,000원, S석 30,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Kim Gyu-yeon Piano Recital 3. Circles in Illusion"
             },
             {
               "source": "kopis",
@@ -27269,7 +27629,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015731"
               ],
               "entry": "전석 30,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Park Hye-hyun's Mozart Piano Sonatas Complete Series III"
             },
             {
               "source": "kopis",
@@ -27296,7 +27657,8 @@
                 "https://ticket.yes24.com/Perf/60893"
               ],
               "entry": "R석 120,000원, S석 100,000원, A석 70,000원, B석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Art Center Jeaya Concert with Uir Finance Group"
             },
             {
               "source": "kopis",
@@ -27322,7 +27684,8 @@
                 "https://ticket.yes24.com/Perf/60894"
               ],
               "entry": "R석 60,000원, S석 40,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Kallachi Quartet"
             },
             {
               "source": "kopis",
@@ -27346,7 +27709,8 @@
                 "https://ticket.yes24.com/Perf/61409"
               ],
               "entry": "R석 70,000원, S석 50,000원, A석 30,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Baritone Yang Junmo Solo Concert: Life and the Song of the Soul"
             },
             {
               "source": "kopis",
@@ -27370,7 +27734,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015333"
               ],
               "entry": "전석 40,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Im Chae-moon Double Bass Recital"
             },
             {
               "source": "kopis",
@@ -27392,7 +27757,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015402"
               ],
               "entry": "전석 30,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Kim Jung-eun Piano Solo Recital"
             },
             {
               "source": "kopis",
@@ -27418,7 +27784,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015327"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Jang Hee-jae Viola Solo Concert"
             },
             {
               "source": "kopis",
@@ -27447,7 +27814,8 @@
                 "https://ticket.yes24.com/Perf/60734"
               ],
               "entry": "R석 120,000원, S석 90,000원, A석 70,000원, B석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Disney Concert: Beyond the Magic [Seoul]"
             },
             {
               "source": "kopis",
@@ -27477,7 +27845,8 @@
                 "https://ticket.yes24.com/Perf/60732"
               ],
               "entry": "R석 100,000원, S석 70,000원, A석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Chelista Violin Ensemble Regular Performance: GALA"
             },
             {
               "source": "kopis",
@@ -27499,7 +27868,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014736"
               ],
               "entry": "전석 30,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "Kae Kim's Piano Recital, Beethoven Piano Sonatas Complete Series V: The Path to Silence"
             },
             {
               "source": "kopis",
@@ -27521,7 +27891,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015164"
               ],
               "entry": "전석 30,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Song Young-min Piano Solo Concert: Canatabile Series Ⅳ"
             },
             {
               "source": "kopis",
@@ -27547,7 +27918,8 @@
                 "https://ticket.yes24.com/Perf/60633"
               ],
               "entry": "R석 65,000원, S석 55,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "The Christmas: Song Young-hoon's Four Cellists"
             },
             {
               "source": "kopis",
@@ -27575,7 +27947,8 @@
                 "https://ticket.yes24.com/Perf/60661"
               ],
               "entry": "R석 150,000원, S석 120,000원, A석 80,000원, B석 50,000원, C석 10,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "KBS Symphony Orchestra Year-End Concert Commemorating its 70th Anniversary: Choir"
             },
             {
               "source": "kopis",
@@ -27600,7 +27973,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014622"
               ],
               "entry": "R석 55,000원, S석 33,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Christine Jeonghyeon Lee & Fabiola Kim Duo Revisit"
             },
             {
               "source": "kopis",
@@ -27629,7 +28003,8 @@
                 "https://ticket.yes24.com/Perf/60689"
               ],
               "entry": "전석 20,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "The 28th Regular Performance of Ensemble Opus: The Octet"
             },
             {
               "source": "kopis",
@@ -27654,7 +28029,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26013669"
               ],
               "entry": "R석 45,000원, S석 35,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "8th Seoul Chamber Music Society Regular Performance, Beethoven's 200th Death Anniversary Celebration Performance: Endurance and Overcoming"
             },
             {
               "source": "kopis",
@@ -27678,7 +28054,8 @@
                 "https://ticket.yes24.com/Perf/60427"
               ],
               "entry": "R석 60,000원, S석 40,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Beethoven Symphony x Two Pianos #3"
             },
             {
               "source": "kopis",
@@ -27701,7 +28078,8 @@
                 "https://ticket.yes24.com/Perf/61472"
               ],
               "entry": "전석 50,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "Son Se-hyeok Piano Solo Concert [Seoul]"
             },
             {
               "source": "kopis",
@@ -27732,7 +28110,8 @@
                 "https://ticket.yes24.com/Perf/60255"
               ],
               "entry": "R석 120,000원, S석 100,000원, A석 70,000원, B석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Richard Yongjae O'Neill: Bach Society [Seoul]"
             },
             {
               "source": "kopis",
@@ -27753,7 +28132,8 @@
                 "https://ticket.yes24.com/Perf/59864"
               ],
               "entry": "R석 120,000원, S석 110,000원, A석 90,000원, B석 70,000원, C석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Special Invitation Performance by Paris Tree Cross Boy Choir [Seoul]"
             },
             {
               "source": "kopis",
@@ -27781,7 +28161,8 @@
                 "https://ticket.yes24.com/Perf/59821"
               ],
               "entry": "일반석 40,000원, 3층석 20,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Art Center Saturday Concert: Preview Beethoven (December)"
             },
             {
               "source": "kopis",
@@ -27804,7 +28185,8 @@
                 "https://ticket.yes24.com/Perf/58749"
               ],
               "entry": "R석 150,000원, S석 120,000원, A석 80,000원, B석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Going Home Project: The Rebels"
             },
             {
               "source": "kopis",
@@ -27830,7 +28212,8 @@
                 "https://ticket.yes24.com/Perf/57575"
               ],
               "entry": "R석 70,000원, S석 50,000원, A석 30,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "The 210th Regular Performance of the National Choir: Handel Messiah"
             },
             {
               "source": "kopis",
@@ -27857,7 +28240,8 @@
                 "https://ticket.yes24.com/Perf/56897"
               ],
               "entry": "R석 100,000원, S석 70,000원, A석 50,000원, B석 30,000원, C석 20,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Hamsin Ik & Symphony Song Masters Series VIII, Year-End Concert: Choral Symphony"
             },
             {
               "source": "kopis",
@@ -27885,7 +28269,8 @@
                 "https://ticket.yes24.com/Perf/56447"
               ],
               "entry": "R석 150,000원, S석 120,000원, A석 80,000원, B석 50,000원, C석 10,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "The 833rd Regular Concert of the KBS Symphony Orchestra"
             },
             {
               "source": "kopis",
@@ -27914,7 +28299,8 @@
                 "https://ticket.yes24.com/Perf/56248"
               ],
               "entry": "R석 150,000원, S석 120,000원, A석 80,000원, B석 40,000원, C석 10,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Seoul Philharmonic: Yup Van Zubeden's Beethoven Ode of Joy ②"
             },
             {
               "source": "kopis",
@@ -27943,7 +28329,31 @@
                 "https://ticket.yes24.com/Perf/56247"
               ],
               "entry": "R석 150,000원, S석 120,000원, A석 80,000원, B석 40,000원, C석 10,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Seoul Philharmonic: Yoram Pannenberg's Beethoven Overture of Joy ①"
+            },
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF308906",
+              "kopisFacilityId": "FC000001",
+              "kopisStageId": "FC000001-02",
+              "title": "박정로 귀국 피아노 독주회",
+              "location": "예술의전당 [서울] (리사이틀홀)",
+              "date": "2027-01-14",
+              "showingTimes": [
+                "19:30"
+              ],
+              "artists": [
+                "박정로"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308906",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017601"
+              ],
+              "entry": "전석 20,000원",
+              "stage": "리사이틀홀",
+              "title_en": "Park Jeong-ro's Solo Piano Concert in Korea"
             },
             {
               "source": "kopis",
@@ -27966,7 +28376,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017353"
               ],
               "entry": "전석 20,000원",
-              "stage": "인춘아트홀"
+              "stage": "인춘아트홀",
+              "title_en": "Choi So-young Violin Solo Concert"
             },
             {
               "source": "kopis",
@@ -27989,7 +28400,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017142"
               ],
               "entry": "전석 30,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Soprano Park Ha-na Solo Concert"
             },
             {
               "source": "kopis",
@@ -28012,7 +28424,8 @@
                 "https://ticket.yes24.com/Perf/61538"
               ],
               "entry": "R석 120,000원, S석 90,000원, A석 60,000원, B석 30,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "New Year Concert of the Empty Youth Choir"
             },
             {
               "source": "kopis",
@@ -28035,7 +28448,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016975"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Kim Soo-hyun's Homecoming Viola Solo Concert"
             },
             {
               "source": "kopis",
@@ -28063,7 +28477,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017181"
               ],
               "entry": "R석 50,000원, S석 30,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "The Friendly Classical of CMS Round Table: String Variations"
             },
             {
               "source": "kopis",
@@ -28085,7 +28500,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017261"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Lee Jae-young's Homecoming Piano Solo Concert"
             },
             {
               "source": "kopis",
@@ -28108,7 +28524,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017260"
               ],
               "entry": "전석 20,000원",
-              "stage": "리사이틀홀"
+              "stage": "리사이틀홀",
+              "title_en": "Soprano Kang Eun-chong's Homecoming Solo Performance"
             },
             {
               "source": "kopis",
@@ -28131,7 +28548,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017240"
               ],
               "entry": "R석 70,000원, S석 50,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Kim Gye-hee x Ilya Rashkovsky: The Legacy of Russia"
             },
             {
               "source": "kopis",
@@ -28154,7 +28572,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016880"
               ],
               "entry": "R석 55,000원, S석 33,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Celloist Lee Ho-chan: Brahms Complete Works Recital I"
             },
             {
               "source": "kopis",
@@ -28177,7 +28596,8 @@
                 "https://ticket.yes24.com/Perf/61310"
               ],
               "entry": "R석 50,000원, S석 30,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Im Hyo-seon Piano Recital: Tribute"
             },
             {
               "source": "kopis",
@@ -28202,7 +28622,8 @@
                 "https://ticket.yes24.com/Perf/61132"
               ],
               "entry": "R석 110,000원, S석 80,000원, A석 60,000원, B석 40,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Kim Sun-wook Beethoven Piano Sonatas Complete Series II (01.17)"
             },
             {
               "source": "kopis",
@@ -28224,7 +28645,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016686"
               ],
               "entry": "R석 70,000원, S석 50,000원, A석 30,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Joy of Strings Founding 30th Anniversary Celebration Concert: Beautiful Struggle"
             },
             {
               "source": "kopis",
@@ -28247,7 +28669,8 @@
                 "https://ticket.yes24.com/Perf/61196"
               ],
               "entry": "R석 120,000원, S석 100,000원, A석 80,000원, B석 60,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Hollywood in Blockbuster: Winter Break [Seoul]"
             },
             {
               "source": "kopis",
@@ -28269,7 +28692,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016782"
               ],
               "entry": "R석 60,000원, S석 45,000원",
-              "stage": "IBK챔버홀"
+              "stage": "IBK챔버홀",
+              "title_en": "Stevlin Lushev Solo Violin Recital: IMPOSSIBLE VIOLIN [Seoul]"
             },
             {
               "source": "kopis",
@@ -28293,7 +28717,8 @@
                 "https://ticket.yes24.com/Perf/60955"
               ],
               "entry": "R석 100,000원, S석 70,000원, A석 50,000원, B석 30,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Yang In-mo's Complete Beethoven Violin Sonatas I"
             },
             {
               "source": "kopis",
@@ -28317,7 +28742,8 @@
                 "https://ticket.yes24.com/Perf/60957"
               ],
               "entry": "R석 100,000원, S석 70,000원, A석 50,000원, B석 30,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Yang In-mo's Beethoven Violin Sonatas Complete Works III"
             },
             {
               "source": "kopis",
@@ -28341,7 +28767,8 @@
                 "https://ticket.yes24.com/Perf/60956"
               ],
               "entry": "R석 100,000원, S석 70,000원, A석 50,000원, B석 30,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Yang In-mo's Complete Beethoven Violin Sonatas II"
             },
             {
               "source": "kopis",
@@ -28366,7 +28793,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017523"
               ],
               "entry": "R석 100,000원, S석 70,000원, A석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Kim Eung-su & Camera Ta Sol, The Aesthetics of Overlap Series 4: Beethoven"
             },
             {
               "source": "kopis",
@@ -28389,7 +28817,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016781"
               ],
               "entry": "R석 280,000원, S석 220,000원, A석 160,000원, B석 120,000원, C석 70,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Montreal Symphony Orchestra & Bruce Liu"
             },
             {
               "source": "kopis",
@@ -28414,7 +28843,8 @@
                 "https://ticket.yes24.com/Perf/61133"
               ],
               "entry": "R석 110,000원, S석 80,000원, A석 60,000원, B석 40,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Kim Sun-wook Beethoven Piano Sonatas Complete Series III (03.21)"
             },
             {
               "source": "kopis",
@@ -28438,7 +28868,8 @@
                 "https://ticket.yes24.com/Perf/61134"
               ],
               "entry": "R석 110,000원, S석 80,000원, A석 60,000원, B석 40,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Kim Sun-wook Beethoven Piano Sonatas Complete Series IV"
             }
           ]
         }
@@ -28489,7 +28920,8 @@
                 "https://www.ntok.go.kr/ntok/pm/prfmng/performanceDetail.do?mi=21008&perfId=267253"
               ],
               "entry": "VIP석 200,000원, R석 150,000원, S석 100,000원, A석 70,000원, B석 50,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "The 19th Opera Awards Ceremony Concert - Winners"
             },
             {
               "source": "kopis",
@@ -28515,7 +28947,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017283"
               ],
               "entry": "R석 60,000원, S석 50,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "Kurragi Concert, Exciting Winter [Seoul]"
             },
             {
               "source": "kopis",
@@ -28545,7 +28978,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016601"
               ],
               "entry": "V석 120,000원, R석 90,000원, S석 70,000원, A석 50,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "National Opera Company of South Korea, China, and Japan Performing Together, New Year Concert"
             },
             {
               "source": "kopis",
@@ -28568,7 +29002,8 @@
                 "https://nol.yanolja.com/ticket/products/26016137"
               ],
               "entry": "R석 50,000원, S석 30,000원, A석 20,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "National National Music Ensemble, New Year Concert"
             },
             {
               "source": "kopis",
@@ -28589,7 +29024,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26010068"
               ],
               "entry": "R석 60,000원, S석 40,000원, A석 20,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "National Chuang Opera Troupe, Year-End Concert: Euljideolji"
             },
             {
               "source": "kopis",
@@ -28612,7 +29048,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015796"
               ],
               "entry": "R석 30,000원, S석 20,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "National National Music Ensemble, Noon Concert (March)"
             },
             {
               "source": "kopis",
@@ -28635,7 +29072,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016138"
               ],
               "entry": "R석 50,000원, S석 30,000원, A석 20,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "National Gugak Orchestra, Orchestral Series III. Musical Odyssey: The Giant"
             },
             {
               "source": "kopis",
@@ -28658,7 +29096,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015833"
               ],
               "entry": "R석 30,000원, S석 20,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "National National Music Ensemble, Noon Concert (April)"
             },
             {
               "source": "kopis",
@@ -28679,7 +29118,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015828"
               ],
               "entry": "전석 30,000원",
-              "stage": "하늘극장"
+              "stage": "하늘극장",
+              "title_en": "National National Music Ensemble, Children's Concert: New Joyful Meeting with Joyful"
             },
             {
               "source": "kopis",
@@ -28700,7 +29140,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015828"
               ],
               "entry": "전석 30,000원",
-              "stage": "하늘극장"
+              "stage": "하늘극장",
+              "title_en": "National National Music Ensemble, Children's Concert: New Joyful Meeting with Joyful"
             },
             {
               "source": "kopis",
@@ -28721,7 +29162,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015828"
               ],
               "entry": "전석 30,000원",
-              "stage": "하늘극장"
+              "stage": "하늘극장",
+              "title_en": "National National Music Ensemble, Children's Concert: New Joyful Meeting with Joyful"
             },
             {
               "source": "kopis",
@@ -28742,7 +29184,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015828"
               ],
               "entry": "전석 30,000원",
-              "stage": "하늘극장"
+              "stage": "하늘극장",
+              "title_en": "National National Music Ensemble, Children's Concert: New Joyful Meeting with Joyful"
             },
             {
               "source": "kopis",
@@ -28763,7 +29206,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015828"
               ],
               "entry": "전석 30,000원",
-              "stage": "하늘극장"
+              "stage": "하늘극장",
+              "title_en": "National National Music Ensemble, Children's Concert: New Joyful Meeting with Joyful"
             },
             {
               "source": "kopis",
@@ -28784,7 +29228,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015828"
               ],
               "entry": "전석 30,000원",
-              "stage": "하늘극장"
+              "stage": "하늘극장",
+              "title_en": "National National Music Ensemble, Children's Concert: New Joyful Meeting with Joyful"
             },
             {
               "source": "kopis",
@@ -28805,7 +29250,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015828"
               ],
               "entry": "전석 30,000원",
-              "stage": "하늘극장"
+              "stage": "하늘극장",
+              "title_en": "National National Music Ensemble, Children's Concert: New Joyful Meeting with Joyful"
             },
             {
               "source": "kopis",
@@ -28826,7 +29272,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015828"
               ],
               "entry": "전석 30,000원",
-              "stage": "하늘극장"
+              "stage": "하늘극장",
+              "title_en": "National National Music Ensemble, Children's Concert: New Joyful Meeting with Joyful"
             },
             {
               "source": "kopis",
@@ -28847,7 +29294,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015828"
               ],
               "entry": "전석 30,000원",
-              "stage": "하늘극장"
+              "stage": "하늘극장",
+              "title_en": "National National Music Ensemble, Children's Concert: New Joyful Meeting with Joyful"
             },
             {
               "source": "kopis",
@@ -28868,7 +29316,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015828"
               ],
               "entry": "전석 30,000원",
-              "stage": "하늘극장"
+              "stage": "하늘극장",
+              "title_en": "National National Music Ensemble, Children's Concert: New Joyful Meeting with Joyful"
             },
             {
               "source": "kopis",
@@ -28889,7 +29338,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015828"
               ],
               "entry": "전석 30,000원",
-              "stage": "하늘극장"
+              "stage": "하늘극장",
+              "title_en": "National National Music Ensemble, Children's Concert: New Joyful Meeting with Joyful"
             },
             {
               "source": "kopis",
@@ -28910,7 +29360,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015828"
               ],
               "entry": "전석 30,000원",
-              "stage": "하늘극장"
+              "stage": "하늘극장",
+              "title_en": "National National Music Ensemble, Children's Concert: New Joyful Meeting with Joyful"
             },
             {
               "source": "kopis",
@@ -28933,7 +29384,8 @@
                 "https://nol.yanolja.com/ticket/products/26016331"
               ],
               "entry": "R석 50,000원, S석 30,000원, A석 20,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "National National Music Ensemble, Orchestral Series IV: New Release"
             },
             {
               "source": "kopis",
@@ -28956,7 +29408,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016093"
               ],
               "entry": "R석 30,000원, S석 20,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "National National Music Ensemble, Noon Concert (May)"
             },
             {
               "source": "kopis",
@@ -28977,7 +29430,8 @@
                 "https://nol.yanolja.com/ticket/products/26016525"
               ],
               "entry": "VIP석 80,000원, R석 60,000원, S석 40,000원, A석 20,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "National Chuang Opera Troupe, Chunhyang"
             },
             {
               "source": "kopis",
@@ -28998,7 +29452,8 @@
                 "https://nol.yanolja.com/ticket/products/26016525"
               ],
               "entry": "VIP석 80,000원, R석 60,000원, S석 40,000원, A석 20,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "National Chuang Opera Troupe, Chunhyang"
             },
             {
               "source": "kopis",
@@ -29019,7 +29474,8 @@
                 "https://nol.yanolja.com/ticket/products/26016525"
               ],
               "entry": "VIP석 80,000원, R석 60,000원, S석 40,000원, A석 20,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "National Chuang Opera Troupe, Chunhyang"
             },
             {
               "source": "kopis",
@@ -29040,7 +29496,8 @@
                 "https://nol.yanolja.com/ticket/products/26016525"
               ],
               "entry": "VIP석 80,000원, R석 60,000원, S석 40,000원, A석 20,000원",
-              "stage": "해오름극장"
+              "stage": "해오름극장",
+              "title_en": "National Chuang Opera Troupe, Chunhyang"
             }
           ]
         }
@@ -29090,7 +29547,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26010074"
               ],
               "entry": "전석 30,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chansang Troupe, Year-End Pansori: Voice Conversations"
             },
             {
               "source": "kopis",
@@ -29114,7 +29572,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016505"
               ],
               "entry": "R석 40,000원, S석 30,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chuang Opera Troupe, Masterpiece Performance VII"
             },
             {
               "source": "kopis",
@@ -29138,7 +29597,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016505"
               ],
               "entry": "R석 40,000원, S석 30,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chuang Opera Troupe, Masterpiece Performance VII"
             },
             {
               "source": "kopis",
@@ -29159,7 +29619,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015991"
               ],
               "entry": "R석 50,000원, S석 35,000원, A석 20,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chuangge Troupe, LEAR"
             },
             {
               "source": "kopis",
@@ -29180,7 +29641,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015991"
               ],
               "entry": "R석 50,000원, S석 35,000원, A석 20,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chuangge Troupe, LEAR"
             },
             {
               "source": "kopis",
@@ -29201,7 +29663,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015991"
               ],
               "entry": "R석 50,000원, S석 35,000원, A석 20,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chuangge Troupe, LEAR"
             },
             {
               "source": "kopis",
@@ -29222,7 +29685,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015991"
               ],
               "entry": "R석 50,000원, S석 35,000원, A석 20,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chuangge Troupe, LEAR"
             },
             {
               "source": "kopis",
@@ -29243,7 +29707,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015991"
               ],
               "entry": "R석 50,000원, S석 35,000원, A석 20,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chuangge Troupe, LEAR"
             },
             {
               "source": "kopis",
@@ -29264,7 +29729,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015991"
               ],
               "entry": "R석 50,000원, S석 35,000원, A석 20,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chuangge Troupe, LEAR"
             },
             {
               "source": "kopis",
@@ -29285,7 +29751,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015991"
               ],
               "entry": "R석 50,000원, S석 35,000원, A석 20,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chuangge Troupe, LEAR"
             },
             {
               "source": "kopis",
@@ -29306,7 +29773,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015991"
               ],
               "entry": "R석 50,000원, S석 35,000원, A석 20,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chuangge Troupe, LEAR"
             },
             {
               "source": "kopis",
@@ -29330,7 +29798,8 @@
                 "https://nol.yanolja.com/ticket/products/26016100"
               ],
               "entry": "전석 20,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chansang Troupe, Complete Pangsori (March)"
             },
             {
               "source": "kopis",
@@ -29354,7 +29823,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015815"
               ],
               "entry": "전석 20,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chansang Troupe, Complete Pangsori (April)"
             },
             {
               "source": "kopis",
@@ -29378,7 +29848,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015812"
               ],
               "entry": "전석 20,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chansang Troupe, Complete Pangsori (May)"
             },
             {
               "source": "kopis",
@@ -29402,7 +29873,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015809"
               ],
               "entry": "전석 20,000원",
-              "stage": "달오름극장"
+              "stage": "달오름극장",
+              "title_en": "National Chansang Troupe, Complete Pangsori (June)"
             }
           ]
         }
@@ -29576,7 +30048,8 @@
                 "https://www.enticket.com:469/pfm/sub01_view.html?pfmIng=1&p_idx=4522"
               ],
               "entry": "전석무료",
-              "stage": "소공연장"
+              "stage": "소공연장",
+              "title_en": "Choi Hyo-jin & Park Min-hye Piano Duo Recital: Looking into War with Two Pianos, and Humans [Incheon]"
             },
             {
               "source": "kopis",
@@ -29598,7 +30071,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014563"
               ],
               "entry": "전석 30,000원",
-              "stage": "소공연장"
+              "stage": "소공연장",
+              "title_en": "My Uncle's Christmas Melody [Incheon]"
             },
             {
               "source": "kopis",
@@ -29620,7 +30094,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014563"
               ],
               "entry": "전석 30,000원",
-              "stage": "소공연장"
+              "stage": "소공연장",
+              "title_en": "My Uncle's Christmas Melody [Incheon]"
             },
             {
               "source": "kopis",
@@ -29647,7 +30122,8 @@
                 "https://www.incheon.go.kr/art/ART010101/view?resveProgrmSeCode=C&resveGroupSn=5&progrmSn=10672"
               ],
               "entry": "전석 10,000원",
-              "stage": "대공연장"
+              "stage": "대공연장",
+              "title_en": "Incheon City Symphony Orchestra Special Concert: Year-End Music Night"
             }
           ]
         }
@@ -29743,7 +30219,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016972"
               ],
               "entry": "전석 20,000원",
-              "stage": "앙상블씨어터"
+              "stage": "앙상블씨어터",
+              "title_en": "Kwon Mari & Kim Hwa-jeong Piano Duo Recital [Seongnam]"
             },
             {
               "source": "kopis",
@@ -29768,7 +30245,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017153"
               ],
               "entry": "전석 20,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "The 5th Flute Festival [Seongnam]"
             },
             {
               "source": "kopis",
@@ -29792,7 +30270,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016946"
               ],
               "entry": "전석 20,000원",
-              "stage": "앙상블씨어터"
+              "stage": "앙상블씨어터",
+              "title_en": "8th Ensemble Consolatio Regular Performance [Seongnam]"
             },
             {
               "source": "kopis",
@@ -29812,7 +30291,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016749"
               ],
               "entry": "전석 30,000원",
-              "stage": "앙상블씨어터"
+              "stage": "앙상블씨어터",
+              "title_en": "Christmas Concert with Buddy Braas Quintet [Seongnam]"
             },
             {
               "source": "kopis",
@@ -29840,7 +30320,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016160"
               ],
               "entry": "VIP석 33,000원",
-              "stage": "앙상블씨어터"
+              "stage": "앙상블씨어터",
+              "title_en": "The 13th DF Art Ensemble Regular Performance, The History of Korean Art Song 4 [Seongnam]"
             },
             {
               "source": "kopis",
@@ -29866,7 +30347,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015434"
               ],
               "entry": "VIP석 120,000원, R석 90,000원, S석 70,000원, A석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Christmas Ghibli & Disney OST Concert [Seongnam]"
             },
             {
               "source": "kopis",
@@ -29892,7 +30374,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015434"
               ],
               "entry": "VIP석 120,000원, R석 90,000원, S석 70,000원, A석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Christmas Ghibli & Disney OST Concert [Seongnam]"
             },
             {
               "source": "kopis",
@@ -29916,7 +30399,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015403"
               ],
               "entry": "VIP석 120,000원, R석 90,000원, S석 70,000원, A석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Christmas Film Music OST Concert [Seongnam]"
             },
             {
               "source": "kopis",
@@ -29940,7 +30424,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015076"
               ],
               "entry": "R석 33,000원, S석 22,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "3rd Sooefil Harmony Orchestra Regular Performance: FROM THE NEW WORLD [Seongnam]"
             },
             {
               "source": "kopis",
@@ -29964,7 +30449,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014655"
               ],
               "entry": "R석 66,000원, S석 55,000원, A석 44,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Ryuichi Sakamoto Tri-ut Concert [Seongnam]"
             },
             {
               "source": "kopis",
@@ -29993,7 +30479,8 @@
                 "https://ticket.yes24.com/Perf/60523"
               ],
               "entry": "R석 80,000원, S석 60,000원, A석 40,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Richard Yongjae O'Neill, Gift: Bach Society [Seongnam]"
             },
             {
               "source": "kopis",
@@ -30013,7 +30500,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26012377"
               ],
               "entry": "R석 110,000원, S석 100,000원, A석 80,000원, B석 50,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Special Invitation Performance by Paris Tree Cross Boy Choir [Seongnam]"
             },
             {
               "source": "kopis",
@@ -30042,7 +30530,8 @@
                 "https://ticket.yes24.com/Perf/57303"
               ],
               "entry": "전석 25,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "Seongnam Art Center Matinee Concert: Germany, Grove of Music"
             },
             {
               "source": "kopis",
@@ -30070,7 +30559,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017150"
               ],
               "entry": "전석 20,000원",
-              "stage": "콘서트홀"
+              "stage": "콘서트홀",
+              "title_en": "The 38th Meri Cultural Arts Foundation Regular Concert: Heroes: Beethoven Op. 3 & Film Music Concert"
             }
           ]
         }
@@ -30176,7 +30666,8 @@
                 "https://ticket.yes24.com/Perf/61557"
               ],
               "entry": "R석 143,000원, S석 132,000원",
-              "stage": "오페라하우스"
+              "stage": "오페라하우스",
+              "title_en": "Our Ballad 2 National Tour Concert [Seongnam]"
             },
             {
               "source": "kopis",
@@ -30252,7 +30743,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016139"
               ],
               "entry": "R석 60,000원, S석 40,000원, A석 20,000원",
-              "stage": "오페라하우스"
+              "stage": "오페라하우스",
+              "title_en": "Seongnam Art Center Year-End Concert"
             }
           ]
         }
@@ -30450,7 +30942,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016822"
               ],
               "entry": "VIP석 100,000원, R석 80,000원, S석 60,000원, A석 50,000원",
-              "stage": "대극장"
+              "stage": "대극장",
+              "title_en": "Jibrì & Disney Film Music FESTA [Suwon]"
             },
             {
               "source": "kopis",
@@ -30477,7 +30970,8 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016171"
               ],
               "entry": "R석 20,000원, S석 10,000원",
-              "stage": "소극장"
+              "stage": "소극장",
+              "title_en": "Classic Dinner [Suwon]"
             },
             {
               "source": "kopis",
@@ -30506,7 +31000,8 @@
                 "https://ticket.yes24.com/Perf/61258"
               ],
               "entry": "R석 40,000원, S석 30,000원, A석 20,000원, 만원의 행복석  10,000원",
-              "stage": "대극장"
+              "stage": "대극장",
+              "title_en": "Gyeonggi Art Center Year-End Concert: Season of Reflection [Suwon]"
             }
           ]
         }
@@ -30636,7 +31131,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37898&menuNo=200320"
               ],
               "entry": "전석 20,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Soprano Ry Seung-ah's Homecoming Recital"
             },
             {
               "source": "kopis",
@@ -30657,7 +31153,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37899&menuNo=200320"
               ],
               "entry": "전석 20,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "TNO TRIO Regular Concert"
             },
             {
               "source": "kopis",
@@ -30684,7 +31181,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37911&menuNo=200320"
               ],
               "entry": "R석 50,000원, S석 40,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Ensemble Diapason Christmas Concert"
             },
             {
               "source": "kopis",
@@ -30707,7 +31205,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37891&menuNo=200320"
               ],
               "entry": "전석 20,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Jeong Chae-eun Violin Solo Concert: From Bohemia to Broadway"
             },
             {
               "source": "kopis",
@@ -30736,7 +31235,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37892&menuNo=200320"
               ],
               "entry": "전석 20,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "The 10th Seoul Contemporary Orchestra Regular Performance"
             },
             {
               "source": "kopis",
@@ -30765,7 +31265,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37896&menuNo=200320"
               ],
               "entry": "전석 50,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "The 23rd Heart Visual Impairment Chamber Orchestra Regular Performance"
             },
             {
               "source": "kopis",
@@ -30794,7 +31295,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37884&menuNo=200320"
               ],
               "entry": "전석 30,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Isoriim Violin Solo Concert"
             },
             {
               "source": "kopis",
@@ -30819,7 +31321,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37883&menuNo=200320"
               ],
               "entry": "전석 20,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Yoon Min-hyeong Viola Solo Concert"
             },
             {
               "source": "kopis",
@@ -30847,7 +31350,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37845&menuNo=200320"
               ],
               "entry": "전석 20,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Sixth Regular Concert by Siel Ensemble: The Shadow of Romance"
             },
             {
               "source": "kopis",
@@ -30876,7 +31380,8 @@
                 "https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?performIdx=37890&menuNo=1200007"
               ],
               "entry": "R석 100,000원, S석 50,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Han Gasa Mo Year-End Concert: Songs Flowing on Canvas"
             },
             {
               "source": "kopis",
@@ -30903,7 +31408,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37875&menuNo=200320"
               ],
               "entry": "전석 20,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "4th Linie Regular Concert"
             },
             {
               "source": "kopis",
@@ -30932,7 +31438,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37844&menuNo=200320"
               ],
               "entry": "R석 50,000원, S석 30,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Arc Guitar Duo & Friends: A Decade of Evolution (Debut 10th Anniversary Re-recital)"
             },
             {
               "source": "kopis",
@@ -30956,7 +31463,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37733&menuNo=200320"
               ],
               "entry": "전석 30,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Jo Yoo-ri Violin Solo Concert: Beethoven Sonatas Series III"
             },
             {
               "source": "kopis",
@@ -30985,7 +31493,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37819&menuNo=200320"
               ],
               "entry": "R석 50,000원, S석 30,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "The 31st Regular Concert of Friends of Music Association: Furious French"
             },
             {
               "source": "kopis",
@@ -31008,7 +31517,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37785&menuNo=200320"
               ],
               "entry": "전석 30,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "O Yeon-taek Piano Solo Concert"
             },
             {
               "source": "kopis",
@@ -31037,7 +31547,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37813&menuNo=200320"
               ],
               "entry": "전석 50,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Seoul Brass Sound Christmas Concert"
             },
             {
               "source": "kopis",
@@ -31063,7 +31574,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37772&menuNo=200320"
               ],
               "entry": "전석 20,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Hong Yu-jin Chamber Music Recital"
             },
             {
               "source": "kopis",
@@ -31084,7 +31596,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37774&menuNo=200320"
               ],
               "entry": "전석 30,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Sangmyeong Flute Ensemble La Fontana Regular Performance"
             },
             {
               "source": "kopis",
@@ -31109,7 +31622,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37784&menuNo=200320"
               ],
               "entry": "전석 200,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Baritone Jung's Recital: Anti-Aging"
             },
             {
               "source": "kopis",
@@ -31131,7 +31645,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37950&menuNo=200320"
               ],
               "entry": "전석 20,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Joo Hye-jin's Homecoming Piano Solo Recital"
             },
             {
               "source": "kopis",
@@ -31157,7 +31672,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37940&menuNo=200320"
               ],
               "entry": "전석 30,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "230th F. Schubert Birthday Event"
             },
             {
               "source": "kopis",
@@ -31177,7 +31693,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37906&menuNo=200320"
               ],
               "entry": "전석 30,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Poetry Exhibition: Yuksa Lee Won-rok"
             },
             {
               "source": "kopis",
@@ -31203,7 +31720,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37913&menuNo=200320"
               ],
               "entry": "전석 20,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Flute Solo Concert by Ha Won-jeong"
             },
             {
               "source": "kopis",
@@ -31226,7 +31744,8 @@
                 "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37895&menuNo=200320"
               ],
               "entry": "전석 20,000원",
-              "stage": "세종체임버홀"
+              "stage": "세종체임버홀",
+              "title_en": "Lee Chan-woo Piano Solo Concert"
             },
             {
               "source": "kopis",
@@ -32215,7 +32734,34 @@
           "phone": "02-944-8979",
           "seats": 839,
           "kopisFacilityId": "FC000032",
-          "events": []
+          "events": [
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF305896",
+              "kopisFacilityId": "FC000032",
+              "kopisStageId": "FC000032-01",
+              "title": "더 그레잇 베토벤: 국립합창단 X 강남심포니오케스트라",
+              "location": "강북문화예술회관 (강북소나무홀 (구.대공연장) )",
+              "date": "2026-12-18",
+              "showingTimes": [
+                "19:30"
+              ],
+              "artists": [
+                "데이비드 이",
+                "서선영",
+                "김세린",
+                "손지훈",
+                "이동환"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF305896",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015948"
+              ],
+              "entry": "R석 50,000원, S석 30,000원",
+              "stage": "강북소나무홀 (구.대공연장)"
+            }
+          ]
         }
       },
       {
@@ -33900,7 +34446,36 @@
           "phone": "031-834-3770",
           "seats": 716,
           "kopisFacilityId": "FC000142",
-          "events": []
+          "events": [
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF306972",
+              "kopisFacilityId": "FC000142",
+              "kopisStageId": "FC000142-02",
+              "title": "제12회 YES오케스트라 정기연주회: 12번째 별, 하나의 빛 [연천]",
+              "location": "연천수레울아트홀 (대공연장)",
+              "date": "2026-12-19",
+              "showingTimes": [
+                "17:30"
+              ],
+              "artists": [
+                "이호석",
+                "배지우",
+                "김민서",
+                "최다온",
+                "신정연",
+                "신정인",
+                "정이안"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF306972",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016690"
+              ],
+              "entry": "전석무료",
+              "stage": "대공연장"
+            }
+          ]
         }
       },
       {
@@ -38028,6 +38603,29 @@
               "entry": "R석 99,000원, S석 77,000원",
               "stage": "천안시청 봉서홀",
               "title_en": "V.O.S National Tour Concert: 2nd Alumni Association Event [Cheonan]"
+            },
+            {
+              "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308927",
+              "kopisFacilityId": "FC000474",
+              "kopisStageId": "FC000474-01",
+              "title": "변진섭 전국투어 콘서트: 변천사 시즌 2.7: 타임머신 [천안]",
+              "location": "천안시청 봉서홀 (천안시청 봉서홀)",
+              "date": "2027-03-06",
+              "showingTimes": [
+                "17:00"
+              ],
+              "artists": [
+                "변진섭"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308927",
+              "ticketUrls": [
+                "http://www.ticketlink.co.kr/product/67618",
+                "https://booking.naver.com/booking/12/bizes/1802141"
+              ],
+              "entry": "VIP석 132,000원, R석 110,000원, S석 99,000원, A석 88,000원",
+              "stage": "천안시청 봉서홀"
             }
           ]
         }
@@ -40925,6 +41523,29 @@
             },
             {
               "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308894",
+              "kopisFacilityId": "FC000824",
+              "kopisStageId": "FC000824-01",
+              "title": "변진섭 전국투어 콘서트: 변천사 시즌 2.7: 타임머신 [이천]",
+              "location": "이천아트홀 (대공연장)",
+              "date": "2027-05-01",
+              "showingTimes": [
+                "17:00"
+              ],
+              "artists": [
+                "변진섭"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308894",
+              "ticketUrls": [
+                "http://www.ticketlink.co.kr/product/67623",
+                "https://booking.naver.com/booking/12/bizes/1802139"
+              ],
+              "entry": "VIP석 132,000원, R석 110,000원, S석 99,000원, A석 88,000원",
+              "stage": "대공연장"
+            },
+            {
+              "source": "kopis",
               "genre": "gugak",
               "kopisId": "PF308771",
               "kopisFacilityId": "FC000824",
@@ -42025,6 +42646,35 @@
               "entry": "R석 80,000원, S석 70,000원",
               "stage": "대극장",
               "title_en": "Saturday Concert, Band Special: Oneway X Touchd X Cherry Filter [Changwon]"
+            },
+            {
+              "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308889",
+              "kopisFacilityId": "FC000885",
+              "kopisStageId": "FC000885-01",
+              "title": "우리들의 발라드2 전국투어 콘서트 [창원]",
+              "location": "성산아트홀 (대극장)",
+              "date": "2027-01-30",
+              "showingTimes": [
+                "13:00",
+                "18:00"
+              ],
+              "artists": [
+                77,
+                "김수아",
+                "박예승",
+                "박진서",
+                "임바다",
+                "허채민"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308889",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/12/bizes/1801723",
+                "https://ticket.yes24.com/Perf/61554"
+              ],
+              "entry": "R석 143,000원, S석 132,000원, A석 110,000원",
+              "stage": "대극장"
             },
             {
               "source": "kopis",
@@ -43897,7 +44547,31 @@
           "phone": "054-830-6931",
           "seats": 998,
           "kopisFacilityId": "FC001197",
-          "events": []
+          "events": [
+            {
+              "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308931",
+              "kopisFacilityId": "FC001197",
+              "kopisStageId": "FC001197-01",
+              "title": "송년 특별기획, 레전드 변진섭 [의성]",
+              "location": "의성문화회관 (의성문화회관)",
+              "date": "2026-12-23",
+              "showingTimes": [
+                "19:00"
+              ],
+              "artists": [
+                "변진섭"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308931",
+              "ticketUrls": [
+                "http://www.ticketlink.co.kr/product/67502",
+                "https://booking.naver.com/booking/12/bizes/1797978"
+              ],
+              "entry": "R석 50,000원, S석 40,000원",
+              "stage": "의성문화회관"
+            }
+          ]
         }
       },
       {
@@ -45726,6 +46400,31 @@
           "events": [
             {
               "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308496",
+              "kopisFacilityId": "FC001271",
+              "kopisStageId": "FC001271-01",
+              "title": "통영국제음악제, 재즈콘서트",
+              "location": "통영국제음악당 (콘서트홀)",
+              "date": "2027-03-30",
+              "showingTimes": [
+                "21:30"
+              ],
+              "artists": [
+                "마리우스 네셋",
+                "안톤 에게르",
+                "엘리엇 갤빈",
+                "코너 채플린"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308496",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017361"
+              ],
+              "entry": "A석 50,000원, B석 30,000원",
+              "stage": "콘서트홀"
+            },
+            {
+              "source": "kopis",
               "genre": "classical",
               "kopisId": "PF296529",
               "kopisFacilityId": "FC001271",
@@ -45905,6 +46604,29 @@
             {
               "source": "kopis",
               "genre": "classical",
+              "kopisId": "PF308572",
+              "kopisFacilityId": "FC001271",
+              "kopisStageId": "FC001271-01",
+              "title": "통영국제음악제, 소프라노 베라-로테 뵈커 리사이틀",
+              "location": "통영국제음악당 (콘서트홀)",
+              "date": "2027-04-02",
+              "showingTimes": [
+                "21:30"
+              ],
+              "artists": [
+                "베라-로테 뵈커",
+                "사라 티스만"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308572",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017429"
+              ],
+              "entry": "S석 80,000원, A석 50,000원, B석 30,000원",
+              "stage": "콘서트홀"
+            },
+            {
+              "source": "kopis",
+              "genre": "classical",
               "kopisId": "PF308559",
               "kopisFacilityId": "FC001271",
               "kopisStageId": "FC001271-01",
@@ -45923,6 +46645,28 @@
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017441"
               ],
               "entry": "VIP석 120,000원, R석 100,000원, S석 80,000원, A석 50,000원, B석 30,000원",
+              "stage": "콘서트홀"
+            },
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF308541",
+              "kopisFacilityId": "FC001271",
+              "kopisStageId": "FC001271-01",
+              "title": "통영국제음악제, 라 체트라 바로크 오케스트라 & 바젤 보칼 앙상블",
+              "location": "통영국제음악당 (콘서트홀)",
+              "date": "2027-03-31",
+              "showingTimes": [
+                "19:00"
+              ],
+              "artists": [
+                "안드레아 마르콘"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308541",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017270"
+              ],
+              "entry": "R석 100,000원, S석 80,000원, A석 50,000원, B석 30,000원",
               "stage": "콘서트홀"
             },
             {
@@ -45961,6 +46705,26 @@
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308512",
               "ticketUrls": [
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017454"
+              ],
+              "entry": "S석 80,000원, A석 50,000원, B석 30,000원",
+              "stage": "콘서트홀"
+            },
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF308505",
+              "kopisFacilityId": "FC001271",
+              "kopisStageId": "FC001271-01",
+              "title": "통영국제음악제, 클랑포룸 빈 Ⅱ",
+              "location": "통영국제음악당 (콘서트홀)",
+              "date": "2027-04-03",
+              "showingTimes": [
+                "11:00"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308505",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017477"
               ],
               "entry": "S석 80,000원, A석 50,000원, B석 30,000원",
               "stage": "콘서트홀"
@@ -46008,6 +46772,77 @@
               "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308494",
               "ticketUrls": [
                 "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017244"
+              ],
+              "entry": "S석 80,000원, A석 50,000원, B석 30,000원",
+              "stage": "콘서트홀"
+            },
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF308450",
+              "kopisFacilityId": "FC001271",
+              "kopisStageId": "FC001271-01",
+              "title": "통영국제음악제, 울산시립교향악단 with 아레테 콰르텟",
+              "location": "통영국제음악당 (콘서트홀)",
+              "date": "2027-04-03",
+              "showingTimes": [
+                "19:00"
+              ],
+              "artists": [
+                "사샤 괴첼"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308450",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017467"
+              ],
+              "entry": "A석 50,000원, B석 30,000원",
+              "stage": "콘서트홀"
+            },
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF308447",
+              "kopisFacilityId": "FC001271",
+              "kopisStageId": "FC001271-01",
+              "title": "통영국제음악제, 통영페스티벌오케스트라 Ⅰ",
+              "location": "통영국제음악당 (콘서트홀)",
+              "date": "2027-03-26",
+              "showingTimes": [
+                "19:00"
+              ],
+              "artists": [
+                "마네 갈로얀",
+                "드미트로 포포우",
+                "김태한",
+                "데죄 란키",
+                "조너선 노트"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308447",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017241"
+              ],
+              "entry": "VVIP석  150,000원, VIP석 120,000원, R석 100,000원, S석 80,000원, A석 50,000원, B석 30,000원",
+              "stage": "콘서트홀"
+            },
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF308267",
+              "kopisFacilityId": "FC001271",
+              "kopisStageId": "FC001271-01",
+              "title": "통영국제음악제, 라 체트라 바로크 오케스트라 with 테오 이마르",
+              "location": "통영국제음악당 (콘서트홀)",
+              "date": "2027-03-30",
+              "showingTimes": [
+                "19:00"
+              ],
+              "artists": [
+                "테오 이마르",
+                "안드레아 마르콘"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308267",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017310"
               ],
               "entry": "S석 80,000원, A석 50,000원, B석 30,000원",
               "stage": "콘서트홀"
@@ -46938,6 +47773,35 @@
             {
               "source": "kopis",
               "genre": "gigs",
+              "kopisId": "PF308930",
+              "kopisFacilityId": "FC001345",
+              "kopisStageId": "FC001345-01",
+              "title": "우리들의 발라드2 전국투어 콘서트 [부산]",
+              "location": "벡스코 (BEXCO) (오디토리움)",
+              "date": "2027-01-23",
+              "showingTimes": [
+                "13:00",
+                "18:00"
+              ],
+              "artists": [
+                77,
+                "김수아",
+                "박예승",
+                "박진서",
+                "임바다",
+                "허채민"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308930",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/12/bizes/1801721",
+                "https://ticket.yes24.com/Perf/61551"
+              ],
+              "entry": "R석 143,000원, S석 132,000원",
+              "stage": "오디토리움"
+            },
+            {
+              "source": "kopis",
+              "genre": "gigs",
               "kopisId": "PF306015",
               "kopisFacilityId": "FC001345",
               "kopisStageId": "FC001345-06",
@@ -47575,6 +48439,35 @@
               "entry": "R석 154,000원, S석 143,000원",
               "stage": "글로벌플라자 대강당(공연장)",
               "title_en": "Lee Mujin National Tour Concert, Winter Greeting: From Winter [Daegu]"
+            },
+            {
+              "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308933",
+              "kopisFacilityId": "FC001363",
+              "kopisStageId": "FC001363-01",
+              "title": "우리들의 발라드2 전국투어 콘서트 [대구]",
+              "location": "경북대학교 (글로벌플라자 대강당(공연장))",
+              "date": "2027-02-13",
+              "showingTimes": [
+                "13:00",
+                "18:00"
+              ],
+              "artists": [
+                77,
+                "김수아",
+                "박예승",
+                "박진서",
+                "임바다",
+                "허채민"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308933",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/12/bizes/1801729",
+                "https://ticket.yes24.com/Perf/61555"
+              ],
+              "entry": "R석 143,000원",
+              "stage": "글로벌플라자 대강당(공연장)"
             },
             {
               "source": "kopis",
@@ -49026,7 +49919,30 @@
           "phone": "070-4676-7032",
           "seats": 202,
           "kopisFacilityId": "FC001411",
-          "events": []
+          "events": [
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF308151",
+              "kopisFacilityId": "FC001411",
+              "kopisStageId": "FC001411-01",
+              "title": "장성 피아노 리사이틀",
+              "location": "페리지홀 (페리지홀)",
+              "date": "2027-02-20",
+              "showingTimes": [
+                "17:00"
+              ],
+              "artists": [
+                "장성"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308151",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017265"
+              ],
+              "entry": "R석 70,000원, S석 50,000원, A석 30,000원",
+              "stage": "페리지홀"
+            }
+          ]
         }
       },
       {
@@ -51785,6 +52701,29 @@
           "seats": 390,
           "kopisFacilityId": "FC001556",
           "events": [
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF308904",
+              "kopisFacilityId": "FC001556",
+              "kopisStageId": "FC001556-01",
+              "title": "바리톤 안환 독창회",
+              "location": "금호아트홀 연세 (금호아트홀 연세)",
+              "date": "2027-01-08",
+              "showingTimes": [
+                "19:30"
+              ],
+              "artists": [
+                "안환",
+                "송유미"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308904",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017528"
+              ],
+              "entry": "전석 20,000원",
+              "stage": "금호아트홀 연세"
+            },
             {
               "source": "kopis",
               "genre": "classical",
@@ -54691,6 +55630,28 @@
           "seats": 1641,
           "kopisFacilityId": "FC001792",
           "events": [
+            {
+              "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308937",
+              "kopisFacilityId": "FC001792",
+              "kopisStageId": "FC001792-01",
+              "title": "MONSTA X KIHYUN FAN PARTY, KIKI TOWN: CHRISTMAS TO YOO",
+              "location": "연세대학교 대강당 (연세대학교 대강당)",
+              "date": "2026-12-24",
+              "showingTimes": [
+                "20:00"
+              ],
+              "artists": [
+                "유기현"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308937",
+              "ticketUrls": [
+                "http://www.ticketlink.co.kr/product/67520"
+              ],
+              "entry": "전석 143,000원",
+              "stage": "연세대학교 대강당"
+            },
             {
               "source": "kopis",
               "genre": "gigs",
@@ -64277,7 +65238,28 @@
           "phone": "070-8812-2020",
           "seats": 35,
           "kopisFacilityId": "FC003365",
-          "events": []
+          "events": [
+            {
+              "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308644",
+              "kopisFacilityId": "FC003365",
+              "kopisStageId": "FC003365-01",
+              "title": "수상한스테이지 (12.18)",
+              "location": "수상한창고 (수상한창고)",
+              "date": "2026-12-18",
+              "showingTimes": [
+                "20:00"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308644",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/5/bizes/726879"
+              ],
+              "entry": "현장판매 16,000원, 사전예약 14,000원",
+              "stage": "수상한창고"
+            }
+          ]
         }
       },
       {
@@ -68023,6 +69005,51 @@
             {
               "source": "kopis",
               "genre": "classical",
+              "kopisId": "PF308936",
+              "kopisFacilityId": "FC004204",
+              "kopisStageId": "FC004204-01",
+              "title": "피아니스트 고다연, Beyond Dimensions: 차원을 넘어",
+              "location": "콘서트홀 나누 (콘서트홀 나누)",
+              "date": "2026-12-28",
+              "showingTimes": [
+                "17:00"
+              ],
+              "artists": [
+                "고다연"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308936",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/12/bizes/1269745"
+              ],
+              "entry": "전석 20,000원",
+              "stage": "콘서트홀 나누"
+            },
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF308896",
+              "kopisFacilityId": "FC004204",
+              "kopisStageId": "FC004204-01",
+              "title": "클라리네티스트 이한나 & 피아니스트 정은송, 우리에게 익숙한 음악, 조금은 새로운 이야기",
+              "location": "콘서트홀 나누 (콘서트홀 나누)",
+              "date": "2026-12-30",
+              "showingTimes": [
+                "19:00"
+              ],
+              "artists": [
+                "이한나",
+                "정은송"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308896",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/12/bizes/1269745"
+              ],
+              "entry": "전석 20,000원",
+              "stage": "콘서트홀 나누"
+            },
+            {
+              "source": "kopis",
+              "genre": "classical",
               "kopisId": "PF308055",
               "kopisFacilityId": "FC004204",
               "kopisStageId": "FC004204-01",
@@ -70614,6 +71641,28 @@
             {
               "source": "kopis",
               "genre": "classical",
+              "kopisId": "PF308635",
+              "kopisFacilityId": "FC004644",
+              "kopisStageId": "FC004644-01",
+              "title": "클래시카 서울 기획공연: 도연수 피아노 리사이틀",
+              "location": "클래시카 서울 (클래시카 서울)",
+              "date": "2026-12-16",
+              "showingTimes": [
+                "19:30"
+              ],
+              "artists": [
+                "도연수"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308635",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/5/bizes/1483222"
+              ],
+              "entry": "전석 20,000원",
+              "stage": "클래시카 서울"
+            },
+            {
+              "source": "kopis",
+              "genre": "classical",
               "kopisId": "PF308423",
               "kopisFacilityId": "FC004644",
               "kopisStageId": "FC004644-01",
@@ -71679,6 +72728,27 @@
               "entry": "전석 66,000원",
               "stage": "아트홀",
               "title_en": "Jangdulae x Lukamainer: Winter Collection"
+            },
+            {
+              "source": "kopis",
+              "genre": "gigs",
+              "kopisId": "PF308900",
+              "kopisFacilityId": "FC004751",
+              "kopisStageId": "FC004751-02",
+              "title": "미국 프린스턴대 아카펠라 그룹 카젠재머스 내한공연",
+              "location": "아트센터 림 (아트홀)",
+              "date": "2027-01-16",
+              "showingTimes": [
+                "16:00"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308900",
+              "ticketUrls": [
+                "http://www.ticketlink.co.kr/product/67601",
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017608"
+              ],
+              "entry": "전석 25,000원",
+              "stage": "아트홀"
             }
           ]
         }
@@ -72221,6 +73291,34 @@
                 "http://ticket.yes24.com/Perf/44692",
                 "https://www.clipservice.co.kr/Clipservice/Ticket/ShowDetail?playNum=76907",
                 "http://nstt.moonhwain.kr/rsvc/rsv_pm.html?b_id=nstt&p_idx=210"
+              ],
+              "entry": "전석 30,000원",
+              "stage": "크라운해태홀"
+            },
+            {
+              "source": "kopis",
+              "genre": "gugak",
+              "kopisId": "PF308916",
+              "kopisFacilityId": "FC004809",
+              "kopisStageId": "FC004809-01",
+              "title": "불세출 사라져가는 것에 대하여 시리즈 Part.2, 밤쩌: 동해안 오구굿에 새로운 생명력을 불어넣다",
+              "location": "서울남산국악당 (크라운해태홀)",
+              "date": "2027-01-17",
+              "showingTimes": [
+                "15:00"
+              ],
+              "artists": [
+                "김용하",
+                "김진욱",
+                "박계전",
+                "박제헌",
+                "배정찬",
+                "이준",
+                "전우석"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308916",
+              "ticketUrls": [
+                "http://nstt.moonhwain.kr/rsvc/rsv_pm.html?b_id=nstt&p_idx=740"
               ],
               "entry": "전석 30,000원",
               "stage": "크라운해태홀"
@@ -72805,6 +73903,34 @@
                 "https://booking.naver.com/booking/5/bizes/1644681"
               ],
               "entry": "전석 20,000원",
+              "stage": "공연장"
+            },
+            {
+              "source": "kopis",
+              "genre": "gugak",
+              "kopisId": "PF308522",
+              "kopisFacilityId": "FC004864",
+              "kopisStageId": "FC004864-01",
+              "title": "공간결 하우스 콘서트, 음악그룹 결: 1st 연말결산 [부산]",
+              "location": "공간결 (공연장)",
+              "date": "2026-12-19",
+              "showingTimes": [
+                "17:00"
+              ],
+              "artists": [
+                "장세연",
+                "백진주",
+                "황지원",
+                "성초연",
+                "전영주",
+                "우승연",
+                "최현수"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308522",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/5/bizes/1644681"
+              ],
+              "entry": "전석 10,000원",
               "stage": "공연장"
             }
           ]
@@ -78987,6 +80113,34 @@
             {
               "source": "kopis",
               "genre": "classical",
+              "kopisId": "PF308923",
+              "kopisFacilityId": "FC000384",
+              "kopisStageId": "FC000384-01",
+              "title": "제30회 작곡가 신귀복 구순기념 소프라노 임청화 헌정독창회",
+              "location": "영산아트홀 (영산아트홀)",
+              "date": "2026-12-29",
+              "showingTimes": [
+                "19:30"
+              ],
+              "artists": [
+                "임청화",
+                "홍주현",
+                "임승환",
+                "홍지민",
+                "라하영",
+                "하만택",
+                "박경준"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308923",
+              "ticketUrls": [
+                "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016292"
+              ],
+              "entry": "VIP석 100,000원, R석 80,000원, S석 60,000원, A석 40,000원",
+              "stage": "영산아트홀"
+            },
+            {
+              "source": "kopis",
+              "genre": "classical",
               "kopisId": "PF308863",
               "kopisFacilityId": "FC000384",
               "kopisStageId": "FC000384-01",
@@ -81960,7 +83114,28 @@
           "phone": "031-310-2063",
           "seats": 466,
           "kopisFacilityId": "FC001855",
-          "events": []
+          "events": [
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF308915",
+              "kopisFacilityId": "FC001855",
+              "kopisStageId": "FC001855-02",
+              "title": "The Kandle [시흥]",
+              "location": "시흥ABC행복학습센터 (어울림소극장)",
+              "date": "2026-12-31",
+              "showingTimes": [
+                "19:00"
+              ],
+              "artists": [],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308915",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/12/bizes/941937"
+              ],
+              "entry": "전석 40,000원",
+              "stage": "어울림소극장"
+            }
+          ]
         }
       },
       {
@@ -83954,6 +85129,31 @@
             {
               "source": "kopis",
               "genre": "classical",
+              "kopisId": "PF308911",
+              "kopisFacilityId": "FC003168",
+              "kopisStageId": "FC003168-01",
+              "title": "헤르만아트홀 기획연주, EON 콰르텟 리사이틀",
+              "location": "헤르만아트홀 (헤르만아트홀)",
+              "date": "2027-01-06",
+              "showingTimes": [
+                "19:30"
+              ],
+              "artists": [
+                "이우일",
+                "이근화",
+                "권오현",
+                "유완"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308911",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/5/bizes/1417626"
+              ],
+              "entry": "전석 30,000원",
+              "stage": "헤르만아트홀"
+            },
+            {
+              "source": "kopis",
+              "genre": "classical",
               "kopisId": "PF293453",
               "kopisFacilityId": "FC003168",
               "kopisStageId": "FC003168-01",
@@ -85477,6 +86677,31 @@
           "seats": 80,
           "kopisFacilityId": "FC003982",
           "events": [
+            {
+              "source": "kopis",
+              "genre": "classical",
+              "kopisId": "PF308639",
+              "kopisFacilityId": "FC003982",
+              "kopisStageId": "FC003982-01",
+              "title": "춘천 실내악 페스티벌, 바리톤 고재선 독창회: 겨울의 노래",
+              "location": "예나아트홀 (공연장)",
+              "date": "2026-12-25",
+              "showingTimes": [
+                "17:00"
+              ],
+              "artists": [
+                "고재선",
+                "강혜인",
+                "이효영",
+                "정다운"
+              ],
+              "eventUrl": "https://kopis.or.kr/mob/db/pblprfrView.do?mt20Id=PF308639",
+              "ticketUrls": [
+                "https://booking.naver.com/booking/5/bizes/961677"
+              ],
+              "entry": "전석 20,000원",
+              "stage": "공연장"
+            },
             {
               "source": "kopis",
               "genre": "classical",
@@ -106473,6 +107698,86 @@
           "instagram": "https://www.instagram.com/houseofbrown.seoul/",
           "googleMaps": "https://maps.google.com/maps?cid=6087030527074110830",
           "events": [
+            {
+              "source": "undr",
+              "genre": "jazz",
+              "undrId": "evt_20261217_99dacdb7-33ac-42a3-980a-6eb95e6f3005",
+              "undrVenueId": "ven_19142962-c0b9-4804-a008-da0cd003b43c",
+              "undrLocationId": "main",
+              "title": "송경민 듀오",
+              "title_en": "Song Kyoung Mim Duo",
+              "location": "하우스 오브 브라운",
+              "date": "2026-12-17",
+              "startTime": "2026-12-17T20:00:00+09:00",
+              "showingTimes": [
+                "20:00",
+                "21:30"
+              ],
+              "artists": [],
+              "eventUrl": "https://www.instagram.com/p/Dg6rBcSzUTV/",
+              "ticketUrls": []
+            },
+            {
+              "source": "undr",
+              "genre": "jazz",
+              "undrId": "evt_20261218_b8aa6a15-eba0-4960-bac1-efcefb87f47e",
+              "undrVenueId": "ven_19142962-c0b9-4804-a008-da0cd003b43c",
+              "undrLocationId": "main",
+              "title": "김성래 퀄텟",
+              "title_en": "Kim Sung Rae Quartet",
+              "location": "하우스 오브 브라운",
+              "date": "2026-12-18",
+              "startTime": "2026-12-18T20:00:00+09:00",
+              "showingTimes": [
+                "20:00",
+                "21:30"
+              ],
+              "artists": [],
+              "eventUrl": "https://www.instagram.com/p/Dg6rBcSzUTV/",
+              "ticketUrls": []
+            },
+            {
+              "source": "undr",
+              "genre": "jazz",
+              "undrId": "evt_20261219_0de689cf-2c0b-405f-94f7-2d0fb6a488c1",
+              "undrVenueId": "ven_19142962-c0b9-4804-a008-da0cd003b43c",
+              "undrLocationId": "main",
+              "title": "최명지 퀄텟",
+              "title_en": "Choi Myeong Ji Quartet",
+              "location": "하우스 오브 브라운",
+              "date": "2026-12-19",
+              "startTime": "2026-12-19T20:00:00+09:00",
+              "showingTimes": [
+                "20:00",
+                "21:30"
+              ],
+              "artists": [
+                "Myeong Ji Choi"
+              ],
+              "eventUrl": "https://www.instagram.com/p/Dg6rBcSzUTV/",
+              "ticketUrls": []
+            },
+            {
+              "source": "undr",
+              "genre": "jazz",
+              "undrId": "evt_20261220_b43b88d8-9f90-4ad5-bfec-843e72424416",
+              "undrVenueId": "ven_19142962-c0b9-4804-a008-da0cd003b43c",
+              "undrLocationId": "main",
+              "title": "이준영 트리오",
+              "title_en": "Lee Jun Young Trio",
+              "location": "하우스 오브 브라운",
+              "date": "2026-12-20",
+              "startTime": "2026-12-20T20:00:00+09:00",
+              "showingTimes": [
+                "20:00",
+                "21:30"
+              ],
+              "artists": [
+                "이준영"
+              ],
+              "eventUrl": "https://www.instagram.com/p/Dg6rBcSzUTV/",
+              "ticketUrls": []
+            },
             {
               "source": "undr",
               "genre": "jazz",
