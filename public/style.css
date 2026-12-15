@@ -562,6 +562,13 @@ body,
     z-index: 9999;
 }
 
+.event-date-count-label {
+    color: light-dark(var(--light-color-2), var(--dark-color-2));
+    font-size: 12px;
+    line-height: 1.25;
+    margin: 0 4px 4px;
+}
+
 #event-info .event-calendar-today {
     align-self: start;
     min-height: 44px;
@@ -1001,6 +1008,26 @@ span.event-genre-tag {
     font-weight: 600;
 }
 
+.event-area-actions {
+    margin-inline-start: 22px;
+    font-size: 13px;
+}
+
+#event-sheet .event-area-map-button {
+    padding-inline: 0;
+    color: light-dark(#005e9c, #8cc8ef);
+}
+
+.event-map-area-label {
+    padding: 5px 8px;
+    border: 1px solid light-dark(#c2a465, #a17a36);
+    border-radius: 4px;
+    background: light-dark(var(--light-bg), var(--dark-panel));
+    color: light-dark(var(--light-color), var(--dark-color));
+    font: 600 13px system-ui, sans-serif;
+    pointer-events: none;
+}
+
 .event-sheet-day {
     position: sticky;
     top: 0;
@@ -1040,6 +1067,10 @@ span.event-genre-tag {
     grid-template-columns: 28px minmax(0, 1fr) 28px;
     align-items: stretch;
     color: light-dark(var(--light-color-2), var(--dark-color-2));
+}
+
+#event-week-count-label {
+    grid-column: 1 / -1;
 }
 
 #event-sheet :is(#event-week-prev, #event-week-next) {
@@ -1293,18 +1324,19 @@ span.event-genre-tag {
 }
 
 #event-browser-controls #event-list-time {
+    grid-column: 2;
     border-color: transparent;
+    field-sizing: content;
     font-size: 13px;
 }
 
 .event-results-bar {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 4px;
+    column-gap: 4px;
     color: light-dark(var(--light-color-2), var(--dark-color-2));
     font-size: 13px;
-    flex-wrap: wrap;
     padding: 2px 4px 5px;
 }
 
@@ -1314,18 +1346,26 @@ span.event-genre-tag {
     color: light-dark(var(--light-color), var(--dark-color));
 }
 
-.event-result-summary {
-    margin-inline-start: auto;
+.event-result-options:has(> :not([hidden])) {
     display: flex;
+    grid-column: 1 / -1;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
-    white-space: nowrap;
+}
+
+.event-result-options:not(:has(> :not([hidden]))) {
+    display: none;
 }
 
 #event-source-status {
     font-size: 11px;
+}
+
+#event-results-count {
+    text-align: end;
+    white-space: pre-line;
 }
 
 #event-search-dates:not([hidden]) {

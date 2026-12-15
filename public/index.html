@@ -21,10 +21,10 @@
 
   <!-- Local CSS-->
   <link rel="stylesheet" href="./icons.lucide.css">
-  <link rel="stylesheet" href="./style.css?v=68">
+  <link rel="stylesheet" href="./style.css?v=74">
 
   <!-- App -->
-  <script type="module" src="./script.js?v=69"></script>
+  <script type="module" src="./script.js?v=74"></script>
 
   <template id="popup-event-template">
     <div class="popup-event">
@@ -124,7 +124,9 @@
           </div>
         </div>
       </div>
-      <div id="event-calendar"></div>
+      <div id="event-calendar">
+        <p id="event-calendar-count-label" class="event-date-count-label"></p>
+      </div>
     </div>
     <section id="event-sheet" aria-label="Events" data-view="closed" hidden>
       <div class="event-sheet-header">
@@ -143,8 +145,9 @@
         <button id="event-sheet-close" type="button" aria-label="Close event panel" hidden>×</button>
       </div>
       <div id="event-week-picker" hidden>
+        <p id="event-week-count-label" class="event-date-count-label"></p>
         <button id="event-week-prev" type="button" aria-label="Previous week">‹</button>
-        <div id="event-week-days" role="group" aria-label="Dates in this week"></div>
+        <div id="event-week-days" role="group" aria-label="Dates in this week" aria-describedby="event-week-count-label"></div>
         <button id="event-week-next" type="button" aria-label="Next week">›</button>
       </div>
       <div id="event-inline-calendar" class="event-sheet-scroll" role="region" aria-labelledby="event-calendar-title" hidden>
@@ -168,20 +171,21 @@
           <label><input type="checkbox" value="play"><span>Plays</span></label>
           <label><input type="checkbox" value="musical"><span>Musicals</span></label>
           <label><input type="checkbox" value="exhibition"><span>Exhibitions</span></label>
+          <label><input type="checkbox" value="festival"><span>Festivals</span></label>
         </fieldset>
         <div class="event-results-bar">
           <h3 id="event-list-date" hidden></h3>
-          <div class="event-result-summary">
-            <select id="event-list-time" aria-label="Start time">
-              <option value="">Any time</option>
-              <option value="after-five">5 pm or later</option>
-              <option value="daytime">Before 6 pm</option>
-              <option value="evening">6–9 pm</option>
-              <option value="late">9 pm or later</option>
-            </select>
+          <select id="event-list-time" aria-label="Start time">
+            <option value="">Any time</option>
+            <option value="after-five">5 pm or later</option>
+            <option value="daytime">Before 6 pm</option>
+            <option value="evening">6–9 pm</option>
+            <option value="late">9 pm or later</option>
+          </select>
+          <span id="event-results-count" role="status"></span>
+          <div class="event-result-options">
             <label id="event-search-dates" hidden><input id="event-search-all-dates" type="checkbox" checked> All dates</label>
             <span id="event-source-status" hidden></span>
-            <span id="event-results-count" role="status"></span>
           </div>
         </div>
         <p id="event-discover-status" role="status" hidden></p>
