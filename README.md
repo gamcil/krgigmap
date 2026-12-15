@@ -1,6 +1,8 @@
 # krgigmap
 
-The daily update reads Showdee, Resident Advisor, the KOPIS popular, classical, and gugak feeds, and the public undr.live Jazz feed. All music genres are enabled by default in the event browser. Configure the KOPIS key as the GitHub Actions secret KOPIS_SERVICE_KEY or set it in the local environment. Venue and stage IDs keep separate performances at the same site distinct.
+The daily update reads Showdee, Resident Advisor, undr.live, KOPIS, and Culture Portal. KOPIS supplies popular music, classical, gugak, plays, musicals, dance, circus and magic, and cross-genre performances. The Dance filter includes both KOPIS dance categories. Music genres are enabled by default in the event browser. Venue and stage IDs keep separate performances at the same site distinct.
+
+Set `KOPIS_SERVICE_KEY` and `CULTURE_PORTAL_SERVICE_KEY` as GitHub Actions secrets or local environment variables. Culture Portal supplies exhibitions and festivals. Each category keeps its last published snapshot if a refresh fails.
 
 Run the updater with npm install completed.
 

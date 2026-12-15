@@ -10,13 +10,16 @@ const eventMarkers = {
     gugak: { label: 'Gugak', description: 'Korean traditional music', color: '#a75111', glyph: '<ellipse cx="8" cy="7" rx="6.5" ry="2.5"/><path d="M1.5 7v4.5a6.5 2.5 0 0 0 13 0V7M8 9.5V14m-4-5 0 4m8-4v4M8 7l4-5m-7 5L2 2"/>' },
     play: { label: 'Play', color: '#98463d', glyph: '<path d="M2 2h12v5c0 4-3 6.5-6 8-3-1.5-6-4-6-8V2Z"/><path d="M5 6h.5m5 0h.5M5 9c1.7 2 4.3 2 6 0"/>' },
     musical: { label: 'Musical', color: '#426482', glyph: '<path d="M2 2h12v5c0 4-3 6.5-6 8-3-1.5-6-4-6-8V2Z"/><path d="M8 9V5l3 1"/><ellipse cx="6.5" cy="9.5" rx="1.5" ry="1"/>' },
+    dance: { label: 'Dance', color: '#63417c', glyph: '<circle cx="9" cy="2.5" r="1.3"/><path d="m2 5 4 2 3-2 4 1M9 5 7.5 10l-5 4m5-4 5.5 3"/>' },
+    'circus-magic': { label: 'Circus & magic', color: '#9b572a', glyph: '<path d="m2 14 8-8m-5 5 2 2M11 1v4m-2-2h4m1 5v4m-2-2h4M4 2v4M2 4h4"/>' },
+    multidisciplinary: { label: 'Cross-genre', color: '#347065', glyph: '<circle cx="5" cy="5" r="2.5"/><path d="m11.5 2 2.5 5H9l2.5-5ZM5.5 9.5h5v5h-5z"/>' },
     exhibition: { label: 'Exhibition', color: '#85547c', glyph: '<rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="m2 11 4-4 3 3 2-2 3 3"/><circle cx="10.5" cy="5.5" r=".6"/>' },
     festival: { label: 'Festival', color: '#76551b', glyph: '<path d="M1 3c4 3 10 3 14 0M3 4l1 5 3-4m2 0 3 4 1-5M4 12v2m8-2v2"/>' },
     mixed: { label: 'Multiple genres', color: '#525a65', glyph: '<path d="m1 5 7-4 7 4-7 4-7-4Zm0 5 7 4 7-4"/>' }
 };
 
 function eventMarkerType(event) {
-    if (['classical', 'gugak', 'jazz', 'play', 'musical', 'exhibition', 'festival'].includes(event.genre)) return event.genre;
+    if (event.genre !== 'gigs' && event.genre !== 'mixed' && Object.hasOwn(eventMarkers, event.genre)) return event.genre;
     const sources = [event.source, ...(event.additionalSources || []).map(item => item.source)];
     if (sources.includes('ra')) return 'electronic';
     if (sources.includes('showdee')) return 'indie';

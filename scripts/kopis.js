@@ -12,7 +12,11 @@ const genres = {
     CCCA: { key: 'classical', name: '서양음악(클래식)' },
     CCCC: { key: 'gugak', name: '한국음악(국악)' },
     AAAA: { key: 'play', name: '연극' },
-    GGGA: { key: 'musical', name: '뮤지컬' }
+    GGGA: { key: 'musical', name: '뮤지컬' },
+    BBBC: { key: 'dance', name: '무용(서양/한국무용)' },
+    BBBE: { key: 'dance', name: '대중무용' },
+    EEEB: { key: 'circus-magic', name: '서커스/마술' },
+    EEEA: { key: 'multidisciplinary', name: '복합' }
 };
 const koreanHolidays = new Holidays('KR');
 const holidaysByYear = new Map();
@@ -145,8 +149,14 @@ function showings(first, last, guidance) {
     return dates;
 }
 
+function isOverseasPerformance({ area, fcltynm }) {
+    // Some overseas listings leave area blank and put the location in the venue label.
+    return area?.trim() === '해외' || /\[(?:해외|일본)(?=\s|\])/.test(fcltynm || '');
+}
+
 function normalizePerformance(listing, detail, start, end, genreCode = 'CCCD') {
     if (/취소|공연완료/.test(detail.prfstate || listing.prfstate || '')) return [];
+    if (isOverseasPerformance(listing) || isOverseasPerformance(detail)) return [];
     const performance = { ...listing, ...detail };
     const genre = Object.values(genres).find(({ name }) => name === performance.genrenm?.trim())?.key
         ?? genres[genreCode].key;
@@ -218,7 +228,7 @@ async function fetchKopisEvents(start, end, key, {
     for (const genreCode of genreCodes) {
         if (!Object.hasOwn(genres, genreCode)) throw new Error('Unsupported KOPIS genre: ' + genreCode);
         for (const listing of await listPerformances(start, end, key, genreCode)) {
-            if (/취소|공연완료/.test(listing.prfstate || '') || byId.has(listing.mt20id)) continue;
+            if (/취소|공연완료/.test(listing.prfstate || '') || isOverseasPerformance(listing) || byId.has(listing.mt20id)) continue;
             byId.set(listing.mt20id, { listing, genreCode });
         }
     }

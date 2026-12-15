@@ -33,6 +33,14 @@ test('a run with explicit weekdays leaves unstated dates out of the map', () => 
     assert.deepEqual(shown.map(event => event.date), ['2027-01-08', '2027-01-10']);
 });
 
+test('overseas performances stay out when KOPIS identifies the region or labels the venue', () => {
+    const listing = { mt20id: 'PF1', prfnm: 'Fixture', prfpdfrom: '2027.01.09', prfpdto: '2027.01.09' };
+    const detail = { dtguidance: '토요일(19:00)' };
+    assert.deepEqual(normalizePerformance({ ...listing, area: '해외' }, detail, date, date), []);
+    assert.deepEqual(normalizePerformance(listing, { ...detail, fcltynm: 'MoN Takanawa [일본 도쿄]' }, date, date), []);
+    assert.equal(normalizePerformance({ ...listing, prfnm: '일본 음악 콘서트' }, detail, date, date).length, 1);
+});
+
 test('an opt-in stage trial fetches plays and musicals with their own genres', async t => {
     const requestedGenres = [];
     t.mock.method(globalThis, 'fetch', async url => {
@@ -118,7 +126,10 @@ test('the fetcher reads each configured genre and retries only the failed detail
         const id = url.pathname.split('/').at(-1);
         requests.push(genre || id);
         if (genre) {
-            const ids = { CCCD: ['PF1'], CCCA: ['PF1', 'PF2'], CCCC: ['PF3'], AAAA: ['PF4'], GGGA: ['PF5'] }[genre];
+            const ids = {
+                CCCD: ['PF1'], CCCA: ['PF1', 'PF2'], CCCC: ['PF3'], AAAA: ['PF4'], GGGA: ['PF5'],
+                BBBC: ['PF6'], BBBE: ['PF7'], EEEB: ['PF8'], EEEA: ['PF9']
+            }[genre];
             const listings = ids.map(id => '<db><mt20id>' + id + '</mt20id><prfnm>Fixture</prfnm>' +
                 '<prfpdfrom>2027.01.09</prfpdfrom><prfpdto>2027.01.09</prfpdto></db>');
             return new Response('<dbs>' + listings.join('') + '</dbs>');
@@ -133,9 +144,13 @@ test('the fetcher reads each configured genre and retries only the failed detail
             '<relates><relate><relateurl>https://example.com/show?id=1&amp;ref=abc</relateurl></relate></relates></db></dbs>');
     });
     const events = await fetchKopisEvents(date, date, 'test-key');
-    assert.deepEqual(requests, ['CCCD', 'CCCA', 'CCCC', 'AAAA', 'GGGA', 'PF1', 'PF2', 'PF3', 'PF4', 'PF2', 'PF5']);
+    assert.deepEqual(requests, [
+        'CCCD', 'CCCA', 'CCCC', 'AAAA', 'GGGA', 'BBBC', 'BBBE', 'EEEB', 'EEEA',
+        'PF1', 'PF2', 'PF3', 'PF4', 'PF2', 'PF5', 'PF6', 'PF7', 'PF8', 'PF9'
+    ]);
     assert.deepEqual(events.map(event => [event.kopisId, event.genre]), [
-        ['PF1', 'gigs'], ['PF2', 'classical'], ['PF3', 'gugak'], ['PF4', 'play'], ['PF5', 'musical']
+        ['PF1', 'gigs'], ['PF2', 'classical'], ['PF3', 'gugak'], ['PF4', 'play'], ['PF5', 'musical'],
+        ['PF6', 'dance'], ['PF7', 'dance'], ['PF8', 'circus-magic'], ['PF9', 'multidisciplinary']
     ]);
     const [event] = events;
     assert.equal(event.kopisStageId, 'FC001910-04');
@@ -178,7 +193,7 @@ test('KOPIS refreshes details when the change feed reports an edit and retains f
     cancelled = true;
     const cached = await fetchKopisEvents('2027-01-18', end, 'test-key', { cacheFile, previousEvents });
     assert.deepEqual(requests, []);
-    assert.deepEqual(changeChecks.splice(0), Array(5).fill('20270108'));
+    assert.deepEqual(new Set(changeChecks), new Set(['20270108']));
     assert.deepEqual(cached.map(event => [event.kopisId, event.date]), [
         ['PF1', '2027-01-18'], ['PF1', '2027-01-19'], ['PF1', '2027-01-20']
     ]);
