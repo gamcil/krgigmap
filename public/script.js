@@ -10,11 +10,12 @@ const eventMarkers = {
     gugak: { label: 'Gugak', description: 'Korean traditional music', color: '#a75111', glyph: '<ellipse cx="8" cy="7" rx="6.5" ry="2.5"/><path d="M1.5 7v4.5a6.5 2.5 0 0 0 13 0V7M8 9.5V14m-4-5 0 4m8-4v4M8 7l4-5m-7 5L2 2"/>' },
     play: { label: 'Play', color: '#98463d', glyph: '<path d="M2 2h12v5c0 4-3 6.5-6 8-3-1.5-6-4-6-8V2Z"/><path d="M5 6h.5m5 0h.5M5 9c1.7 2 4.3 2 6 0"/>' },
     musical: { label: 'Musical', color: '#426482', glyph: '<path d="M2 2h12v5c0 4-3 6.5-6 8-3-1.5-6-4-6-8V2Z"/><path d="M8 9V5l3 1"/><ellipse cx="6.5" cy="9.5" rx="1.5" ry="1"/>' },
+    exhibition: { label: 'Exhibition', color: '#85547c', glyph: '<rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="m2 11 4-4 3 3 2-2 3 3"/><circle cx="10.5" cy="5.5" r=".6"/>' },
     mixed: { label: 'Multiple genres', color: '#525a65', glyph: '<path d="m1 5 7-4 7 4-7 4-7-4Zm0 5 7 4 7-4"/>' }
 };
 
 function eventMarkerType(event) {
-    if (['classical', 'gugak', 'jazz', 'play', 'musical'].includes(event.genre)) return event.genre;
+    if (['classical', 'gugak', 'jazz', 'play', 'musical', 'exhibition'].includes(event.genre)) return event.genre;
     const sources = [event.source, ...(event.additionalSources || []).map(item => item.source)];
     if (sources.includes('ra')) return 'electronic';
     if (sources.includes('showdee')) return 'indie';
@@ -135,7 +136,9 @@ function safeHttpUrl(value) {
     }
 }
 
-const eventSourceLabels = { ra: 'Resident Advisor', showdee: '쇼디락스', kopis: 'KOPIS', undr: 'undr.live' };
+const eventSourceLabels = {
+    ra: 'Resident Advisor', showdee: '쇼디락스', kopis: 'KOPIS', undr: 'undr.live', 'culture-portal': 'Culture Portal'
+};
 
 function externalLink(label, href, className) {
     const link = document.createElement('a');
@@ -200,7 +203,7 @@ function ticketPriceList(prices) {
 }
 
 function renderEventBooking(container, event) {
-    const urls = event.ticketUrls || (event.source === 'kopis' ? [] : [event.eventUrl]);
+    const urls = event.ticketUrls || (['kopis', 'culture-portal'].includes(event.source) ? [] : [event.eventUrl]);
     const links = [...new Set(urls.map(bookingUrl).filter(Boolean))];
     const price = event.entry?.trim();
     const info = event.source === 'showdee' && !bookingUrl(event.eventUrl) && safeHttpUrl(event.eventUrl);
@@ -306,7 +309,24 @@ function updateActiveVenues(geojson, scheduled, rowsByVenue, showInactive) {
     }
 }
 
-function summarizeVisibleEvents(geojson, eventFilters, areaEvents) {
+function eventDateRange(event, today) {
+    if (event.genre === 'exhibition') {
+        const start = event.startDate > today ? event.startDate : today;
+        const horizon = addCalendarDays(today, 365);
+        const end = event.endDate < horizon ? event.endDate : horizon;
+        return start <= end ? [start, end] : [];
+    }
+    const date = getLogicalEventDate(event);
+    return date ? [date, date] : [];
+}
+
+function tallyDates(counts, start, end) {
+    for (let date = start; date <= end; date = addCalendarDays(date, 1)) {
+        counts[date] = (counts[date] || 0) + 1;
+    }
+}
+
+function summarizeVisibleEvents(geojson, eventFilters, areaEvents, today) {
     const counts = {};
     const artists = new Set();
     let venueCount = 0;
@@ -315,9 +335,9 @@ function summarizeVisibleEvents(geojson, eventFilters, areaEvents) {
         let hasVisibleEvent = false;
         for (const event of events) {
             if (!eventMatchesFilters(event, eventFilters)) continue;
-            const date = getLogicalEventDate(event);
-            if (!date) continue;
-            counts[date] = (counts[date] || 0) + 1;
+            const [start, end] = eventDateRange(event, today);
+            if (!start) continue;
+            tallyDates(counts, start, end);
             hasVisibleEvent = true;
             eventCount++;
             for (const artist of event.artists || []) artists.add(artist);
@@ -495,6 +515,14 @@ function artistDisplayName(artist) {
 const eventCardDate = new Intl.DateTimeFormat('en', {
     weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Asia/Seoul'
 });
+const exhibitionDate = new Intl.DateTimeFormat('en', {
+    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Asia/Seoul'
+});
+
+function exhibitionDateLabel(event) {
+    return exhibitionDate.formatRange(new Date(event.startDate + 'T00:00:00+09:00'),
+        new Date(event.endDate + 'T00:00:00+09:00'));
+}
 
 function renderEvent(eventData, props, artists) {
     const eventTemplate = document.getElementById('popup-event-template');
@@ -555,7 +583,9 @@ function renderEvent(eventData, props, artists) {
     }
     const date = eventEl.querySelector('.event-date');
     const eventDate = getLogicalEventDate(eventData);
-    if (eventDate) {
+    if (eventData.genre === 'exhibition') {
+        date.textContent = exhibitionDateLabel(eventData);
+    } else if (eventDate) {
         date.dateTime = eventDate;
         date.textContent = eventCardDate.format(new Date(eventDate + 'T00:00:00+09:00'));
     } else {
@@ -611,14 +641,13 @@ function eventPreview(event, props, artists, includeVenue = true, startTime = ev
     const stage = event.stage && event.stage !== props.name && event.stage !== props.name_ko ? event.stage : '';
     return {
         title: event.title || names.slice(0, 3).join(', ') || venueName(props),
-        meta: [startTime, venue, stage, englishNames].filter(Boolean).join(' · ')
+        meta: [event.genre === 'exhibition' ? exhibitionDateLabel(event) : startTime, venue, stage, englishNames]
+            .filter(Boolean).join(' · ')
     };
 }
 
 function addFlyerThumbnail(container, event, openFlyer) {
-    if (event?.source !== 'kopis' || !event.kopisId) return;
-    function append(paths) {
-        const url = kopisFlyerUrl(event, paths);
+    function append(url) {
         if (!url) return;
         const image = flyerImage('', url);
         if (!openFlyer) {
@@ -636,8 +665,10 @@ function addFlyerThumbnail(container, event, openFlyer) {
         button.append(image);
         container.append(button);
     }
-    if (kopisPosterPaths) append(kopisPosterPaths);
-    else loadKopisPosters().then(paths => { if (container.isConnected) append(paths); });
+    if (event?.source === 'culture-portal') append(safeHttpUrl(event.imgSrc));
+    if (event?.source !== 'kopis' || !event.kopisId) return;
+    if (kopisPosterPaths) append(kopisFlyerUrl(event, kopisPosterPaths));
+    else loadKopisPosters().then(paths => { if (container.isConnected) append(kopisFlyerUrl(event, paths)); });
 }
 
 function eventTitleTranslation(event, displayedTitle, tagName) {
@@ -799,10 +830,11 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
         areaCenter: Object.hasOwn(areaCenters, event.region) ? areaCenters[event.region] : undefined,
         properties: { name: event.location, area: true, events: [event] }
     }));
-    const indexedEvents = [...features, ...areaLocations].flatMap(feature => (feature.properties.events || []).map(event => ({
-        feature, event, date: getLogicalEventDate(event), startTime: eventStartLabel(event),
-        searchFields: eventSearchFields(event, feature.properties, artists)
-    }))).filter(row => row.date).sort(compareEventRows);
+    const indexedEvents = [...features, ...areaLocations].flatMap(feature => (feature.properties.events || []).map(event => {
+        const [date, endDate] = eventDateRange(event, today);
+        return { feature, event, date, endDate, startTime: eventStartLabel(event),
+            searchFields: eventSearchFields(event, feature.properties, artists) };
+    })).filter(row => row.date).sort(compareEventRows);
     let selectedDate;
     let eventFilters;
     const nearbyRadius = 1000;
@@ -997,7 +1029,7 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
                 if (venue) venueScroll = list.scrollTop;
                 else {
                     const scroll = list.scrollTop;
-                    if (date !== selectedDate) selectDate(date, false);
+                    if (searchingAllDates && date !== selectedDate) selectDate(date, false);
                     browseScroll = scroll;
                 }
                 listButton = { venue, event };
@@ -1097,9 +1129,11 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
         matchingEvents = matchShowingTimes(filterBrowserRows(indexedEvents.filter(row => row.date >= today), query), ...timeWindow())
             .sort(compareEventRows);
         countsByDate = {};
-        for (const { date } of matchingEvents) countsByDate[date] = (countsByDate[date] || 0) + 1;
+        for (const { date, endDate } of matchingEvents) tallyDates(countsByDate, date, endDate);
         renderWeekDays(countsByDate);
-        visibleEvents = matchingEvents.filter(row => row.date === selectedDate);
+        const isOnSelectedDate = row => row.date <= selectedDate && selectedDate <= row.endDate;
+        visibleEvents = matchingEvents.filter(isOnSelectedDate).sort((a, b) =>
+            gigSortTime(a.startTime).localeCompare(gigSortTime(b.startTime)));
         const date = selectedDate === today ? 'Today' : dateLabel.format(new Date(selectedDate + 'T12:00:00'));
         mapDateLabel.textContent = date;
         mapDateToggle.setAttribute('aria-label', 'Choose event date. Currently ' + date);
@@ -1111,7 +1145,7 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
             rowsByVenue.get(row.feature).push(row);
         }
         count.textContent = visibleEvents.length;
-        const scheduled = indexedEvents.filter(row => row.date === selectedDate && row.feature.geometry);
+        const scheduled = indexedEvents.filter(row => row.feature.geometry && isOnSelectedDate(row));
         updateMarkers(new Set(scheduled.map(row => row.feature)), rowsByVenue);
     }
 
@@ -1340,11 +1374,19 @@ function setUpGenreFilters(options, updateFilters) {
 }
 
 async function loadMap() {
-    const [metadata, datajson] = await Promise.all([
+    const [metadata, datajson, exhibitionData] = await Promise.all([
         loadMapSnapshot('metadata.json'),
-        loadMapSnapshot('data.json')
+        loadMapSnapshot('data.json'),
+        loadMapSnapshot('exhibitions.json').catch(() => ({ features: [] }))
     ]);
     const geojson = { ...datajson.geo };
+    const pinKey = feature => JSON.stringify([feature.properties.name_ko, feature.geometry.coordinates]);
+    const pins = new Map(geojson.features.map(feature => [pinKey(feature), feature]));
+    for (const feature of exhibitionData.features) {
+        const pin = pins.get(pinKey(feature));
+        if (pin) pin.properties.events.push(...feature.properties.events);
+        else geojson.features.push(feature);
+    }
     const areaEvents = datajson.areaEvents || [];
     const artists = datajson.artists;
     const todayDate = koreaGigDate(Date.now());
@@ -1361,12 +1403,12 @@ async function loadMap() {
         genres: optionValues(genreOptions.filter(input => input.checked))
     });
     const allFilters = { sources: optionValues(sourceOptions), genres: optionValues(genreOptions) };
-    const lastEventDate = [...Object.keys(summarizeVisibleEvents(geojson, allFilters, areaEvents).counts), todayDate].sort().at(-1);
+    const lastEventDate = [...Object.keys(summarizeVisibleEvents(geojson, allFilters, areaEvents, todayDate).counts), todayDate].sort().at(-1);
     const maximumDate = addCalendarDays(calendarWeekStart(todayDate, lastEventDate), 6);
     let eventFilters = readFilters();
     let calendarEventCounts = {};
     function updateSummary() {
-        const summary = summarizeVisibleEvents(geojson, eventFilters, areaEvents);
+        const summary = summarizeVisibleEvents(geojson, eventFilters, areaEvents, todayDate);
         sourceStatus.hidden = eventFilters.sources.size === sourceOptions.length;
         sourceStatus.textContent = sourceStatus.hidden ? '' : `${eventFilters.sources.size} of ${sourceOptions.length} sources`;
         document.getElementById('event-info-event-count').textContent = summary.eventCount;

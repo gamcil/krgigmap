@@ -35,7 +35,7 @@ async function main(filename, cacheOnly) {
     const original = await fs.readFile(filename, 'utf8');
     const snapshot = JSON.parse(original);
     const events = [
-        ...snapshot.geo.features.flatMap(feature => feature.properties.events || []),
+        ...(snapshot.geo?.features ?? snapshot.features).flatMap(feature => feature.properties.events || []),
         ...(snapshot.areaEvents || [])
     ];
     const titles = new Map();
@@ -46,7 +46,7 @@ async function main(filename, cacheOnly) {
         const group = titles.get(title);
         group.events.push(event);
         for (const id of event.artists || []) {
-            const artist = typeof id === 'number' && snapshot.artists[id];
+            const artist = typeof id === 'number' && snapshot.artists?.[id];
             if (artist?.name && artist.name_en && title.includes(artist.name)) {
                 group.glossary.set(artist.name, artist.name_en);
             }

@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="./style.css?v=68">
 
   <!-- App -->
-  <script type="module" src="./script.js?v=68"></script>
+  <script type="module" src="./script.js?v=69"></script>
 
   <template id="popup-event-template">
     <div class="popup-event">
@@ -104,6 +104,7 @@
             <a href="https://ra.co" aria-label="RA (Resident Advisor)">RA</a>
             <a href="https://kopis.or.kr/" title="(재)예술경영지원센터 공연예술통합전산망">KOPIS</a>
             <a href="https://undr.live/seoul/jazz/events.html">undr.live</a>
+            <a href="https://www.culture.go.kr/">Culture Portal</a>
           </div>
         </div>
         <div id="event-info-header">
@@ -113,6 +114,7 @@
               <label class="filter-ra"><input type="checkbox" name="event-source" value="ra" checked> RA</label>
               <label class="filter-kopis"><input type="checkbox" name="event-source" value="kopis" checked> KOPIS</label>
               <label class="filter-undr"><input type="checkbox" name="event-source" value="undr" checked> undr.live</label>
+              <label><input type="checkbox" name="event-source" value="culture-portal" checked> Culture Portal</label>
             </fieldset>
             <label class="event-inactive-toggle">
               <input type="checkbox" id="show-inactive" role="switch">
@@ -165,6 +167,7 @@
           <label><input type="checkbox" value="gugak" checked><span>Gugak</span></label>
           <label><input type="checkbox" value="play"><span>Plays</span></label>
           <label><input type="checkbox" value="musical"><span>Musicals</span></label>
+          <label><input type="checkbox" value="exhibition"><span>Exhibitions</span></label>
         </fieldset>
         <div class="event-results-bar">
           <h3 id="event-list-date" hidden></h3>

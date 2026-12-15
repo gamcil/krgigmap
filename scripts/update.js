@@ -16,6 +16,7 @@ const { loadShowdeeEvents } = require('./showdee.js');
 const { fetchRAEvents } = require('./ra.js');
 const { fetchKopisEvents, kopisPosterPath } = require('./kopis.js');
 const { fetchUndrEvents } = require('./undr.js');
+const { fetchExhibitionSnapshot, buildExhibitionPreview, buildExhibitionMap } = require('./culture-portal.js');
 const { matchEventsToVenues } = require('./venuematcher.js');
 const { matchEventsToArtists } = require('./artistmatcher.js');
 const fs = require('fs');
@@ -84,6 +85,35 @@ async function buildEventData(events, updateDate) {
     };
 }
 
+async function fetchExhibitions(start) {
+    const key = process.env.CULTURE_PORTAL_SERVICE_KEY?.trim();
+    if (!key) return;
+    const end = new Date(start + 'T00:00:00Z');
+    end.setUTCDate(end.getUTCDate() + 30);
+    try {
+        const snapshot = await fetchExhibitionSnapshot(start, end.toISOString().slice(0, 10), key, {
+            cacheFile: path.join(__dirname, '.cache', 'culture-portal-details.json'),
+            maxDetailAgeMs: 14 * 86400000
+        });
+        return buildExhibitionPreview(snapshot);
+    } catch (error) {
+        console.warn('Culture Portal update failed. Keeping the last exhibition snapshot. ' + error.message);
+    }
+}
+
+function publishExhibitions(preview) {
+    if (!preview) return;
+    const file = path.join(__dirname, '../public/exhibitions.json');
+    try {
+        fs.writeFileSync(file + '.tmp', JSON.stringify(buildExhibitionMap(preview), null, 2));
+        fs.renameSync(file + '.tmp', file);
+        console.log('Culture Portal: ' + (preview.counts.matched + preview.counts.proposed) +
+            ' exhibition listings mapped, ' + preview.counts.review + ' need venue review.');
+    } catch (error) {
+        console.warn('Culture Portal update failed. Keeping the last exhibition snapshot. ' + error.message);
+    }
+}
+
 async function main() {
     const startDateStr = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
     const endDate = new Date(startDateStr + 'T00:00:00Z');
@@ -96,16 +126,19 @@ async function main() {
     if (!kopisKey && fs.existsSync(previousMetadata) && JSON.parse(fs.readFileSync(previousMetadata)).kopisEventCount) {
         throw new Error('KOPIS_SERVICE_KEY is required to refresh data that already includes KOPIS');
     }
-    const undrEvents = await fetchUndrEvents(startDateStr, endDateStr);
-    // Validate KOPIS before fetching Showdee.
-    const kopisEvents = kopisKey ? await fetchKopisEvents(startDateStr, endDateStr, kopisKey, {
+    const kopisOptions = kopisKey ? {
         cacheFile: path.join(__dirname, '.cache', 'kopis-details.json'),
         previousEvents: previousKopisEvents()
-    }) : [];
+    } : undefined;
     const showdeeSnapshot = process.env.SHOWDEE_SNAPSHOT ||
         path.join(__dirname, '.cache', 'showdee-' + startDateStr + '.json');
-    const showdeeEvents = await loadShowdeeEvents(showdeeSnapshot);
-    const raEvents = await fetchRAEvents(startDateStr, endDateStr);
+    const [kopisEvents, showdeeEvents, raEvents, undrEvents, exhibitionPreview] = await Promise.all([
+        kopisKey ? fetchKopisEvents(startDateStr, endDateStr, kopisKey, kopisOptions) : [],
+        loadShowdeeEvents(showdeeSnapshot),
+        fetchRAEvents(startDateStr, endDateStr),
+        fetchUndrEvents(startDateStr, endDateStr),
+        fetchExhibitions(startDateStr)
+    ]);
     const { data, unmatched, metadata, duplicateCount, kopisPosters, artistReview } = await buildEventData(
         [...kopisEvents, ...showdeeEvents, ...raEvents, ...undrEvents], startDateStr
     );
@@ -116,6 +149,7 @@ async function main() {
     }
     fs.writeFileSync(path.resolve(__dirname, '../public/kopis-posters.json'), JSON.stringify(kopisPosters));
     fs.writeFileSync(path.resolve(__dirname, '../public/artist-review.json'), JSON.stringify(artistReview, null, 2));
+    publishExhibitions(exhibitionPreview);
 }
 
 if (require.main === module) {
