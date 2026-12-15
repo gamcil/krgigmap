@@ -8,11 +8,13 @@ const eventMarkers = {
     jazz: { label: 'Jazz', color: '#526c26', glyph: '<svg x="-1" y="-1" width="18" height="18" viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M4,2A1,1 0 0,0 3,3A1,1 0 0,0 4,4A3,3 0 0,1 7,7V8.66L7,15.5C7,19.1 9.9,22 13.5,22C17.1,22 20,19.1 20,15.5V13A1,1 0 0,0 21,12A1,1 0 0,0 20,11H14A1,1 0 0,0 13,12A1,1 0 0,0 14,13V15A1,1 0 0,1 13,16A1,1 0 0,1 12,15V11A1,1 0 0,0 13,10A1,1 0 0,0 12,9V8A1,1 0 0,0 13,7A1,1 0 0,0 12,6V5.5A3.5,3.5 0 0,0 8.5,2H4Z"/></svg>' },
     classical: { label: 'Classical', color: '#2264a4', glyph: '<svg x="-1" y="-1" width="18" height="18" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.586 21.414a2 2 0 0 0 3.378-1.791L11.036 4.377a2 2 0 1 1 3.378 1.037C12.414 7.414 7 8 7 13a5 5 0 0 0 5 5a5 4 0 0 0 5-4a3 3 0 0 0-3-3a3 2 0 0 0-3 2"/></svg>' },
     gugak: { label: 'Gugak', description: 'Korean traditional music', color: '#a75111', glyph: '<ellipse cx="8" cy="7" rx="6.5" ry="2.5"/><path d="M1.5 7v4.5a6.5 2.5 0 0 0 13 0V7M8 9.5V14m-4-5 0 4m8-4v4M8 7l4-5m-7 5L2 2"/>' },
+    play: { label: 'Play', color: '#98463d', glyph: '<path d="M2 2h12v5c0 4-3 6.5-6 8-3-1.5-6-4-6-8V2Z"/><path d="M5 6h.5m5 0h.5M5 9c1.7 2 4.3 2 6 0"/>' },
+    musical: { label: 'Musical', color: '#426482', glyph: '<path d="M2 2h12v5c0 4-3 6.5-6 8-3-1.5-6-4-6-8V2Z"/><path d="M8 9V5l3 1"/><ellipse cx="6.5" cy="9.5" rx="1.5" ry="1"/>' },
     mixed: { label: 'Multiple genres', color: '#525a65', glyph: '<path d="m1 5 7-4 7 4-7 4-7-4Zm0 5 7 4 7-4"/>' }
 };
 
 function eventMarkerType(event) {
-    if (event.genre === 'classical' || event.genre === 'gugak' || event.genre === 'jazz') return event.genre;
+    if (['classical', 'gugak', 'jazz', 'play', 'musical'].includes(event.genre)) return event.genre;
     const sources = [event.source, ...(event.additionalSources || []).map(item => item.source)];
     if (sources.includes('ra')) return 'electronic';
     if (sources.includes('showdee')) return 'indie';
@@ -1268,6 +1270,75 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
     };
 }
 
+function setUpGenreFilters(options, updateFilters) {
+    function isOnlySelected(input) {
+        return input.checked && options.every(option => option === input || !option.checked);
+    }
+
+    function toggleSolo(input) {
+        const showAll = isOnlySelected(input);
+        for (const option of options) option.checked = showAll || option === input;
+        updateFilters();
+    }
+
+    for (const input of options) {
+        const label = input.parentElement;
+        label.style.setProperty('--genre-color', eventMarkers[input.value].color);
+        input.title = 'Hold to show only this genre · Shift+Space also works';
+        input.addEventListener('keydown', event => {
+            if (!event.shiftKey || event.code !== 'Space') return;
+            event.preventDefault();
+            if (!event.repeat) toggleSolo(input);
+        });
+        input.addEventListener('change', () => {
+            if (!options.some(option => option.checked)) {
+                for (const option of options) option.checked = true;
+            }
+            updateFilters();
+        });
+
+        let press;
+        let suppressClick = false;
+        function clearPress() {
+            clearTimeout(press?.timer);
+            press = undefined;
+        }
+        input.addEventListener('pointerdown', event => {
+            clearPress();
+            suppressClick = false;
+            if (event.button !== 0 || !event.isPrimary) return;
+            press = {
+                id: event.pointerId, type: event.pointerType, x: event.clientX, y: event.clientY,
+                timer: setTimeout(() => {
+                    suppressClick = true;
+                    toggleSolo(input);
+                }, 500)
+            };
+        });
+        input.addEventListener('pointermove', event => {
+            if (press?.id === event.pointerId && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 8) {
+                clearPress();
+            }
+        });
+        for (const type of ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture']) {
+            input.addEventListener(type, event => {
+                if (press?.id === event.pointerId) clearPress();
+            });
+        }
+        input.addEventListener('contextmenu', event => {
+            if (event.pointerType !== 'touch' && press?.type !== 'touch') return;
+            event.preventDefault();
+            event.stopPropagation();
+        });
+        input.addEventListener('click', event => {
+            if (suppressClick && event.detail !== 0) {
+                suppressClick = false;
+                event.preventDefault();
+            }
+        });
+    }
+}
+
 async function loadMap() {
     const [metadata, datajson] = await Promise.all([
         loadMapSnapshot('metadata.json'),
@@ -1282,9 +1353,6 @@ async function loadMap() {
     const filters = document.getElementById('map-filters');
     const sourceOptions = [...filters.querySelectorAll('input[name="event-source"]')];
     const genreOptions = [...document.querySelectorAll('#event-list-genres input')];
-    for (const input of genreOptions) {
-        input.parentElement.style.setProperty('--genre-color', eventMarkers[input.value].color);
-    }
     const sourceStatus = document.getElementById('event-source-status');
     const inactiveOption = document.getElementById('show-inactive');
     const optionValues = inputs => new Set(inputs.map(input => input.value));
@@ -1425,7 +1493,7 @@ async function loadMap() {
         redrawCalendar();
     }
     sourceOptions.forEach(input => input.addEventListener('change', updateFilters));
-    genreOptions.forEach(input => input.addEventListener('change', updateFilters));
+    setUpGenreFilters(genreOptions, updateFilters);
     inactiveOption.addEventListener('change', () => refreshDate());
     refreshDate();
     redrawCalendar();

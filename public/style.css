@@ -1237,6 +1237,8 @@ span.event-genre-tag {
     min-height: 44px;
     font-size: 12px;
     cursor: pointer;
+    -webkit-touch-callout: none;
+    user-select: none;
 }
 
 #event-list-genres input {
