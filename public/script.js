@@ -638,6 +638,17 @@ function addFlyerThumbnail(container, event, openFlyer) {
     else loadKopisPosters().then(paths => { if (container.isConnected) append(paths); });
 }
 
+function eventTitleTranslation(event, displayedTitle, tagName) {
+    const englishTitle = event.title_en?.trim();
+    if (!englishTitle || englishTitle === displayedTitle.trim()) return;
+    const translation = document.createElement(tagName);
+    translation.className = 'event-title-translation';
+    translation.lang = 'en';
+    translation.title = event.source === 'undr' ? 'English title from undr.live' : 'Machine-translated title';
+    translation.textContent = englishTitle;
+    return translation;
+}
+
 function renderEventDetail(feature, event, artists, openFlyer) {
     const props = feature.properties;
     if (!event) return renderVenue(props, feature.geometry?.coordinates);
@@ -654,15 +665,8 @@ function renderEventDetail(feature, event, artists, openFlyer) {
     else if (lineup) title.append(lineup);
     else title.textContent = venueName(props);
     intro.append(title);
-    const englishTitle = event.title_en?.trim();
-    if (englishTitle && englishTitle !== title.textContent.trim()) {
-        const translation = document.createElement('p');
-        translation.className = 'event-title-translation';
-        translation.lang = 'en';
-        translation.title = event.source === 'undr' ? 'English title from undr.live' : 'Machine-translated title';
-        translation.textContent = englishTitle;
-        intro.append(translation);
-    }
+    const translation = eventTitleTranslation(event, title.textContent, 'p');
+    if (translation) intro.append(translation);
     if (event.title && lineup) {
         const credits = document.createElement('p');
         credits.className = 'event-sheet-lineup event-meta-row';
@@ -968,7 +972,10 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
             if (summary.meta) meta.append(' · ', summary.meta);
             const info = document.createElement('span');
             info.className = 'event-sheet-row-info';
-            info.append(title, meta);
+            info.append(title);
+            const translation = venue && eventTitleTranslation(event, summary.title, 'span');
+            if (translation) info.append(translation);
+            info.append(meta);
             button.append(info);
             if (feature.properties.area) {
                 const areaLabel = document.createElement('span');

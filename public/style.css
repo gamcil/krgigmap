@@ -1387,9 +1387,11 @@ span.event-genre-tag {
     margin: 0;
 }
 
-.event-sheet-card-intro .event-title-translation {
+.event-sheet-card-intro .event-title-translation,
+.event-sheet-row .event-title-translation {
     font-size: 13px;
     line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 .event-card-tickets {
