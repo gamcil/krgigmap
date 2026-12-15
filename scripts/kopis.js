@@ -16,31 +16,48 @@ function addDays(date, days) {
     return result.toISOString().slice(0, 10);
 }
 
+async function fetchKopisXml(url, label) {
+    let failure;
+    for (const delay of [0, 1000, 3000]) {
+        if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+        let response;
+        try {
+            response = await fetch(url, {
+                headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/xml,text/xml,*/*' },
+                redirect: 'error',
+                signal: AbortSignal.timeout(20000)
+            });
+            if (response.ok) return await response.text();
+        } catch {
+            failure = new Error('KOPIS request failed for ' + label);
+            continue;
+        }
+        await response.body?.cancel().catch(() => {});
+        const { status } = response;
+        failure = new Error('KOPIS HTTP ' + status + ' for ' + label);
+        // KOPIS has returned intermittent HTTP 400s for requests that succeed on retry.
+        if (![400, 408, 429].includes(status) && status < 500) throw failure;
+    }
+    throw failure;
+}
+
 async function requestKopis(endpoint, key, parameters = {}) {
     const url = new URL(endpoint, BASE_URL);
     url.search = new URLSearchParams({ service: key, ...parameters });
-    let response;
-    try {
-        response = await fetch(url, {
-            headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/xml,text/xml,*/*' },
-            redirect: 'error',
-            signal: AbortSignal.timeout(20000)
-        });
-    } catch {
-        throw new Error('KOPIS request failed for ' + endpoint);
-    }
-    if (!response.ok) throw new Error('KOPIS HTTP ' + response.status + ' for ' + endpoint);
-    const xml = await response.text();
+    const label = parameters.stdate
+        ? `${endpoint} (${parameters.shcate}, ${parameters.stdate}–${parameters.eddate}, page ${parameters.cpage})`
+        : endpoint;
+    const xml = await fetchKopisXml(url, label);
     if (XMLValidator.validate(xml) !== true || /<!DOCTYPE/i.test(xml)) {
-        throw new Error('Invalid KOPIS XML for ' + endpoint);
+        throw new Error('Invalid KOPIS XML for ' + label);
     }
     const { dbs } = parser.parse(xml);
     if (dbs === undefined || (dbs && !Object.hasOwn(dbs, 'db'))) {
-        throw new Error('Invalid KOPIS response for ' + endpoint);
+        throw new Error('Invalid KOPIS response for ' + label);
     }
     const rows = Array.isArray(dbs?.db) ? dbs.db : dbs?.db ? [dbs.db] : [];
     const error = rows.find(row => row.errmsg || row.returncode);
-    if (error) throw new Error('KOPIS service error ' + (error.returncode || 'unknown') + ' for ' + endpoint);
+    if (error) throw new Error('KOPIS service error ' + (error.returncode || 'unknown') + ' for ' + label);
     return rows;
 }
 

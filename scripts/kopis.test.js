@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { fetchKopisEvents, normalizePerformance } = require('./kopis');
+const { fetchKopisEvents, normalizePerformance, requestKopis } = require('./kopis');
 const { matchEventsToVenues } = require('./venuematcher');
 const { reconcileVenues } = require('./import-kopis-venues');
 const { loadShowdeeEvents } = require('./showdee');
@@ -34,7 +34,7 @@ test('a run with explicit weekdays leaves unstated dates out of the map', () => 
 });
 
 test('an HTTP 200 service-key error stops the KOPIS fetch without exposing the key', async t => {
-    t.mock.method(globalThis, 'fetch', async () => new Response(
+    const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(
         '<dbs><db><returncode>02</returncode><errmsg>Invalid key</errmsg></db></dbs>'
     ));
     await assert.rejects(fetchKopisEvents(date, date, 'private-test-key'), error => {
@@ -42,10 +42,31 @@ test('an HTTP 200 service-key error stops the KOPIS fetch without exposing the k
         assert.doesNotMatch(error.message, /private-test-key/);
         return true;
     });
+    assert.equal(fetch.mock.callCount(), 1);
 });
 
-test('the fetcher reads each music genre and requests details once per performance', async t => {
+test('transient KOPIS HTTP 400 and 503 responses retry the same list request', async t => {
+    const responses = [new Response('', { status: 400 }), new Response('', { status: 503 }),
+        new Response('<dbs><db><mt20id>PF1</mt20id></db></dbs>')];
+    const fetch = t.mock.method(globalThis, 'fetch', async () => responses.shift());
+    const parameters = { stdate: '20261215', eddate: '20270114', shcate: 'CCCA', cpage: 1 };
+    assert.deepEqual(await requestKopis('pblprfr', 'test-key', parameters), [{ mt20id: 'PF1' }]);
+    assert.equal(fetch.mock.callCount(), 3);
+    assert.equal(new Set(fetch.mock.calls.map(call => call.arguments[0].href)).size, 1);
+});
+
+test('KOPIS HTTP 403 fails immediately and identifies the affected list page', async t => {
+    const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('private-test-key', { status: 403 }));
+    const parameters = { stdate: '20261215', eddate: '20270114', shcate: 'CCCA', cpage: 2 };
+    await assert.rejects(requestKopis('pblprfr', 'private-test-key', parameters), {
+        message: 'KOPIS HTTP 403 for pblprfr (CCCA, 20261215–20270114, page 2)'
+    });
+    assert.equal(fetch.mock.callCount(), 1);
+});
+
+test('the fetcher reads each music genre and retries only the failed detail request', async t => {
     const requests = [];
+    let detailFailed = false;
     t.mock.method(globalThis, 'fetch', async url => {
         const genre = url.searchParams.get('shcate');
         const id = url.pathname.split('/').at(-1);
@@ -56,13 +77,17 @@ test('the fetcher reads each music genre and requests details once per performan
                 '<prfpdfrom>2027.01.09</prfpdfrom><prfpdto>2027.01.09</prfpdto></db>');
             return new Response('<dbs>' + listings.join('') + '</dbs>');
         }
+        if (id === 'PF2' && !detailFailed) {
+            detailFailed = true;
+            return new Response('', { status: 400 });
+        }
         const genreName = id === 'PF3' ? '<genrenm>한국음악(국악)</genrenm>' : '';
         return new Response('<dbs><db><mt20id>' + id + '</mt20id><mt10id>FC001910</mt10id>' +
             '<mt13id>FC001910-04</mt13id><dtguidance>토요일(19:00)</dtguidance>' + genreName +
             '<relates><relate><relateurl>https://example.com/show?id=1&amp;ref=abc</relateurl></relate></relates></db></dbs>');
     });
     const events = await fetchKopisEvents(date, date, 'test-key');
-    assert.deepEqual(requests, ['CCCD', 'CCCA', 'CCCC', 'PF1', 'PF2', 'PF3']);
+    assert.deepEqual(requests, ['CCCD', 'CCCA', 'CCCC', 'PF1', 'PF2', 'PF3', 'PF2']);
     assert.deepEqual(events.map(event => [event.kopisId, event.genre]), [
         ['PF1', 'gigs'], ['PF2', 'classical'], ['PF3', 'gugak']
     ]);
