@@ -644,8 +644,15 @@ function eventTitleTranslation(event, displayedTitle, tagName) {
     const translation = document.createElement(tagName);
     translation.className = 'event-title-translation';
     translation.lang = 'en';
-    translation.title = event.source === 'undr' ? 'English title from undr.live' : 'Machine-translated title';
-    translation.textContent = englishTitle;
+    if (event.source === 'undr') {
+        translation.title = 'English title from undr.live';
+    } else {
+        const label = document.createElement('span');
+        label.className = 'event-title-translation-label';
+        label.textContent = 'Machine translated';
+        translation.append(label, ' ');
+    }
+    translation.append(englishTitle);
     return translation;
 }
 

@@ -1394,6 +1394,16 @@ span.event-genre-tag {
     overflow-wrap: anywhere;
 }
 
+.event-title-translation-label {
+    padding: 1px 4px;
+    border: 1px solid light-dark(#b8aebb, #6b626e);
+    border-radius: 4px;
+    color: light-dark(var(--light-color-2), var(--dark-color-2));
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 .event-card-tickets {
     padding-block-start: 8px;
     border-top: 1px solid light-dark(#dcd5dd, #48434a);
