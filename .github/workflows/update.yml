@@ -40,11 +40,29 @@ jobs:
         if: ${{ !inputs.benchmark }}
         run: npm install
 
+      - name: Restore KOPIS detail cache
+        id: kopis-cache
+        if: ${{ !inputs.benchmark }}
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: scripts/.cache/kopis-details.json
+          key: kopis-details-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: kopis-details-v1-
+
       - name: Run update script
         if: ${{ !inputs.benchmark }}
         env:
           KOPIS_SERVICE_KEY: ${{ secrets.KOPIS_SERVICE_KEY }}
         run: cd scripts && node update.js
+
+      - name: Save KOPIS detail cache
+        if: ${{ !cancelled() && steps.kopis-cache.outputs.cache-primary-key != '' && hashFiles('scripts/.cache/kopis-details.json') != '' }}
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: scripts/.cache/kopis-details.json
+          key: ${{ steps.kopis-cache.outputs.cache-primary-key }}
 
       - name: Reuse English title translations
         id: titles

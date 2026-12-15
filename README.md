@@ -12,6 +12,8 @@ undr.live supplies English titles alongside the Korean listings. Its events matc
 
 The map reads one flyer path per KOPIS performance from public/kopis-posters.json when a KOPIS popup opens. It loads the original image from KOPIS when the flyer is expanded. Venue popups use map links based on the address or pin when KOPIS supplies no equivalent.
 
+The updater refreshes the KOPIS performance list on every run. It fetches details for new performances, for listings that have changed, and for IDs KOPIS reports as updated through its `afterdate` filter. When a detail request still fails after retrying, it can use saved details or previously published dates that are still within the current listing's run. Failed detail refreshes and unavailable change checks are retried on later runs. If KOPIS fails to return the full list or too many performances have no usable details, the updater leaves the published snapshot in place.
+
 ## English event titles
 
 The daily update reuses translations from `scripts/title-translations-v1.jsonl` before starting Ollama. If titles are missing, it restores the pinned CPU runtime and model from the Actions cache and processes the full queue. Each completed lookup is saved in the translation table. Unusable model output is recorded for that title and glossary so it can be skipped on later runs. The workflow commits the table alongside the refreshed snapshot.

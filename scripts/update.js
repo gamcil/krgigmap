@@ -21,6 +21,29 @@ const { matchEventsToArtists } = require('./artistmatcher.js');
 const fs = require('fs');
 const path = require('node:path');
 
+function previousKopisEvents() {
+    function load(name, fallback) {
+        const filename = path.resolve(__dirname, '../public', name + '.json');
+        return fs.existsSync(filename) ? JSON.parse(fs.readFileSync(filename, 'utf8')) : fallback;
+    }
+    const snapshot = load('data', { geo: { features: [] }, artists: [] });
+    const posters = load('kopis-posters', {});
+    const events = new Map();
+    for (const listing of [
+        ...snapshot.geo.features.flatMap(feature => feature.properties.events),
+        ...load('unmatched', []).slice(1)
+    ]) {
+        if (listing.source !== 'kopis') continue;
+        const { additionalSources, undrId, unmatchedReason, ...event } = listing;
+        event.artists = (event.artists || []).map(artist =>
+            typeof artist === 'number' ? snapshot.artists[artist]?.name : artist).filter(Boolean);
+        event.imgSrc = posters[event.kopisId];
+        if (!events.has(event.kopisId)) events.set(event.kopisId, []);
+        events.get(event.kopisId).push(event);
+    }
+    return events;
+}
+
 async function buildEventData(events, updateDate) {
     const { geojson, areaEvents, unmatched, duplicateCount } = await matchEventsToVenues(events);
     const artistEvents = [...geojson.features.flatMap(feature => feature.properties.events), ...areaEvents, ...unmatched]
@@ -75,7 +98,10 @@ async function main() {
     }
     const undrEvents = await fetchUndrEvents(startDateStr, endDateStr);
     // Validate KOPIS before fetching Showdee.
-    const kopisEvents = kopisKey ? await fetchKopisEvents(startDateStr, endDateStr, kopisKey) : [];
+    const kopisEvents = kopisKey ? await fetchKopisEvents(startDateStr, endDateStr, kopisKey, {
+        cacheFile: path.join(__dirname, '.cache', 'kopis-details.json'),
+        previousEvents: previousKopisEvents()
+    }) : [];
     const showdeeSnapshot = process.env.SHOWDEE_SNAPSHOT ||
         path.join(__dirname, '.cache', 'showdee-' + startDateStr + '.json');
     const showdeeEvents = await loadShowdeeEvents(showdeeSnapshot);

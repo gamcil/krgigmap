@@ -97,6 +97,60 @@ test('the fetcher reads each music genre and retries only the failed detail requ
     assert.deepEqual(event.showingTimes, ['19:00']);
 });
 
+test('KOPIS refreshes details when the change feed reports an edit and retains failed refreshes for later', async t => {
+    const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'gigmap-kopis-test-'));
+    t.after(() => fs.rm(directory, { recursive: true, force: true }));
+    const cacheFile = path.join(directory, 'details.json');
+    const requests = [];
+    const changeChecks = [];
+    let cancelled = false;
+    let changed = false;
+    let unavailable = false;
+    let time = '19:00';
+    t.mock.method(globalThis, 'fetch', async url => {
+        const id = url.pathname.split('/').at(-1);
+        if (id === 'pblprfr') {
+            const afterDate = url.searchParams.get('afterdate');
+            if (afterDate) changeChecks.push(afterDate);
+            const ids = afterDate ? (changed ? ['PF1'] : []) : ['PF1', 'PF2'];
+            return new Response('<dbs>' + ids.map(id =>
+                `<db><mt20id>${id}</mt20id><prfnm>Fixture</prfnm><prfpdfrom>2027.01.09</prfpdfrom><prfpdto>2027.01.20</prfpdto><prfstate>${cancelled && id === 'PF2' ? '공연취소' : '공연예정'}</prfstate></db>`
+            ).join('') + '</dbs>');
+        }
+        requests.push(id);
+        if (unavailable || id === 'PF2') return new Response('', { status: 400 });
+        return new Response(`<dbs><db><mt20id>${id}</mt20id><dtguidance>매일(${time})</dtguidance></db></dbs>`);
+    });
+    const end = '2027-01-20';
+    const previousEvents = new Map([['PF2', [
+        { source: 'kopis', kopisId: 'PF2', date, showingTimes: ['21:00'] },
+        { source: 'kopis', kopisId: 'PF2', date: '2027-01-21', showingTimes: ['21:00'] }
+    ]]]);
+    const initial = await fetchKopisEvents(date, end, 'test-key', { cacheFile, previousEvents });
+    assert.deepEqual(initial.filter(event => event.kopisId === 'PF2').map(event => event.date), [date]);
+    assert.deepEqual(requests.splice(0), ['PF1', 'PF2', 'PF2', 'PF2']);
+    cancelled = true;
+    const cached = await fetchKopisEvents('2027-01-18', end, 'test-key', { cacheFile, previousEvents });
+    assert.deepEqual(requests, []);
+    assert.deepEqual(changeChecks.splice(0), Array(3).fill('20270108'));
+    assert.deepEqual(cached.map(event => [event.kopisId, event.date]), [
+        ['PF1', '2027-01-18'], ['PF1', '2027-01-19'], ['PF1', '2027-01-20']
+    ]);
+    changed = true;
+    unavailable = true;
+    const fallback = await fetchKopisEvents('2027-01-19', end, 'test-key', { cacheFile, previousEvents });
+    assert.deepEqual(requests.splice(0), ['PF1', 'PF1', 'PF1']);
+    assert.deepEqual(fallback.map(event => event.showingTimes), [['19:00'], ['19:00']]);
+    assert.equal(JSON.parse(await fs.readFile(cacheFile, 'utf8')).details.PF1.needsRefresh, true);
+    changed = false;
+    unavailable = false;
+    time = '20:00';
+    const recovered = await fetchKopisEvents(end, end, 'test-key', { cacheFile, previousEvents });
+    assert.deepEqual(requests, ['PF1']);
+    assert.deepEqual(recovered.map(event => event.showingTimes), [['20:00']]);
+    assert.equal(JSON.parse(await fs.readFile(cacheFile, 'utf8')).details.PF1.needsRefresh, undefined);
+});
+
 test('KOPIS wins duplicate listings while Hall 9 and Hall 10 keep their identities on the shared pin', async () => {
     const kopis = {
         date, source: 'kopis', title: '쏜애플 콘서트 디오라마', kopisFacilityId: 'FC001910', kopisStageId: 'FC001910-04',

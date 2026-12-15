@@ -1,3 +1,5 @@
+const fs = require('node:fs/promises');
+const path = require('node:path');
 const { XMLParser, XMLValidator } = require('fast-xml-parser');
 
 const BASE_URL = 'https://kopis.or.kr/openApi/restful/';
@@ -16,6 +18,8 @@ function addDays(date, days) {
     return result.toISOString().slice(0, 10);
 }
 
+class KopisUnavailable extends Error {}
+
 async function fetchKopisXml(url, label) {
     let failure;
     for (const delay of [0, 1000, 3000]) {
@@ -29,14 +33,15 @@ async function fetchKopisXml(url, label) {
             });
             if (response.ok) return await response.text();
         } catch {
-            failure = new Error('KOPIS request failed for ' + label);
+            failure = new KopisUnavailable('KOPIS request failed for ' + label);
             continue;
         }
         await response.body?.cancel().catch(() => {});
         const { status } = response;
-        failure = new Error('KOPIS HTTP ' + status + ' for ' + label);
+        const message = 'KOPIS HTTP ' + status + ' for ' + label;
         // KOPIS has returned intermittent HTTP 400s for requests that succeed on retry.
-        if (![400, 408, 429].includes(status) && status < 500) throw failure;
+        if (![400, 408, 429].includes(status) && status < 500) throw new Error(message);
+        failure = new KopisUnavailable(message);
     }
     throw failure;
 }
@@ -44,9 +49,10 @@ async function fetchKopisXml(url, label) {
 async function requestKopis(endpoint, key, parameters = {}) {
     const url = new URL(endpoint, BASE_URL);
     url.search = new URLSearchParams({ service: key, ...parameters });
-    const label = parameters.stdate
+    let label = parameters.stdate
         ? `${endpoint} (${parameters.shcate}, ${parameters.stdate}–${parameters.eddate}, page ${parameters.cpage})`
         : endpoint;
+    if (parameters.afterdate) label += ' afterdate=' + parameters.afterdate;
     const xml = await fetchKopisXml(url, label);
     if (XMLValidator.validate(xml) !== true || /<!DOCTYPE/i.test(xml)) {
         throw new Error('Invalid KOPIS XML for ' + label);
@@ -61,7 +67,7 @@ async function requestKopis(endpoint, key, parameters = {}) {
     return rows;
 }
 
-async function listPerformances(start, end, key, genreCode = 'CCCD') {
+async function listPerformances(start, end, key, genreCode = 'CCCD', afterDate) {
     const performances = new Map();
     for (let first = start; first <= end; first = addDays(first, 31)) {
         const last = [addDays(first, 30), end].sort()[0];
@@ -72,7 +78,8 @@ async function listPerformances(start, end, key, genreCode = 'CCCD') {
                 eddate: last.replaceAll('-', ''),
                 shcate: genreCode,
                 cpage: page,
-                rows: PAGE_SIZE
+                rows: PAGE_SIZE,
+                ...(afterDate && { afterdate: afterDate.replaceAll('-', '') })
             });
             const ids = rows.map(row => row.mt20id);
             const signature = JSON.stringify(ids);
@@ -166,7 +173,26 @@ function kopisPosterPath(value) {
     }
 }
 
-async function fetchKopisEvents(start, end, key) {
+async function readDetailCache(filename) {
+    if (filename) {
+        try {
+            const stored = JSON.parse(await fs.readFile(filename, 'utf8'));
+            return { scanDate: stored?.scanDate, details: new Map(Object.entries(stored?.details || {})) };
+        } catch (error) {
+            if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
+        }
+    }
+    return { details: new Map() };
+}
+
+function listingSignature(listing) {
+    return JSON.stringify([
+        listing.prfnm, listing.fcltynm, listing.prfpdfrom, listing.prfpdto,
+        listing.genrenm, listing.prfstate, listing.poster, listing.updatedate
+    ]);
+}
+
+async function fetchKopisEvents(start, end, key, { cacheFile, previousEvents = new Map() } = {}) {
     const byId = new Map();
     for (const genreCode of Object.keys(musicGenres)) {
         for (const listing of await listPerformances(start, end, key, genreCode)) {
@@ -175,17 +201,92 @@ async function fetchKopisEvents(start, end, key) {
         }
     }
     const listings = [...byId.values()];
-    const events = [];
-    for (let offset = 0; offset < listings.length; offset += 4) {
-        const batch = await Promise.all(listings.slice(offset, offset + 4).map(async ({ listing, genreCode }) => {
-            const [detail] = await requestKopis('pblprfr/' + listing.mt20id, key);
-            if (!detail || detail.mt20id !== listing.mt20id) {
-                throw new Error('Missing KOPIS detail for ' + listing.mt20id);
+    const { scanDate, details: cache } = await readDetailCache(cacheFile);
+    for (const id of cache.keys()) if (!byId.has(id)) cache.delete(id);
+    let scannedOn = start;
+    if (cache.size && scanDate) {
+        // Overlap the last scan day because KOPIS only accepts a date, without a time.
+        try {
+            for (const genreCode of Object.keys(musicGenres)) {
+                const changed = await listPerformances(start, end, key, genreCode, addDays(scanDate, -1));
+                for (const { mt20id } of changed) {
+                    const saved = cache.get(mt20id);
+                    if (saved) saved.needsRefresh = true;
+                }
             }
-            return normalizePerformance(listing, detail, start, end, genreCode);
-        }));
-        events.push(...batch.flat());
-        if (offset + 4 < listings.length) await new Promise(resolve => setTimeout(resolve, 560));
+        } catch (error) {
+            if (!(error instanceof KopisUnavailable)) throw error;
+            console.warn(error.message + '. Will check for changes from the same date next run.');
+            scannedOn = scanDate;
+        }
+    }
+    const events = [];
+    const missing = [];
+    let requestCount = 0;
+
+    async function loadDetails({ listing, genreCode }) {
+        const id = listing.mt20id;
+        const signature = listingSignature(listing);
+        const saved = cache.get(id);
+        const unchanged = saved?.signature === signature && saved.detail?.mt20id === id;
+        const normalize = detail => normalizePerformance(listing, detail, start, end, genreCode);
+        if (unchanged && !saved.needsRefresh) return normalize(saved.detail);
+
+        let detail;
+        try {
+            requestCount++;
+            [detail] = await requestKopis('pblprfr/' + id, key);
+        } catch (error) {
+            if (!(error instanceof KopisUnavailable)) throw error;
+            if (unchanged) {
+                console.warn(error.message + '. Using cached detail.');
+                return normalize(saved.detail);
+            }
+            const first = listing.prfpdfrom?.replaceAll('.', '-');
+            const last = listing.prfpdto?.replaceAll('.', '-');
+            const previous = (previousEvents.get(id) || [])
+                .filter(event => event.date >= start && event.date <= end && event.date >= first && event.date <= last);
+            if (previous.length) {
+                console.warn(error.message + '. Keeping previously published dates within the current listing range.');
+                return previous.map(event => ({ ...event, genre: musicGenres[genreCode].key }));
+            }
+            missing.push(id);
+            console.warn(error.message + '. No saved detail for this performance.');
+            return [];
+        }
+        if (detail?.mt20id !== id) throw new Error('Missing KOPIS detail for ' + id);
+        const result = normalize(detail);
+        cache.set(id, { signature, detail });
+        return result;
+    }
+
+    try {
+        for (let offset = 0; offset < listings.length; offset += 4) {
+            const requestsBeforeBatch = requestCount;
+            // Wait for all requests to settle so successful responses can be saved even if another fails.
+            const batch = await Promise.allSettled(listings.slice(offset, offset + 4).map(loadDetails));
+            for (const result of batch) {
+                if (result.status === 'rejected') throw result.reason;
+                events.push(...result.value);
+            }
+            if (missing.length > Math.max(1, Math.floor(listings.length * 0.02))) {
+                throw new Error('KOPIS details unavailable for too many performances: ' + missing.join(', '));
+            }
+            if (requestCount > requestsBeforeBatch && offset + 4 < listings.length) {
+                await new Promise(resolve => setTimeout(resolve, 560));
+            }
+        }
+        if (missing.length && !events.length) throw new Error('KOPIS returned no usable performances');
+    } finally {
+        if (cacheFile && cache.size) {
+            await fs.mkdir(path.dirname(cacheFile), { recursive: true });
+            const temporary = cacheFile + '.' + process.pid + '.tmp';
+            await fs.writeFile(temporary, JSON.stringify({ scanDate: scannedOn, details: Object.fromEntries(cache) }));
+            await fs.rename(temporary, cacheFile);
+        }
+    }
+    if (cacheFile) {
+        console.log(`KOPIS details: requested ${requestCount}/${listings.length} performances. Unavailable without fallback: ${missing.length}.`);
     }
     return events;
 }
