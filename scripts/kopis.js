@@ -1,21 +1,41 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { XMLParser, XMLValidator } = require('fast-xml-parser');
+const Holidays = require('date-holidays');
 
 const BASE_URL = 'https://kopis.or.kr/openApi/restful/';
 const PAGE_SIZE = 100;
 const parser = new XMLParser({ parseTagValue: false });
 const weekdays = '일월화수목금토';
-const musicGenres = {
+const genres = {
     CCCD: { key: 'gigs', name: '대중음악' },
     CCCA: { key: 'classical', name: '서양음악(클래식)' },
-    CCCC: { key: 'gugak', name: '한국음악(국악)' }
+    CCCC: { key: 'gugak', name: '한국음악(국악)' },
+    AAAA: { key: 'play', name: '연극' },
+    GGGA: { key: 'musical', name: '뮤지컬' }
 };
+const koreanHolidays = new Holidays('KR');
+const holidaysByYear = new Map();
 
 function addDays(date, days) {
     const result = new Date(date + 'T00:00:00Z');
     result.setUTCDate(result.getUTCDate() + days);
     return result.toISOString().slice(0, 10);
+}
+
+function isPublicHoliday(date) {
+    const year = Number(date.slice(0, 4));
+    if (!holidaysByYear.has(year)) {
+        const days = new Set();
+        for (const holiday of koreanHolidays.getHolidays(year - 1).concat(koreanHolidays.getHolidays(year))) {
+            if (holiday.type !== 'public') continue;
+            const first = holiday.date.slice(0, 10);
+            const duration = Math.round((holiday.end - holiday.start) / 86400000);
+            for (let offset = 0; offset < duration; offset++) days.add(addDays(first, offset));
+        }
+        holidaysByYear.set(year, days);
+    }
+    return holidaysByYear.get(year).has(date);
 }
 
 class KopisUnavailable extends Error {}
@@ -99,7 +119,11 @@ async function listPerformances(start, end, key, genreCode = 'CCCD', afterDate) 
 
 function showings(first, last, guidance) {
     const times = text => [...new Set(text.match(/\b(?:[01]\d|2[0-3]):[0-5]\d\b/g) || [])];
-    if (first === last) return [{ date: first, times: times(guidance) }];
+    const holiday = guidance.match(/(?:HOL|공휴일)\s*\(([^)]*)\)/);
+    const holidayTimes = holiday && times(holiday[1]);
+    if (first === last) {
+        return [{ date: first, times: holidayTimes && isPublicHoliday(first) ? holidayTimes : times(guidance) }];
+    }
     const weekly = new Map();
     for (const match of guidance.matchAll(/([일월화수목금토])요일(?:\s*[~∼–-]\s*([일월화수목금토])요일)?\s*\(([^)]*)\)/g)) {
         const start = weekdays.indexOf(match[1]);
@@ -110,27 +134,22 @@ function showings(first, last, guidance) {
         }
     }
     const daily = guidance.match(/매일\s*\(([^)]*)\)/);
-    const holiday = guidance.match(/(?:HOL|공휴일)\s*\(([^)]*)\)/);
     const dates = [];
-    const unscheduled = [];
     for (let date = first; date <= last; date = addDays(date, 1)) {
         const weekDay = new Date(date + 'T00:00:00Z').getUTCDay();
-        const dayTimes = daily ? times(daily[1]) : weekly.get(weekDay);
+        const regularTimes = daily ? times(daily[1]) : weekly.get(weekDay);
+        const dayTimes = holidayTimes && isPublicHoliday(date) ? holidayTimes : regularTimes;
         if (dayTimes) dates.push({ date, times: dayTimes });
-        else unscheduled.push(date);
-    }
-    if (holiday && weekly.size && unscheduled.length === 1) {
-        dates.push({ date: unscheduled[0], times: times(holiday[1]) });
     }
     if (!dates.length) return [{ date: first, times: [] }];
-    return dates.sort((left, right) => left.date.localeCompare(right.date));
+    return dates;
 }
 
 function normalizePerformance(listing, detail, start, end, genreCode = 'CCCD') {
     if (/취소|공연완료/.test(detail.prfstate || listing.prfstate || '')) return [];
     const performance = { ...listing, ...detail };
-    const genre = Object.values(musicGenres).find(({ name }) => name === performance.genrenm?.trim())?.key
-        ?? musicGenres[genreCode].key;
+    const genre = Object.values(genres).find(({ name }) => name === performance.genrenm?.trim())?.key
+        ?? genres[genreCode].key;
     const first = performance.prfpdfrom?.replaceAll('.', '-');
     const last = performance.prfpdto?.replaceAll('.', '-');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(first) || !/^\d{4}-\d{2}-\d{2}$/.test(last) || first > last) {
@@ -192,9 +211,12 @@ function listingSignature(listing) {
     ]);
 }
 
-async function fetchKopisEvents(start, end, key, { cacheFile, previousEvents = new Map() } = {}) {
+async function fetchKopisEvents(start, end, key, {
+    cacheFile, previousEvents = new Map(), genreCodes = Object.keys(genres)
+} = {}) {
     const byId = new Map();
-    for (const genreCode of Object.keys(musicGenres)) {
+    for (const genreCode of genreCodes) {
+        if (!Object.hasOwn(genres, genreCode)) throw new Error('Unsupported KOPIS genre: ' + genreCode);
         for (const listing of await listPerformances(start, end, key, genreCode)) {
             if (/취소|공연완료/.test(listing.prfstate || '') || byId.has(listing.mt20id)) continue;
             byId.set(listing.mt20id, { listing, genreCode });
@@ -207,7 +229,7 @@ async function fetchKopisEvents(start, end, key, { cacheFile, previousEvents = n
     if (cache.size && scanDate) {
         // Overlap the last scan day because KOPIS only accepts a date, without a time.
         try {
-            for (const genreCode of Object.keys(musicGenres)) {
+            for (const genreCode of genreCodes) {
                 const changed = await listPerformances(start, end, key, genreCode, addDays(scanDate, -1));
                 for (const { mt20id } of changed) {
                     const saved = cache.get(mt20id);
@@ -248,7 +270,7 @@ async function fetchKopisEvents(start, end, key, { cacheFile, previousEvents = n
                 .filter(event => event.date >= start && event.date <= end && event.date >= first && event.date <= last);
             if (previous.length) {
                 console.warn(error.message + '. Keeping previously published dates within the current listing range.');
-                return previous.map(event => ({ ...event, genre: musicGenres[genreCode].key }));
+                return previous.map(event => ({ ...event, genre: genres[genreCode].key }));
             }
             missing.push(id);
             console.warn(error.message + '. No saved detail for this performance.');
