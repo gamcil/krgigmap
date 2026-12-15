@@ -173,6 +173,27 @@ test('KOPIS wins duplicate listings while Hall 9 and Hall 10 keep their identiti
     ]);
 });
 
+test('similar titles with the same artist and showtime consolidate across KOPIS and Showdee', async () => {
+    const kopis = {
+        source: 'kopis', date, kopisFacilityId: 'FC002949', kopisStageId: 'FC002949-01',
+        title: '키라라 단독 콘서트: 고마워 죽겠네', showingTimes: ['20:00'], artists: ['키라라']
+    };
+    const showdee = {
+        source: 'showdee', date, location: '무신사 개러지',
+        title: '키라라 단독 콘서트 고마워 죽겠내', startTime: date + 'T20:00:00+09:00', artists: ['키라라']
+    };
+    const { geojson, duplicateCount } = await matchEventsToVenues([
+        kopis, showdee, { ...showdee, startTime: undefined }, { ...showdee, artists: ['다른 가수'] }
+    ]);
+    assert.equal(duplicateCount, 1);
+    const listings = geojson.features.flatMap(feature => feature.properties.events);
+    assert.deepEqual(listings.map(event => [event.source, event.artists, event.startTime]), [
+        ['kopis', ['키라라'], undefined],
+        ['showdee', ['키라라'], undefined],
+        ['showdee', ['다른 가수'], date + 'T20:00:00+09:00']
+    ]);
+});
+
 test('a verified Showdee event ID selects its hall while a shared venue name stays ambiguous', async () => {
     const common = { source: 'showdee', date: '2026-12-13', location: 'JS 아트홀' };
     const result = await matchEventsToVenues([

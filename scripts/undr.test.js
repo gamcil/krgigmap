@@ -106,6 +106,39 @@ test('undr merges matches by title or ticket while shared announcements and dist
     assert.equal(anotherSet.undrId, 'another-set');
 });
 
+test('undr and KOPIS match similar titles when the date, set time and credited act agree', async () => {
+    const event = {
+        source: 'kopis', kopisFacilityId: 'FC002088', kopisStageId: 'FC002088-01',
+        title: '문래재즈IN 성탄특집 신소이 크리스마스 콘서트',
+        artists: ['신소이', '한현우'], ticketUrls: [ticket]
+    };
+    const set = {
+        source: 'undr', undrVenueId: 'ven_2eaeb123-58e7-4f8a-8d9f-a5c99bbe5ce0', undrLocationId: 'main',
+        title: '신소이 크리스마스 콘썰트', eventUrl: announcement
+    };
+    const dates = [['2026-12-24', '19:30'], ['2026-12-25', '17:00']];
+    const { geojson, duplicateCount } = await matchEventsToVenues([
+        ...dates.flatMap(([date, time]) => [
+            { ...event, date, showingTimes: [time] },
+            { ...set, date, undrId: date, showingTimes: [time] }
+        ]),
+        { ...set, date: dates[1][0], undrId: 'late-set', showingTimes: ['21:00'] },
+        { ...event, date: dates[1][0], title: '문래재즈IN: 크리스마스 콘서트', showingTimes: ['15:00'] },
+        { ...set, date: dates[1][0], title: '크리스마스 콘서트', undrId: 'generic-title', showingTimes: ['15:00'] },
+        { ...event, date: dates[1][0], title: '신소이 크리스마스 콘서트 1부', showingTimes: ['14:00'] },
+        { ...set, date: dates[1][0], title: '신소이 크리스마스 콘서트 2부', artists: ['신소이'], undrId: 'numbered-set', showingTimes: ['14:00'] },
+        { ...event, date: dates[1][0], showingTimes: ['16:00'] },
+        { ...set, date: dates[1][0], artists: ['다른 가수'], undrId: 'different-artist', showingTimes: ['16:00'] }
+    ]);
+    assert.equal(duplicateCount, 2);
+    const listings = geojson.features.flatMap(pin => pin.properties.events);
+    const merged = listings.filter(row => row.source === 'kopis' && row.genre === 'jazz');
+    assert.deepEqual(merged.map(row => [row.date, row.showingTimes[0]]), dates);
+    assert.deepEqual(merged[1].additionalSources, [{ source: 'undr', url: announcement }]);
+    assert.deepEqual(listings.filter(row => row.source === 'undr').map(row => row.undrId),
+        ['late-set', 'generic-title', 'numbered-set', 'different-artist']);
+});
+
 test('undr uses a unique branch booking page and keeps other branchless shows visible without pins', async t => {
     const listing = {
         venue_id: entry55, venue_location_id: 'main', datetime: '2026-12-19T10:00:00Z',

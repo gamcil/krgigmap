@@ -50,6 +50,7 @@ function comparable(event) {
         ? localTime(event.startTime) : undefined;
     return {
         title: titleKey(event),
+        englishTitle: event.title_en ? titleKey({ ...event, title: event.title_en }) : '',
         times: event.showingTimes?.length ? event.showingTimes : [time].filter(Boolean),
         artists: [...new Set((event.artists || []).filter(name => typeof name === 'string').map(normalized).filter(Boolean))].sort(),
         tickets: [event.eventUrl, ...(event.ticketUrls || [])].map(ticketKey).filter(Boolean)
@@ -85,6 +86,45 @@ function sameUndrListing(record, candidate) {
     return !leftTickets.length || !rightTickets.length || overlaps(leftTickets, rightTickets);
 }
 
+function similarTitle(left, right) {
+    if (Math.min(left.length, right.length) < 8) return false;
+    if (String(left.match(/\d+/g)) !== String(right.match(/\d+/g))) return false;
+    const maxEdits = Math.floor(Math.max(left.length, right.length) / 5);
+    if (Math.abs(left.length - right.length) > maxEdits) return false;
+
+    let distances = Array.from({ length: right.length + 1 }, (_, index) => index);
+    for (let i = 0; i < left.length; i++) {
+        const next = [i + 1];
+        for (let j = 0; j < right.length; j++) {
+            next.push(Math.min(next[j] + 1, distances[j + 1] + 1, distances[j] + Number(left[i] !== right[j])));
+        }
+        distances = next;
+    }
+    return distances[right.length] <= maxEdits;
+}
+
+function similarBilling(left, right) {
+    const sharedArtists = left.artists.filter(artist => right.artists.includes(artist));
+    if (left.artists.length && right.artists.length && !sharedArtists.length) return false;
+    const artists = sharedArtists.length ? sharedArtists : [...left.artists, ...right.artists];
+    if (!artists.length) return false;
+
+    for (const leftTitle of [left.title, left.englishTitle].filter(Boolean)) {
+        for (const rightTitle of [right.title, right.englishTitle].filter(Boolean)) {
+            if (sharedArtists.length && similarTitle(leftTitle, rightTitle)) return true;
+            // A credited artist named in both titles can identify the act and anchor a prefixed title.
+            if (artists.some(artist => {
+                if (artist.length < 2) return false;
+                const leftStart = leftTitle.indexOf(artist);
+                const rightStart = rightTitle.indexOf(artist);
+                return leftStart >= 0 && rightStart >= 0 && (leftStart === 0 || rightStart === 0) &&
+                    similarTitle(leftTitle.slice(leftStart), rightTitle.slice(rightStart));
+            })) return true;
+        }
+    }
+    return false;
+}
+
 function samePerformance(record, candidate) {
     const left = record.comparable;
     const right = candidate.comparable;
@@ -101,8 +141,8 @@ function samePerformance(record, candidate) {
         : overlaps(left.tickets, right.tickets);
     if (sharedTicket && (sameVenue || record.venueIndex === undefined)) return true;
     if (!sameVenue || (left.times.length && right.times.length && !timeAgrees)) return false;
-    const englishTitle = undr ? titleKey({ ...record.event, title: record.event.title_en }) : '';
-    if (right.title.length >= 4 && (left.title === right.title || englishTitle === right.title)) return true;
+    if (right.title.length >= 4 && (left.title === right.title || (undr && left.englishTitle === right.title))) return true;
+    if (timeAgrees && similarBilling(left, right)) return true;
     return timeAgrees && left.artists.length > 0 && left.artists.length === right.artists.length &&
         left.artists.every((artist, index) => artist === right.artists[index]) &&
         (left.artists.length > 1 || (!undr && (!left.title || !right.title)));
