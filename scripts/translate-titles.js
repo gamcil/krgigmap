@@ -3,9 +3,8 @@ const path = require('node:path');
 
 const model = process.env.TITLE_TRANSLATION_MODEL || 'hf.co/tencent/Hy-MT3-1.8B-GGUF:Q4_K_M';
 const cacheFile = process.env.TITLE_TRANSLATION_TABLE || path.join(__dirname, 'title-translations-v1.jsonl');
-const budgetMs = Number(process.env.TITLE_TRANSLATION_BUDGET_MS || Infinity);
 
-async function translateTitle(title, glossary, timeoutMs) {
+async function translateTitle(title, glossary) {
     const terms = glossary.map(([ko, en]) => ko + ' translates to ' + en).join('\n');
     const instruction = 'Translate this Korean event title into English. Keep existing English text, artist names, dates, and places. Return only the title.';
     const text = [terms && 'Reference the following translations:\n' + terms, instruction, title]
@@ -22,7 +21,7 @@ async function translateTitle(title, glossary, timeoutMs) {
                 stop: ['<｜hy_place▁holder▁no▁2｜>', '<｜hy_place▁holder▁no▁8｜>', '<｜hy_User｜>']
             }
         }),
-        signal: AbortSignal.timeout(timeoutMs)
+        signal: AbortSignal.timeout(45_000)
     });
     const result = await response.json();
     if (!response.ok || result.error) throw new Error(result.error || 'Ollama returned HTTP ' + response.status);
@@ -84,13 +83,11 @@ async function main(filename, cacheOnly) {
     const started = performance.now();
     if (!cacheOnly) {
         for (const { title, group, glossary, key } of pending) {
-            const remaining = Math.floor(budgetMs - (performance.now() - started));
-            if (remaining <= 0) break;
             let result;
             try {
-                result = await translateTitle(title, glossary, Math.min(45_000, remaining));
+                result = await translateTitle(title, glossary);
             } catch (error) {
-                if (performance.now() - started < budgetMs) failure = error;
+                failure = error;
                 break;
             }
             const { translation, loadMs } = result;

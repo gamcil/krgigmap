@@ -119,9 +119,6 @@ jobs:
         id: translate
         if: steps.model-cache.outputs.cache-hit == 'true' || steps.model-install.outcome == 'success'
         continue-on-error: true
-        timeout-minutes: 6
-        env:
-          TITLE_TRANSLATION_BUDGET_MS: '240000'
         shell: bash
         run: |
           "$RUNNER_TEMP/gigmap-ollama/bin/ollama" serve &

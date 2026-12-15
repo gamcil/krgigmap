@@ -14,7 +14,7 @@ The map reads one flyer path per KOPIS performance from public/kopis-posters.jso
 
 ## English event titles
 
-The daily update reuses translations from `scripts/title-translations-v1.jsonl` before starting Ollama. If titles are missing, it restores the pinned CPU runtime and model from the Actions cache and translates the new titles with an initial four-minute inference budget. Each completed lookup is saved in the translation table. Unusable model output is recorded for that title and glossary so it can be skipped on later runs. The workflow commits the table alongside the refreshed snapshot.
+The daily update reuses translations from `scripts/title-translations-v1.jsonl` before starting Ollama. If titles are missing, it restores the pinned CPU runtime and model from the Actions cache and processes the full queue. Each completed lookup is saved in the translation table. Unusable model output is recorded for that title and glossary so it can be skipped on later runs. The workflow commits the table alongside the refreshed snapshot.
 
 Run **Daily update** manually with **Benchmark 30 title translations without publishing** enabled to time the pipeline on the GitHub runner using a sample of titles from the current snapshot. The benchmark leaves the committed translations and event data alone.
 
