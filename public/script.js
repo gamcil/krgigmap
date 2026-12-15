@@ -1075,7 +1075,7 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
             const info = document.createElement('span');
             info.className = 'event-sheet-row-info';
             info.append(title);
-            const translation = venue && eventTitleTranslation(event, summary.title, 'span');
+            const translation = eventTitleTranslation(event, summary.title, 'span');
             if (translation) info.append(translation);
             info.append(meta);
             button.append(info);
