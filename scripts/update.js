@@ -16,7 +16,7 @@ const { loadShowdeeEvents } = require('./showdee.js');
 const { fetchRAEvents } = require('./ra.js');
 const { fetchKopisEvents, kopisPosterPath } = require('./kopis.js');
 const { fetchUndrEvents } = require('./undr.js');
-const { fetchExhibitionSnapshot, buildExhibitionPreview, buildExhibitionMap } = require('./culture-portal.js');
+const { fetchCultureSnapshot, buildCulturePreview, buildCultureMap } = require('./culture-portal.js');
 const { matchEventsToVenues } = require('./venuematcher.js');
 const { matchEventsToArtists } = require('./artistmatcher.js');
 const fs = require('fs');
@@ -85,32 +85,39 @@ async function buildEventData(events, updateDate) {
     };
 }
 
-async function fetchExhibitions(start) {
+async function fetchCultureEvents(start, end) {
     const key = process.env.CULTURE_PORTAL_SERVICE_KEY?.trim();
-    if (!key) return;
-    const end = new Date(start + 'T00:00:00Z');
-    end.setUTCDate(end.getUTCDate() + 30);
-    try {
-        const snapshot = await fetchExhibitionSnapshot(start, end.toISOString().slice(0, 10), key, {
-            cacheFile: path.join(__dirname, '.cache', 'culture-portal-details.json'),
-            maxDetailAgeMs: 14 * 86400000
-        });
-        return buildExhibitionPreview(snapshot);
-    } catch (error) {
-        console.warn('Culture Portal update failed. Keeping the last exhibition snapshot. ' + error.message);
+    if (!key) return [];
+    const previews = [];
+    // Look back for events that started before today and are still running.
+    const listingStart = new Date(start + 'T00:00:00Z');
+    listingStart.setUTCDate(listingStart.getUTCDate() - 365);
+    for (const genre of ['exhibition', 'festival']) {
+        try {
+            const snapshot = await fetchCultureSnapshot(start, end, key, {
+                genre, listingStart: listingStart.toISOString().slice(0, 10),
+                cacheFile: path.join(__dirname, '.cache', 'culture-portal-details.json'),
+                maxDetailAgeMs: 14 * 86400000
+            });
+            previews.push([genre, buildCulturePreview(snapshot)]);
+        } catch (error) {
+            console.warn(`Culture Portal ${genre} update failed. Keeping the last snapshot. ${error.message}`);
+            if (error.code === '22') break;
+        }
     }
+    return previews;
 }
 
-function publishExhibitions(preview) {
-    if (!preview) return;
-    const file = path.join(__dirname, '../public/exhibitions.json');
+function publishCultureEvents(genre, preview) {
+    const file = path.join(__dirname, '../public', genre + 's.json');
     try {
-        fs.writeFileSync(file + '.tmp', JSON.stringify(buildExhibitionMap(preview), null, 2));
+        const snapshot = buildCultureMap(preview);
+        fs.writeFileSync(file + '.tmp', JSON.stringify(snapshot, null, 2));
         fs.renameSync(file + '.tmp', file);
-        console.log('Culture Portal: ' + (preview.counts.matched + preview.counts.proposed) +
-            ' exhibition listings mapped, ' + preview.counts.review + ' need venue review.');
+        const pinned = snapshot.features.reduce((total, pin) => total + pin.properties.events.length, 0);
+        console.log(`Culture Portal ${genre}s: ${pinned} pinned, ${snapshot.areaEvents?.length || 0} area listings, ${preview.counts.review} need venue review.`);
     } catch (error) {
-        console.warn('Culture Portal update failed. Keeping the last exhibition snapshot. ' + error.message);
+        console.warn(`Culture Portal ${genre} update failed. Keeping the last snapshot. ${error.message}`);
     }
 }
 
@@ -132,12 +139,12 @@ async function main() {
     } : undefined;
     const showdeeSnapshot = process.env.SHOWDEE_SNAPSHOT ||
         path.join(__dirname, '.cache', 'showdee-' + startDateStr + '.json');
-    const [kopisEvents, showdeeEvents, raEvents, undrEvents, exhibitionPreview] = await Promise.all([
+    const [kopisEvents, showdeeEvents, raEvents, undrEvents, culturePreviews] = await Promise.all([
         kopisKey ? fetchKopisEvents(startDateStr, endDateStr, kopisKey, kopisOptions) : [],
         loadShowdeeEvents(showdeeSnapshot),
         fetchRAEvents(startDateStr, endDateStr),
         fetchUndrEvents(startDateStr, endDateStr),
-        fetchExhibitions(startDateStr)
+        fetchCultureEvents(startDateStr, endDateStr)
     ]);
     const { data, unmatched, metadata, duplicateCount, kopisPosters, artistReview } = await buildEventData(
         [...kopisEvents, ...showdeeEvents, ...raEvents, ...undrEvents], startDateStr
@@ -149,7 +156,7 @@ async function main() {
     }
     fs.writeFileSync(path.resolve(__dirname, '../public/kopis-posters.json'), JSON.stringify(kopisPosters));
     fs.writeFileSync(path.resolve(__dirname, '../public/artist-review.json'), JSON.stringify(artistReview, null, 2));
-    publishExhibitions(exhibitionPreview);
+    for (const [genre, preview] of culturePreviews) publishCultureEvents(genre, preview);
 }
 
 if (require.main === module) {

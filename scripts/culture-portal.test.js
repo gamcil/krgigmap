@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { buildExhibitionMap, buildExhibitionPreview, fetchExhibitionSnapshot } = require('./culture-portal');
+const { buildCultureMap, buildCulturePreview, fetchCultureSnapshot } = require('./culture-portal');
 
 const start = '2026-12-15';
 const end = '2027-01-14';
@@ -24,7 +24,7 @@ test('exhibitions keep their full run and rental notices stay out of the preview
             url: 'https://example.org/exhibitions?id=4&amp;type=1'}),
         listed('5', {place: '다른 전시장', placeSeq: '56', placeAddr: '서울 전시장 주소', gpsY: '37.61'})
     ] };
-    const preview = buildExhibitionPreview(snapshot, [{name_ko: '박물관', lng: 127.01, lat: 37.51}]);
+    const preview = buildCulturePreview(snapshot, [{name_ko: '박물관', lng: 127.01, lat: 37.51}]);
     assert.deepEqual(preview.counts, {
         listed: 7, withDetails: 2, exhibitions: 5, excluded: 2, matched: 1, proposed: 1, review: 3
     });
@@ -38,7 +38,7 @@ test('exhibitions keep their full run and rental notices stay out of the preview
     assert.equal(proposed.venue.candidate.culturePlaceId, '55');
     assert.match(conflicting.venue.reason, /coordinates disagree/);
     assert.match(missingDetails.venue.reason, /needs a detail record/);
-    const map = buildExhibitionMap(preview);
+    const map = buildCultureMap(preview);
     assert.equal(map.features.length, 2);
     assert.deepEqual(map.features.map(pin => pin.properties.events.map(event => event.cultureId)), [['1'], ['4']]);
     assert.equal(map.features[0].properties.events[0].startDate, '2026-06-01');
@@ -47,12 +47,48 @@ test('exhibitions keep their full run and rental notices stay out of the preview
 test('conflicting coordinates for one Culture Portal venue ID require review', () => {
     const first = {...listing, seq: '1', placeSeq: '99', placeAddr: '서울 전시장 주소'};
     const second = {...first, seq: '2', gpsY: '37.61'};
-    const preview = buildExhibitionPreview({start, end, items: [first, second], details: [first, second]}, []);
+    const preview = buildCulturePreview({start, end, items: [first, second], details: [first, second]}, []);
     assert.equal(preview.counts.review, 2);
     assert.equal(preview.counts.proposed, 0);
 });
 
-test('the live preview paginates exhibitions and fetches details for non-rental listings', async t => {
+test('festival query publishes known sites, multi-site events and unpinned locations', async t => {
+    const rows = {
+        '1': '<place>청계광장 일대</place><placeAddr>서울 청계천로 1</placeAddr><gpsX>126.978</gpsX><gpsY>37.569</gpsY><eventTime>18:00–22:00</eventTime>',
+        '2': '<place>원도심 일원, 의림지 일원</place><placeAddr>제천시 동명로 77</placeAddr><gpsX>128.205</gpsX><gpsY>37.132</gpsY>',
+        '3': '<place>낙산해변 알바트로스 광장 일원</place><placeAddr>양양군 해맞이길 55</placeAddr>'
+    };
+    const item = id => `<item><seq>${id}</seq><title>겨울 축제</title><startDate>20261216</startDate><endDate>20261230</endDate>${rows[id]}</item>`;
+    t.mock.method(globalThis, 'fetch', async url => {
+        const id = url.searchParams.get('seq');
+        if (!id) {
+            assert.equal(url.searchParams.get('realmCode'), 'F000');
+            assert.equal(url.searchParams.get('serviceTp'), 'B');
+        }
+        const items = id ? item(id) : Object.keys(rows).map(item).join('');
+        return new Response(`<response><header><resultCode>00</resultCode></header><body><totalCount>3</totalCount><items>${items}</items></body></response>`);
+    });
+    const snapshot = await fetchCultureSnapshot(start, end, 'test-key', { genre: 'festival' });
+    const map = buildCultureMap(buildCulturePreview(snapshot, []));
+    assert.deepEqual(map.features.map(pin => pin.properties.events.map(event => event.cultureId)), [['1']]);
+    assert.equal(map.features[0].properties.events[0].schedule, '18:00–22:00');
+    assert.deepEqual(map.areaEvents.map(event => [event.cultureId, event.locationUnpinned]), [['2', undefined], ['3', true]]);
+    assert.ok(map.areaEvents.every(event => event.genre === 'festival' && event.endDate === '2026-12-30'));
+});
+
+test('festival area locations use a regional center and duplicate notices stay out', () => {
+    const registry = [{ name_ko: '제천예술의전당', address_ko: '충청북도 제천시 동명로 77', lng: 128.208, lat: 37.135 }];
+    const market = { ...listing, seq: '1', title: '겨울 마켓', area: '충북', place: '원도심 일원, 의림지 일원',
+        placeAddr: '충청북도 제천시 동명로 77', gpsX: '', gpsY: '' };
+    const items = [market, { ...market, seq: '2' }, { ...market, seq: '3', title: '[참가자 모집] 연주 콩쿠르' }];
+    const preview = buildCulturePreview({start, end, genre: 'festival', items, details: items}, registry);
+    const { areaEvents } = buildCultureMap(preview);
+    assert.equal(preview.counts.excluded, 2);
+    assert.deepEqual(areaEvents.map(({ cultureId, regionLabel, areaCenter }) => [cultureId, regionLabel, areaCenter]),
+        [['1', '충청북도 제천시', [128.208, 37.135]]]);
+});
+
+test('the wider listing query paginates and fetches details only for exhibitions in the publication window', async t => {
     const calls = [];
     t.mock.method(globalThis, 'fetch', async url => {
         assert.equal(url.searchParams.get('serviceKey'), 'test+key=');
@@ -60,19 +96,26 @@ test('the live preview paginates exhibitions and fetches details for non-rental 
         if (page) {
             calls.push(page);
             assert.equal(url.searchParams.get('realmCode'), 'D000');
-            assert.equal(url.searchParams.get('from'), '20261215');
+            assert.equal(url.searchParams.get('from'), '20251215');
+            assert.equal(url.searchParams.get('to'), '20270114');
         }
         const seq = url.searchParams.get('seq');
         if (seq) calls.push('detail:' + seq);
+        const ongoing = '<item><seq>101</seq><title>전시</title><startDate>20260101</startDate><endDate>20270201</endDate></item>';
+        const expired = '<item><seq>102</seq><title>종료된 전시</title><startDate>20260101</startDate><endDate>20261214</endDate></item>';
+        const future = '<item><seq>103</seq><title>예정된 전시</title><startDate>20270115</startDate><endDate>20270301</endDate></item>';
         const items = page === '1'
             ? Array.from({length: 100}, (_, index) => '<item><seq>' + (index + 1) + '</seq><title>대관 모집</title></item>').join('')
-            : '<item><seq>101</seq><title>전시</title></item>';
-        return new Response('<response><header><resultCode>00</resultCode></header><body><totalCount>101</totalCount>' +
+            : page === '2' ? ongoing + expired + future : ongoing;
+        return new Response('<response><header><resultCode>00</resultCode></header><body><totalCount>103</totalCount>' +
             '<items>' + items + '</items></body></response>');
     });
-    const snapshot = await fetchExhibitionSnapshot(start, end, 'test+key=');
-    assert.equal(snapshot.items.length, 101);
-    assert.equal(snapshot.details[0].seq, '101');
+    const snapshot = await fetchCultureSnapshot(start, end, 'test+key=', { listingStart: '2025-12-15' });
+    assert.equal(snapshot.items.length, 103);
+    assert.deepEqual(snapshot.details.map(detail => detail.seq), ['101']);
+    const preview = buildCulturePreview(snapshot, []);
+    assert.equal(preview.start, start);
+    assert.deepEqual(preview.exhibitions.map(({startDate, endDate}) => [startDate, endDate]), [['2026-01-01', '2027-02-01']]);
     assert.deepEqual(calls, ['1', '2', 'detail:101']);
 });
 
@@ -101,7 +144,7 @@ test('rate-limited requests retry and successful details survive an interrupted 
         return new Response(result(row(id)));
     });
 
-    const fetchPreview = () => fetchExhibitionSnapshot(start, end, 'test-key', { cacheFile });
+    const fetchPreview = () => fetchCultureSnapshot(start, end, 'test-key', { cacheFile });
     await assert.rejects(fetchPreview, /429 \(API code 22\)/);
     assert.deepEqual(calls.splice(0), ['list', '1', '1', '2']);
     assert.deepEqual(Object.keys(JSON.parse(await fs.readFile(cacheFile, 'utf8'))), ['1']);

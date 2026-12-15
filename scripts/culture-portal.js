@@ -16,7 +16,13 @@ const text = value => typeof value === 'string' ? decodeHTMLStrict(value).trim()
 const nameKey = name => text(name).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const isRentalNotice = title => /대관\s*모집/.test(title) && !/대관\s*모집\s*선정/.test(title);
 const isOrganizer = name => /(?:재단|협회|조직위원회|문화원)$/.test(name);
+const isFestivalArea = name => /전역|곳곳|일원.+일원|(?:등\s+|및\s+|,\s*).+(?:일원|일대)|\s외(?:\s*\d+\s*곳)?$|광장[-~].+교|차 없는 거리|(?:계곡|거리|해변|시가지)\s*일원/.test(name);
+const isFestivalNotice = title => /^\[(?:참가자|참여자)\s*모집\]|단체관람\s*할인\s*안내/.test(title);
 const matchingDistance = 125;
+const categories = {
+    exhibition: { realmCode: 'D000', serviceTp: 'A' },
+    festival: { realmCode: 'F000', serviceTp: 'B' }
+};
 
 function validDate(date) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
@@ -36,6 +42,32 @@ function coordinates(row) {
 
 function distance(a, b) {
     return 111195 * Math.hypot(a.lat - b.lat, (a.lng - b.lng) * Math.cos(a.lat * Math.PI / 180));
+}
+
+function provinceKey(value) {
+    return value?.replace(/^(충청|전라|경상)([남북])/, (_, name, direction) => name[0] + direction).slice(0, 2);
+}
+
+function festivalRegion(address, region, district) {
+    const [province, locality] = address.split(/\s+/);
+    if (province && locality && /[시군구]$/.test(locality) && (!region || provinceKey(province) === provinceKey(region))) {
+        return `${province} ${locality}`;
+    }
+    return [...new Set([region, district].filter(Boolean))].join(' ');
+}
+
+function festivalAreaCenter(venue, region, registry) {
+    const point = venue.candidate.coordinates;
+    if (point && !venue.reason) return [point.lng, point.lat];
+    const [province, locality] = region.split(' ');
+    if (!province) return;
+    const places = registry.filter(place => {
+        const [first, second] = text(place.address_ko || place.address).split(/\s+/);
+        return provinceKey(first) === provinceKey(province) && (!locality || second === locality) &&
+            Number.isFinite(place.lng) && Number.isFinite(place.lat);
+    });
+    if (!places.length) return;
+    return ['lng', 'lat'].map(key => places.map(place => place[key]).sort((a, b) => a - b)[Math.floor(places.length / 2)]);
 }
 
 function webUrl(value) {
@@ -66,7 +98,7 @@ async function requestCulturePortal(operation, params, key) {
         const reason = /^\d+$/.test(code) ? ' (API code ' + code + ')' : xml ? '' : ' without valid XML';
         const failure = 'Culture Portal ' + operation + ' returned HTTP ' + response.status + reason;
         const rateLimited = code === '23' || (response.status === 429 && code !== '22');
-        if (!rateLimited || attempt >= retryDelays.length) throw new Error(failure);
+        if (!rateLimited || attempt >= retryDelays.length) throw Object.assign(new Error(failure), { code });
         const retryAfter = response.headers.get('retry-after');
         const requestedDelay = /^\d+$/.test(retryAfter) ? 1000 * Number(retryAfter) : Date.parse(retryAfter) - Date.now();
         const delay = Math.max(retryDelays[attempt], requestedDelay || 0);
@@ -96,11 +128,11 @@ async function saveDetailCache(cacheFile, cache) {
     }
 }
 
-async function fetchExhibitionSnapshot(start, end, key, { cacheFile, maxDetailAgeMs = Infinity } = {}) {
-    let requested = false;
+async function fetchCultureSnapshot(start, end, key, {
+    cacheFile, maxDetailAgeMs = Infinity, listingStart = start, genre = 'exhibition'
+} = {}) {
     async function request(operation, params) {
-        if (requested) await pause(requestInterval);
-        requested = true;
+        await pause(requestInterval);
         return requestCulturePortal(operation, params, key);
     }
 
@@ -108,27 +140,34 @@ async function fetchExhibitionSnapshot(start, end, key, { cacheFile, maxDetailAg
     let total;
     for (let page = 1; ; page++) {
         const listing = await request('realm2', {
-            realmCode: 'D000', serviceTp: 'A', PageNo: page, numOfrows: pageSize,
-            from: start.replaceAll('-', ''), to: end.replaceAll('-', '')
+            ...categories[genre], PageNo: page, numOfrows: pageSize,
+            from: listingStart.replaceAll('-', ''), to: end.replaceAll('-', '')
         });
         const count = Number(listing.totalCount);
         const batch = asList(listing.items?.item);
         total ??= count;
         if (!/^\d+$/.test(listing.totalCount) || !Number.isSafeInteger(count) || count !== total ||
             batch.length !== Math.min(pageSize, total - (page - 1) * pageSize)) {
-            throw new Error('Culture Portal exhibition results changed at page ' + page);
+            throw new Error(`Culture Portal ${genre} results changed at page ${page}`);
         }
         for (const row of batch) {
-            if (!/^\d+$/.test(row.seq) || items.has(row.seq)) throw new Error('Invalid or repeated exhibition ID on page ' + page);
+            if (!/^\d+$/.test(row.seq) || items.has(row.seq)) throw new Error(`Invalid or repeated ${genre} ID on page ${page}`);
             items.set(row.seq, row);
         }
         if (items.size === total) break;
     }
-    const exhibitions = [...items.values()].filter(row => !isRentalNotice(text(row.title)));
+    const candidates = [...items.values()].filter(row => {
+        const title = text(row.title);
+        if (isRentalNotice(title) || (genre === 'festival' && isFestivalNotice(title))) return false;
+        const first = dateKey(row.startDate);
+        const last = dateKey(row.endDate);
+        return !(validDate(first) && first > end) && !(validDate(last) && last < start);
+    });
+    console.error(`Culture Portal: ${items.size} ${genre} listings from ${listingStart} to ${end}, ${candidates.length} candidates for ${start} onward.`);
     const cache = await readDetailCache(cacheFile);
     if (cacheFile) await fs.mkdir(path.dirname(cacheFile), { recursive: true });
     const details = [];
-    for (const listing of exhibitions) {
+    for (const listing of candidates) {
         const { seq } = listing;
         const signature = JSON.stringify(listing);
         let entry = cache[seq];
@@ -141,14 +180,14 @@ async function fetchExhibitionSnapshot(start, end, key, { cacheFile, maxDetailAg
             if (cacheFile) await saveDetailCache(cacheFile, cache);
         }
         details.push(entry.detail);
-        if (cacheFile && (details.length % 20 === 0 || details.length === exhibitions.length)) {
-            console.error('Culture Portal details: ' + details.length + '/' + exhibitions.length);
+        if (cacheFile && (details.length % 20 === 0 || details.length === candidates.length)) {
+            console.error('Culture Portal details: ' + details.length + '/' + candidates.length);
         }
     }
-    return { start, end, items: [...items.values()], details };
+    return { start, end, genre, items: [...items.values()], details };
 }
 
-function matchVenue(listing, detail, registry) {
+function matchVenue(listing, detail, registry, genre) {
     const listedPoint = coordinates(listing);
     const detailPoint = coordinates(detail);
     const point = detailPoint || listedPoint;
@@ -159,6 +198,11 @@ function matchVenue(listing, detail, registry) {
         website: webUrl(detail?.placeUrl),
         coordinates: point
     };
+    const namedCity = genre === 'festival' && candidate.name.match(/^(서울|부산|대구|대전|인천|울산|광주)시립/)?.[1];
+    if (namedCity && candidate.address && !candidate.address.startsWith(namedCity)) {
+        return { candidate, reason: 'Venue and address identify different cities' };
+    }
+    if (genre === 'festival' && isFestivalArea(candidate.name)) return { candidate, area: true };
     if (!point) return { candidate, reason: 'Missing usable coordinates' };
     if (listedPoint && detailPoint && distance(listedPoint, detailPoint) > matchingDistance) {
         return { candidate, reason: 'Listing and detail coordinates disagree' };
@@ -173,24 +217,25 @@ function matchVenue(listing, detail, registry) {
         return { candidate, matched: { name: venue.name_ko || venue.name, coordinates: { lat: venue.lat, lng: venue.lng } } };
     }
     if (matches.length) return { candidate, reason: 'Registry name match has conflicting or ambiguous coordinates' };
-    if (!candidate.name || !candidate.culturePlaceId || !candidate.address || !detailPoint) {
+    if (!candidate.name || !candidate.address || !detailPoint || (!candidate.culturePlaceId && genre !== 'festival')) {
         return { candidate, reason: 'New venue needs a detail record with venue ID, address and coordinates' };
     }
     return { candidate, proposed: true };
 }
 
-function buildExhibitionPreview(snapshot, registry = venues) {
-    const {start, end, items, details} = snapshot;
+function buildCulturePreview(snapshot, registry = venues) {
+    const {start, end, items, details, genre = 'exhibition'} = snapshot;
     if (!validDate(start) || !validDate(end) || start > end || !Array.isArray(items) || !Array.isArray(details)) {
-        throw new Error('Invalid exhibition snapshot or date range');
+        throw new Error('Invalid Culture Portal snapshot or date range');
     }
     const byId = new Map(details.map(row => [row.seq, row]));
     const seen = new Set();
-    const exhibitions = [];
+    const events = [];
     const excluded = [];
+    const festivalKeys = new Set();
     for (const listing of items) {
         const id = listing.seq;
-        if (!/^\d+$/.test(id) || seen.has(id)) throw new Error('Invalid or repeated Culture Portal exhibition ID');
+        if (!/^\d+$/.test(id) || seen.has(id)) throw new Error(`Invalid or repeated Culture Portal ${genre} ID`);
         seen.add(id);
         const detail = byId.get(id);
         const title = text(detail?.title) || text(listing.title);
@@ -200,23 +245,49 @@ function buildExhibitionPreview(snapshot, registry = venues) {
             excluded.push({ id, title, reason: 'Venue rental notice' });
             continue;
         }
+        if (genre === 'festival' && isFestivalNotice(title)) {
+            excluded.push({ id, title, reason: 'Registration or discount notice' });
+            continue;
+        }
         if (!title || !validDate(startDate) || !validDate(endDate) || startDate > endDate || endDate < start || startDate > end) {
             excluded.push({ id, title, reason: 'Invalid title or dates outside the trial window' });
             continue;
         }
-        const venue = matchVenue(listing, detail, registry);
-        exhibitions.push({
-            source: 'culture-portal', genre: 'exhibition', cultureId: id, title, startDate, endDate,
+        const venue = matchVenue(listing, detail, registry, genre);
+        let regionLabel;
+        let areaCenter;
+        if (genre === 'festival') {
+            const address = venue.candidate.address || '';
+            const namedCity = venue.candidate.name.match(/^(서울|부산|대구|대전|인천|울산|광주)시립/)?.[1];
+            const region = namedCity || text(detail?.area || listing.area);
+            const district = text(detail?.sigungu || listing.sigungu);
+            regionLabel = festivalRegion(address, region, district);
+            if (!venue.matched && !venue.proposed) areaCenter = festivalAreaCenter(venue, regionLabel, registry);
+            const location = nameKey(address || venue.candidate.name);
+            const key = JSON.stringify([nameKey(title), startDate, endDate, location]);
+            if (location && festivalKeys.has(key)) {
+                excluded.push({ id, title, reason: 'Duplicate festival at the same location' });
+                continue;
+            }
+            if (location) festivalKeys.add(key);
+        }
+        const schedule = genre === 'festival' ? text(detail?.eventTime || detail?.showTime || detail?.time) ||
+            text(detail?.contents1).replace(/<[^>]+>/g, '\n').match(/(?:운영|관람|공연)\s*시간\s*[:：]\s*([^\n]+)/)?.[1]?.trim() : undefined;
+        events.push({
+            source: 'culture-portal', genre, cultureId: id, title, startDate, endDate,
             eventUrl: webUrl(detail?.url) ||
                 'https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=' + id,
             imgSrc: webUrl(detail?.imgUrl) || webUrl(listing.thumbnail),
             entry: text(detail?.price) || undefined,
+            ...(schedule && { schedule }),
+            ...(regionLabel && { regionLabel }),
+            ...(areaCenter && { areaCenter }),
             venue
         });
     }
     const candidates = new Map();
-    for (const {venue} of exhibitions) {
-        if (!venue.proposed) continue;
+    for (const {venue} of events) {
+        if (!venue.proposed || !venue.candidate.culturePlaceId) continue;
         const id = venue.candidate.culturePlaceId;
         if (!candidates.has(id)) candidates.set(id, []);
         candidates.get(id).push(venue);
@@ -232,21 +303,29 @@ function buildExhibitionPreview(snapshot, registry = venues) {
         }
     }
     const counts = {
-        listed: items.length, withDetails: details.length, exhibitions: exhibitions.length, excluded: excluded.length,
-        matched: exhibitions.filter(event => event.venue.matched).length,
-        proposed: exhibitions.filter(event => event.venue.proposed).length,
-        review: exhibitions.filter(event => event.venue.reason).length
+        listed: items.length, withDetails: details.length, [genre + 's']: events.length, excluded: excluded.length,
+        matched: events.filter(event => event.venue.matched).length,
+        proposed: events.filter(event => event.venue.proposed).length,
+        review: events.filter(event => event.venue.reason).length
     };
-    return { start, end, counts, exhibitions, excluded };
+    return { start, end, counts, [genre + 's']: events, excluded };
 }
 
-function buildExhibitionMap(preview) {
+function buildCultureMap(preview) {
     const features = new Map();
-    for (const { venue, ...event } of preview.exhibitions) {
-        if (!venue.matched && !venue.proposed) continue;
+    const areaEvents = [];
+    for (const { venue, ...event } of preview.exhibitions || preview.festivals) {
+        if (!venue.matched && !venue.proposed) {
+            if (event.genre === 'festival') {
+                const name = venue.candidate.name;
+                const location = name && !isOrganizer(name) ? name : venue.candidate.address || event.regionLabel;
+                if (location) areaEvents.push({ ...event, location, ...(venue.area ? {} : { locationUnpinned: true }) });
+            }
+            continue;
+        }
         const place = venue.matched || venue.candidate;
         const { lng, lat } = place.coordinates;
-        const key = venue.matched ? JSON.stringify([place.name, lng, lat]) : venue.candidate.culturePlaceId;
+        const key = !venue.matched && venue.candidate.culturePlaceId || JSON.stringify([place.name, lng, lat]);
         if (!features.has(key)) {
             features.set(key, {
                 type: 'Feature',
@@ -262,23 +341,23 @@ function buildExhibitionMap(preview) {
         }
         features.get(key).properties.events.push(event);
     }
-    return { updateDate: preview.start, features: [...features.values()] };
+    return { updateDate: preview.start, features: [...features.values()], ...(preview.festivals && { areaEvents }) };
 }
 
-async function main([start, end]) {
+async function main([start, end, listingStart = start]) {
     let snapshot;
     if (start === '--sample' && end) {
         snapshot = JSON.parse(await fs.readFile(end, 'utf8'));
     } else {
-        if (!validDate(start) || !validDate(end) || start > end) {
-            throw new Error('Usage: node scripts/culture-portal.js START END or --sample FILE');
+        if (!validDate(start) || !validDate(end) || !validDate(listingStart) || listingStart > start || start > end) {
+            throw new Error('Usage: node scripts/culture-portal.js START END [LISTING_START] or --sample FILE');
         }
         const key = process.env.CULTURE_PORTAL_SERVICE_KEY?.trim();
         if (!key) throw new Error('CULTURE_PORTAL_SERVICE_KEY is required for a live trial');
         const cacheFile = path.join(__dirname, '.cache', 'culture-portal-' + start + '_' + end + '.json');
-        snapshot = await fetchExhibitionSnapshot(start, end, key, { cacheFile });
+        snapshot = await fetchCultureSnapshot(start, end, key, { cacheFile, listingStart });
     }
-    console.log(JSON.stringify(buildExhibitionPreview(snapshot), null, 2));
+    console.log(JSON.stringify(buildCulturePreview(snapshot), null, 2));
 }
 
 if (require.main === module) {
@@ -288,4 +367,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { fetchExhibitionSnapshot, buildExhibitionPreview, buildExhibitionMap };
+module.exports = { fetchCultureSnapshot, buildCulturePreview, buildCultureMap };

@@ -50,7 +50,7 @@ jobs:
           key: kopis-details-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: kopis-details-v1-
 
-      - name: Cache Culture Portal exhibition details
+      - name: Cache Culture Portal event details
         if: ${{ !inputs.benchmark }}
         continue-on-error: true
         uses: actions/cache@v6
@@ -100,9 +100,12 @@ jobs:
             printf 'TITLE_TRANSLATION_TABLE=%s\nTITLE_SNAPSHOT=%s\n' "$TITLE_TRANSLATION_TABLE" "$TITLE_SNAPSHOT" >> "$GITHUB_ENV"
           fi
           missing=$(node scripts/translate-titles.js --cache-only "${TITLE_SNAPSHOT:-public/data.json}")
-          if [[ -z "${TITLE_SNAPSHOT:-}" && -f public/exhibitions.json ]]; then
-            missing_exhibitions=$(node scripts/translate-titles.js --cache-only public/exhibitions.json)
-            missing=$((missing + missing_exhibitions))
+          if [[ -z "${TITLE_SNAPSHOT:-}" ]]; then
+            for snapshot in public/exhibitions.json public/festivals.json; do
+              [[ -f "$snapshot" ]] || continue
+              pending=$(node scripts/translate-titles.js --cache-only "$snapshot")
+              missing=$((missing + pending))
+            done
           fi
           echo "missing=$missing" >> "$GITHUB_OUTPUT"
           printf 'OLLAMA_MODELS=%s\n' "$RUNNER_TEMP/gigmap-ollama/models" >> "$GITHUB_ENV"
@@ -158,8 +161,11 @@ jobs:
           trap 'kill "$ollama_pid" 2>/dev/null || true' EXIT
           curl -fsS --retry 30 --retry-connrefused --retry-delay 1 "http://$OLLAMA_HOST/api/version"
           node scripts/translate-titles.js "${TITLE_SNAPSHOT:-public/data.json}"
-          if [[ -z "${TITLE_SNAPSHOT:-}" && -f public/exhibitions.json ]]; then
-            node scripts/translate-titles.js public/exhibitions.json
+          if [[ -z "${TITLE_SNAPSHOT:-}" ]]; then
+            for snapshot in public/exhibitions.json public/festivals.json; do
+              [[ -f "$snapshot" ]] || continue
+              node scripts/translate-titles.js "$snapshot"
+            done
           fi
 
       - name: Check translation benchmark
@@ -177,7 +183,9 @@ jobs:
         run: |
           DATE=$(date +'%Y-%m-%d')
           git add public/metadata.json public/data.json public/unmatched.json public/kopis-posters.json public/artist-review.json scripts/title-translations-v1.jsonl
-          if [[ -f public/exhibitions.json ]]; then git add public/exhibitions.json; fi
+          for snapshot in public/exhibitions.json public/festivals.json; do
+            if [[ -f "$snapshot" ]]; then git add "$snapshot"; fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "update $DATE"
             git push
