@@ -1220,7 +1220,17 @@
     "website": "http://www.banjul.co.kr/",
     "naverMaps": "https://map.naver.com/p/entry/place/31197772",
     "_dir": "69_서울_반쥴_banjul",
-    "undr_id": "ven_038c58e6-a4ee-4ec4-b2c6-6b47ec74dcc4:main"
+    "undr_id": "ven_038c58e6-a4ee-4ec4-b2c6-6b47ec74dcc4:main",
+    "kopis_id": "FC002361",
+    "phone": "02-735-5437",
+    "seats": 70,
+    "stages": [
+      {
+        "name_ko": "반쥴",
+        "kopis_id": "FC002361-01",
+        "seats": 70
+      }
+    ]
   },
   {
     "name": "Bohemian",
@@ -3169,7 +3179,17 @@
       "JS아트홀",
       "JS 아트홀"
     ],
-    "_dir": "JS_아트홀"
+    "_dir": "JS_아트홀",
+    "kopis_id": "FC001859",
+    "phone": "070-7733-7198",
+    "seats": 200,
+    "stages": [
+      {
+        "name_ko": "JS아트홀 (구. 고스트씨어터 구.다소니씨어터)",
+        "kopis_id": "FC001859-01",
+        "seats": 200
+      }
+    ]
   },
   {
     "name_ko": "제이에스아트홀&뮤직바",
@@ -3889,7 +3909,9 @@
       {
         "name_ko": "LOUNGE M.",
         "kopis_id": "FC002622-01",
-        "alias": ["엠피엠지 2층 LOUNGE M."]
+        "alias": [
+          "엠피엠지 2층 LOUNGE M."
+        ]
       }
     ],
     "phone": "02-322-5684",
@@ -12755,14 +12777,22 @@
       "코트",
       "Kote"
     ],
-    "kopis_id": "FC004206",
+    "kopis_id": [
+      "FC004206",
+      "FC002685"
+    ],
     "stages": [
       {
         "name_ko": "3층 갤러리",
         "kopis_id": "FC004206-01"
+      },
+      {
+        "name_ko": "KOTE Live",
+        "kopis_id": "FC002685-01"
       }
     ],
-    "seats": 25
+    "seats": 25,
+    "phone": "02-2138-8351"
   },
   {
     "name": "Space Nodeul K",
@@ -35013,5 +35043,4465 @@
     ],
     "undr_id": "ven_1e4e6f80-789a-4f4a-b416-c54b896d51ad:main",
     "googleMaps": "https://maps.google.com/?cid=2546962948746391244"
+  },
+  {
+    "name_ko": "국립극단 [명동]",
+    "address_ko": "서울특별시 중구 명동길 35 (명동1가)",
+    "lat": 37.563999,
+    "lng": 126.98417380000001,
+    "kopis_imported": true,
+    "kopis_id": "FC000005",
+    "website": "http://www.ntck.or.kr",
+    "phone": "00-1644-2003",
+    "seats": 547,
+    "stages": [
+      {
+        "name_ko": "명동예술극장",
+        "kopis_id": "FC000005-01",
+        "seats": 547
+      }
+    ]
+  },
+  {
+    "name_ko": "디큐브링크아트센터",
+    "address_ko": "서울특별시 구로구 경인로 662 (신도림동, 디큐브시티)",
+    "lat": 37.5084321,
+    "lng": 126.88873319999993,
+    "kopis_imported": true,
+    "kopis_id": "FC000011",
+    "website": "http://www.d3art.co.kr",
+    "phone": "02-2211-3000",
+    "seats": 1742,
+    "stages": [
+      {
+        "name_ko": "디큐브씨어터",
+        "kopis_id": "FC000011-01",
+        "seats": 1242
+      },
+      {
+        "name_ko": "스페이스 신도림(폐관)",
+        "kopis_id": "FC000011-02",
+        "seats": 500
+      }
+    ]
+  },
+  {
+    "name_ko": "샤롯데씨어터",
+    "address_ko": "서울특별시 송파구 올림픽로 240 (잠실동)",
+    "lat": 37.5105162,
+    "lng": 127.10056299999997,
+    "kopis_imported": true,
+    "kopis_id": "FC000012",
+    "website": "http://www.charlottetheater.co.kr/",
+    "phone": "00-1644-0078",
+    "seats": 1230,
+    "stages": [
+      {
+        "name_ko": "샤롯데씨어터",
+        "kopis_id": "FC000012-01",
+        "seats": 1230
+      }
+    ]
+  },
+  {
+    "name_ko": "인천어린이과학관",
+    "address_ko": "인천광역시 계양구 방축로 21(방축동 108-1)  인천어린이과학관",
+    "lat": 37.5516966213711,
+    "lng": 126.739895619632,
+    "kopis_imported": true,
+    "kopis_id": "FC000023",
+    "website": "https://www.insiseol.or.kr/culture/icsmuseum/",
+    "phone": "032-550-3300",
+    "seats": 412,
+    "stages": [
+      {
+        "name_ko": "강당",
+        "kopis_id": "FC000023-01",
+        "seats": 172
+      },
+      {
+        "name_ko": "야외공연장",
+        "kopis_id": "FC000023-02",
+        "seats": 240
+      }
+    ]
+  },
+  {
+    "name_ko": "홍대난타극장(구. 뮤직쇼웨딩 전용관)",
+    "address_ko": "서울특별시 마포구 양화로16길 29 (서교동)",
+    "lat": 37.554702,
+    "lng": 126.92224490000001,
+    "kopis_imported": true,
+    "kopis_id": "FC000090",
+    "website": "http://www.i-pmc.co.kr/UIPage/Theatre/Theatre05.aspx",
+    "phone": "02-739-8288",
+    "seats": 323,
+    "stages": [
+      {
+        "name_ko": "홍대난타극장(구. 뮤직쇼웨딩 전용관)",
+        "kopis_id": "FC000090-01",
+        "seats": 323
+      }
+    ]
+  },
+  {
+    "name_ko": "JTN 아트홀(구. 대학로예술마당)",
+    "address_ko": "서울특별시 종로구 이화장길 26 (이화동)",
+    "lat": 37.5767066,
+    "lng": 127.00376210000002,
+    "kopis_imported": true,
+    "kopis_id": "FC000139",
+    "website": "http://www.jtnarthall.com/",
+    "phone": "02-779-1595",
+    "seats": 854,
+    "stages": [
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC000139-01",
+        "seats": 210
+      },
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC000139-02",
+        "seats": 228
+      },
+      {
+        "name_ko": "4관",
+        "kopis_id": "FC000139-03",
+        "seats": 208
+      },
+      {
+        "name_ko": "3관",
+        "kopis_id": "FC000139-04",
+        "seats": 208
+      }
+    ]
+  },
+  {
+    "name_ko": "한성아트홀(구. 인켈아트홀)",
+    "address_ko": "서울특별시 종로구 창경궁로 254 (명륜2가)",
+    "lat": 37.5728677,
+    "lng": 126.99707860000001,
+    "kopis_imported": true,
+    "kopis_id": "FC000152",
+    "phone": "02-741-0251",
+    "seats": 400,
+    "stages": [
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC000152-01",
+        "seats": 160
+      },
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC000152-02",
+        "seats": 240
+      }
+    ]
+  },
+  {
+    "name_ko": "나온씨어터",
+    "address_ko": "서울특별시 종로구 혜화로9길 7 (명륜1가)",
+    "lat": 37.5876677,
+    "lng": 126.99939259999996,
+    "kopis_imported": true,
+    "kopis_id": "FC000180",
+    "website": "http://naontheater20.modoo.at",
+    "phone": "02-3675-3677",
+    "seats": 105,
+    "stages": [
+      {
+        "name_ko": "나온씨어터",
+        "kopis_id": "FC000180-01",
+        "seats": 105
+      }
+    ]
+  },
+  {
+    "name_ko": "상상아트홀 [대전]",
+    "address_ko": "대전광역시 중구 대종로505번길 28(선화동)",
+    "lat": 36.3288066,
+    "lng": 127.4234165,
+    "kopis_imported": true,
+    "kopis_id": "FC000185",
+    "website": "http://cafe.daum.net/sangsanghall",
+    "phone": "00-1899-4429",
+    "seats": 130,
+    "stages": [
+      {
+        "name_ko": "상상아트홀 [대전]",
+        "kopis_id": "FC000185-01",
+        "seats": 130
+      }
+    ]
+  },
+  {
+    "name_ko": "경복궁아트홀",
+    "address_ko": "서울특별시 종로구 자하문로 82 (효자동)",
+    "lat": 37.5833005,
+    "lng": 126.97069980000003,
+    "kopis_imported": true,
+    "kopis_id": "FC000194",
+    "website": "https://gbgarthall.modoo.at/",
+    "phone": "02-735-0506",
+    "seats": 155,
+    "stages": [
+      {
+        "name_ko": "경복궁아트홀",
+        "kopis_id": "FC000194-01",
+        "seats": 155
+      }
+    ]
+  },
+  {
+    "name_ko": "경향아트힐",
+    "address_ko": "서울특별시 중구 정동길 3 (정동)",
+    "lat": 37.5681269,
+    "lng": 126.96995219999997,
+    "kopis_imported": true,
+    "kopis_id": "FC000198",
+    "phone": "02-722-4400",
+    "seats": 1826,
+    "stages": [
+      {
+        "name_ko": "4관",
+        "kopis_id": "FC000198-01",
+        "seats": 347
+      },
+      {
+        "name_ko": "6관",
+        "kopis_id": "FC000198-03",
+        "seats": 174
+      },
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC000198-04",
+        "seats": 292
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC000198-05",
+        "seats": 327
+      },
+      {
+        "name_ko": "썬앤문전용관",
+        "kopis_id": "FC000198-06",
+        "seats": 300
+      },
+      {
+        "name_ko": "5관",
+        "kopis_id": "FC000198-07",
+        "seats": 212
+      }
+    ]
+  },
+  {
+    "name_ko": "미마지아트센터",
+    "address_ko": "서울특별시 종로구 혜화로 17 (명륜1가)",
+    "lat": 37.5870645,
+    "lng": 126.99977209999997,
+    "kopis_imported": true,
+    "kopis_id": "FC000227",
+    "website": "http://www.mimagi.com/",
+    "phone": "02-6404-5005",
+    "seats": 382,
+    "stages": [
+      {
+        "name_ko": "물빛극장",
+        "kopis_id": "FC000227-01",
+        "seats": 98
+      },
+      {
+        "name_ko": "풀빛극장(오아시스극장)",
+        "kopis_id": "FC000227-02"
+      },
+      {
+        "name_ko": "눈빛극장",
+        "kopis_id": "FC000227-03",
+        "seats": 284
+      }
+    ]
+  },
+  {
+    "name_ko": "삼일로창고극장",
+    "address_ko": "서울특별시 중구 삼일대로9길 12 (저동1가)",
+    "lat": 37.5633965,
+    "lng": 126.98788530000002,
+    "kopis_imported": true,
+    "kopis_id": "FC000248",
+    "website": "http://samilro.com",
+    "phone": "02-3789-9640",
+    "seats": 60,
+    "stages": [
+      {
+        "name_ko": "삼일로창고극장",
+        "kopis_id": "FC000248-01",
+        "seats": 60
+      }
+    ]
+  },
+  {
+    "name_ko": "초콜릿팩토리",
+    "address_ko": "부산광역시 남구 수영로 298 (대연동)",
+    "lat": 35.136589,
+    "lng": 129.09905060000006,
+    "kopis_imported": true,
+    "kopis_id": "FC000255",
+    "website": "http://blog.naver.com/chocolate-factory",
+    "phone": "010-9071-1028",
+    "seats": 164,
+    "stages": [
+      {
+        "name_ko": "초콜릿팩토리",
+        "kopis_id": "FC000255-01",
+        "seats": 164
+      }
+    ]
+  },
+  {
+    "name_ko": "미아리고개예술극장(구. 미아리예술극장)",
+    "address_ko": "서울특별시 성북구 동소문로 177 (돈암동)",
+    "lat": 37.597782,
+    "lng": 127.02140899999995,
+    "kopis_imported": true,
+    "kopis_id": "FC000258",
+    "website": "https://www.miari-cooptheater.co.kr",
+    "phone": "02-6956-9045",
+    "seats": 74,
+    "stages": [
+      {
+        "name_ko": "미아리고개예술극장(구. 미아리예술극장)",
+        "kopis_id": "FC000258-01",
+        "seats": 74
+      }
+    ]
+  },
+  {
+    "name_ko": "신세계 문화홀 [센텀시티]",
+    "address_ko": "부산광역시 해운대구 센텀남대로 35 (우동)",
+    "lat": 35.1687032,
+    "lng": 129.12974659999998,
+    "kopis_imported": true,
+    "kopis_id": "FC000275",
+    "website": "http://shinsegae.com/culture/hallintro/hallintro01.jsp",
+    "phone": "051-745-1168",
+    "stages": [
+      {
+        "name_ko": "신세계 문화홀 [센텀시티]",
+        "kopis_id": "FC000275-01"
+      },
+      {
+        "name_ko": "빅탑",
+        "kopis_id": "FC000275-02"
+      }
+    ]
+  },
+  {
+    "name_ko": "문화예술전용극장CT",
+    "address_ko": "대구광역시 중구 중앙대로 394 (남일동)",
+    "lat": 35.868322,
+    "lng": 128.59401389999994,
+    "kopis_imported": true,
+    "kopis_id": "FC000292",
+    "website": "http://cafe.daum.net/artCT",
+    "phone": "053-252-5733",
+    "seats": 270,
+    "stages": [
+      {
+        "name_ko": "문화예술전용극장CT",
+        "kopis_id": "FC000292-01",
+        "seats": 270
+      }
+    ]
+  },
+  {
+    "name_ko": "송죽씨어터",
+    "address_ko": "대구광역시 중구 교동길 15 (화전동)",
+    "lat": 35.8734323,
+    "lng": 128.59548940000002,
+    "kopis_imported": true,
+    "kopis_id": "FC000297",
+    "website": "http://songjuk.alltheway.kr/",
+    "phone": "053-252-5733",
+    "seats": 260,
+    "stages": [
+      {
+        "name_ko": "송죽씨어터",
+        "kopis_id": "FC000297-01",
+        "seats": 260
+      }
+    ]
+  },
+  {
+    "name_ko": "아트플러스씨어터",
+    "address_ko": "대구광역시 중구 동성로3길 89 (공평동)",
+    "lat": 35.869416,
+    "lng": 128.598155,
+    "kopis_imported": true,
+    "kopis_id": "FC000298",
+    "website": "https://artplustheater.kr/",
+    "phone": "053-422-7679",
+    "seats": 257,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC000298-01",
+        "seats": 122
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC000298-02",
+        "seats": 135
+      }
+    ]
+  },
+  {
+    "name_ko": "검단복지회관",
+    "address_ko": "인천광역시 서구 완정로92번길 18 (마전동)",
+    "lat": 37.6005574,
+    "lng": 126.66587019999997,
+    "kopis_imported": true,
+    "kopis_id": "FC000310",
+    "website": "http://www.issi.or.kr/welfare/design/index.asp",
+    "phone": "032-561-4115",
+    "seats": 200,
+    "stages": [
+      {
+        "name_ko": "공연장(대강당)",
+        "kopis_id": "FC000310-01",
+        "seats": 200
+      }
+    ]
+  },
+  {
+    "name_ko": "올웨이즈 씨어터(구.아티스탄홀)",
+    "address_ko": "서울특별시 종로구 대학로 132 (동숭동)",
+    "lat": 37.5830591,
+    "lng": 127.00208550000002,
+    "kopis_imported": true,
+    "kopis_id": "FC000372",
+    "phone": "070-4618-5633",
+    "seats": 299,
+    "stages": [
+      {
+        "name_ko": "올웨이즈 씨어터(구.아티스탄홀)",
+        "kopis_id": "FC000372-01",
+        "seats": 299
+      }
+    ]
+  },
+  {
+    "name_ko": "티오엠씨어터(구. 문화공간필링)",
+    "address_ko": "서울특별시 종로구 대학로8가길 85 (동숭동)",
+    "lat": 37.5822467,
+    "lng": 127.00371659999996,
+    "kopis_imported": true,
+    "kopis_id": "FC000382",
+    "website": "http://www.towntom.com/",
+    "phone": "00-1544-8303",
+    "seats": 555,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC000382-01",
+        "seats": 335
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC000382-02",
+        "seats": 220
+      },
+      {
+        "name_ko": "연습실A",
+        "kopis_id": "FC000382-03"
+      }
+    ]
+  },
+  {
+    "name_ko": "두산아트센터",
+    "address_ko": "서울특별시 종로구 종로33길 15 (연지동)",
+    "lat": 37.571729,
+    "lng": 127.00118929999996,
+    "kopis_imported": true,
+    "kopis_id": "FC000402",
+    "website": "http://www.doosanartcenter.com/",
+    "phone": "02-708-5001",
+    "seats": 920,
+    "stages": [
+      {
+        "name_ko": "Space111",
+        "kopis_id": "FC000402-01",
+        "seats": 300
+      },
+      {
+        "name_ko": "연강홀",
+        "kopis_id": "FC000402-02",
+        "seats": 620
+      },
+      {
+        "name_ko": "로비",
+        "kopis_id": "FC000402-03"
+      }
+    ]
+  },
+  {
+    "name_ko": "김해칠암문화센터 (칠암도서관)",
+    "address_ko": "경상남도 김해시 활천로285번길 14 (삼방동)",
+    "lat": 35.2445671,
+    "lng": 128.91042730000004,
+    "kopis_imported": true,
+    "kopis_id": "FC000406",
+    "website": "https://www.gimhae.go.kr/00224/00227/00229.web?amode=view&idx=450",
+    "phone": "055-330-4581",
+    "seats": 306,
+    "stages": [
+      {
+        "name_ko": "공연장",
+        "kopis_id": "FC000406-01",
+        "seats": 306
+      }
+    ]
+  },
+  {
+    "name_ko": "지인시어터(구. 알과핵소극장)",
+    "address_ko": "서울특별시 종로구 동숭길 25 (동숭동)",
+    "lat": 37.5798541,
+    "lng": 127.0035752,
+    "kopis_imported": true,
+    "kopis_id": "FC000416",
+    "phone": "02-745-8833",
+    "seats": 176,
+    "stages": [
+      {
+        "name_ko": "지인시어터(구. 알과핵소극장)",
+        "kopis_id": "FC000416-01",
+        "seats": 176
+      }
+    ]
+  },
+  {
+    "name_ko": "씨어터조이 (구. 마당세실극장)",
+    "address_ko": "서울특별시 종로구 이화장길 78 (동숭동)",
+    "lat": 37.578643,
+    "lng": 127.00462949999996,
+    "kopis_imported": true,
+    "kopis_id": "FC000419",
+    "phone": "02-747-5773",
+    "seats": 100,
+    "stages": [
+      {
+        "name_ko": "씨어터조이 (구. 마당세실극장)",
+        "kopis_id": "FC000419-01",
+        "seats": 100
+      }
+    ]
+  },
+  {
+    "name_ko": "봄날아트홀 (구. 아리랑소극장)",
+    "address_ko": "서울특별시 종로구 동숭길 39 (동숭동)",
+    "lat": 37.5799517,
+    "lng": 127.00425100000007,
+    "kopis_imported": true,
+    "kopis_id": "FC000453",
+    "phone": "070-8639-7883",
+    "seats": 370,
+    "stages": [
+      {
+        "name_ko": "2관 (지하2층)",
+        "kopis_id": "FC000453-02",
+        "seats": 120
+      },
+      {
+        "name_ko": "1관 (지하1층)",
+        "kopis_id": "FC000453-03",
+        "seats": 120
+      }
+    ]
+  },
+  {
+    "name_ko": "대전중구문화원",
+    "address_ko": "대전광역시 중구 대흥로 109 (대흥동)",
+    "lat": 36.3233627,
+    "lng": 127.42427859999998,
+    "kopis_imported": true,
+    "kopis_id": "FC000468",
+    "website": "http://www.djcc.or.kr/",
+    "phone": "042-256-3684",
+    "seats": 181,
+    "stages": [
+      {
+        "name_ko": "뿌리홀",
+        "kopis_id": "FC000468-01",
+        "seats": 181
+      }
+    ]
+  },
+  {
+    "name_ko": "열린극장",
+    "address_ko": "서울특별시 종로구 창경궁로 258-12 (명륜2가)",
+    "lat": 37.5836706,
+    "lng": 127.0003428,
+    "kopis_imported": true,
+    "kopis_id": "FC000516",
+    "phone": "0505-894-0202",
+    "seats": 150,
+    "stages": [
+      {
+        "name_ko": "열린극장",
+        "kopis_id": "FC000516-01",
+        "seats": 150
+      }
+    ]
+  },
+  {
+    "name_ko": "연우소극장",
+    "address_ko": "서울특별시 종로구 창경궁로35길 21 (혜화동)",
+    "lat": 37.5869515,
+    "lng": 127.00175280000008,
+    "kopis_imported": true,
+    "kopis_id": "FC000526",
+    "website": "https://iyeonwoo.modoo.at/",
+    "phone": "02-744-7090",
+    "seats": 100,
+    "stages": [
+      {
+        "name_ko": "연우소극장",
+        "kopis_id": "FC000526-01",
+        "seats": 100
+      }
+    ]
+  },
+  {
+    "name_ko": "(재)구리시청소년수련관",
+    "address_ko": "경기도 구리시 건원대로34번길 32-10 (인창동)",
+    "lat": 37.603757,
+    "lng": 127.14178449999997,
+    "kopis_imported": true,
+    "kopis_id": "FC000534",
+    "website": "http://www.guriyouth.or.kr/",
+    "phone": "031-553-7101",
+    "seats": 286,
+    "stages": [
+      {
+        "name_ko": "공연장",
+        "kopis_id": "FC000534-01",
+        "seats": 286
+      }
+    ]
+  },
+  {
+    "name_ko": "NH아트홀",
+    "address_ko": "서울특별시 중구 통일로 120 (충정로1가)",
+    "lat": 37.5658125,
+    "lng": 126.96752609999999,
+    "kopis_imported": true,
+    "kopis_id": "FC000576",
+    "website": "http://www.fanta-stick.co.kr/kor/fs1.html",
+    "phone": "02-3143-5959",
+    "seats": 406,
+    "stages": [
+      {
+        "name_ko": "NH아트홀",
+        "kopis_id": "FC000576-01",
+        "seats": 406
+      }
+    ]
+  },
+  {
+    "name_ko": "명동난타극장",
+    "address_ko": "서울특별시 중구 명동길 26 (명동2가)",
+    "lat": 37.5634096,
+    "lng": 126.98373689999994,
+    "kopis_imported": true,
+    "kopis_id": "FC000580",
+    "website": "http://www.i-pmc.co.kr/UIPage/Theatre/Theatre01.aspx",
+    "phone": "02-739-8288",
+    "seats": 386,
+    "stages": [
+      {
+        "name_ko": "명동난타극장",
+        "kopis_id": "FC000580-01",
+        "seats": 386
+      }
+    ]
+  },
+  {
+    "name_ko": "대전서구문화원",
+    "address_ko": "대전광역시 서구 계룡로553번길 38 (탄방동)",
+    "lat": 36.3445855,
+    "lng": 127.38557230000004,
+    "kopis_imported": true,
+    "kopis_id": "FC000616",
+    "website": "http://www.sgcc.or.kr/",
+    "phone": "042-488-5474",
+    "seats": 523,
+    "stages": [
+      {
+        "name_ko": "공연장(아트홀)",
+        "kopis_id": "FC000616-02",
+        "seats": 269
+      }
+    ]
+  },
+  {
+    "name_ko": "장안구민회관",
+    "address_ko": "경기도 수원시 장안구 송원로 101 (조원동)",
+    "lat": 37.3039008,
+    "lng": 127.01016819999995,
+    "kopis_imported": true,
+    "kopis_id": "FC000649",
+    "website": "https://www.suwonudc.co.kr/jacc/PageLink.do",
+    "phone": "031-240-3000",
+    "seats": 499,
+    "stages": [
+      {
+        "name_ko": "한누리아트홀",
+        "kopis_id": "FC000649-01",
+        "seats": 499
+      }
+    ]
+  },
+  {
+    "name_ko": "파주시민회관",
+    "address_ko": "경기도 파주시 시민회관길 33 (금촌동)",
+    "lat": 37.7594363,
+    "lng": 126.78032640000004,
+    "kopis_imported": true,
+    "kopis_id": "FC000667",
+    "website": "http://pajusisul.or.kr/info/info_01_01.php",
+    "phone": "031-950-1854",
+    "seats": 1702,
+    "stages": [
+      {
+        "name_ko": "대공연장",
+        "kopis_id": "FC000667-01",
+        "seats": 900
+      },
+      {
+        "name_ko": "소공연장",
+        "kopis_id": "FC000667-02",
+        "seats": 302
+      },
+      {
+        "name_ko": "야외공연장",
+        "kopis_id": "FC000667-03",
+        "seats": 500
+      }
+    ]
+  },
+  {
+    "name_ko": "김해 장유문화센터",
+    "address_ko": "경상남도 김해시 대청로176번길 7 (대청동)",
+    "lat": 35.1914593,
+    "lng": 128.79697080000005,
+    "kopis_imported": true,
+    "kopis_id": "FC000711",
+    "website": "https://lib.gimhae.go.kr/jangyu.web",
+    "phone": "055-330-7451",
+    "seats": 333,
+    "stages": [
+      {
+        "name_ko": "공연장",
+        "kopis_id": "FC000711-01",
+        "seats": 333
+      }
+    ]
+  },
+  {
+    "name_ko": "현장아트홀",
+    "address_ko": "경상남도 진주시 진주대로 1038 (동성동)",
+    "lat": 35.1922893,
+    "lng": 128.08497349999993,
+    "kopis_imported": true,
+    "kopis_id": "FC000714",
+    "website": "https://www.ihyunjang.com/hj/main/index",
+    "phone": "055-746-7411",
+    "seats": 109,
+    "stages": [
+      {
+        "name_ko": "현장아트홀",
+        "kopis_id": "FC000714-01",
+        "seats": 109
+      },
+      {
+        "name_ko": "현장아지트 (B1)",
+        "kopis_id": "FC000714-02"
+      },
+      {
+        "name_ko": "옥상극장",
+        "kopis_id": "FC000714-03"
+      }
+    ]
+  },
+  {
+    "name_ko": "올래홀",
+    "address_ko": "서울특별시 종로구 대학로10길 24 (동숭동)",
+    "lat": 37.5815685,
+    "lng": 127.00353990000008,
+    "kopis_imported": true,
+    "kopis_id": "FC000736",
+    "phone": "00-1566-5588",
+    "seats": 172,
+    "stages": [
+      {
+        "name_ko": "올래홀",
+        "kopis_id": "FC000736-01",
+        "seats": 172
+      }
+    ]
+  },
+  {
+    "name_ko": "파랑씨어터 (구. 도향아트홀, 구. 뮤디스홀)",
+    "address_ko": "서울특별시 종로구 대학로8가길 36 (동숭동)",
+    "lat": 37.5825016130959,
+    "lng": 127.002454486033,
+    "kopis_imported": true,
+    "kopis_id": "FC000749",
+    "phone": "070-4870-1932",
+    "seats": 160,
+    "stages": [
+      {
+        "name_ko": "파랑씨어터 (구. 도향아트홀, 구. 뮤디스홀)",
+        "kopis_id": "FC000749-01",
+        "seats": 160
+      }
+    ]
+  },
+  {
+    "name_ko": "드림아트홀 [대전]",
+    "address_ko": "대전광역시 중구 선화서로 2 (대흥동)",
+    "lat": 36.3243771,
+    "lng": 127.42044770000007,
+    "kopis_imported": true,
+    "kopis_id": "FC000752",
+    "website": "https://www.instagram.com/dreamarthall/",
+    "phone": "042-252-0887",
+    "seats": 77,
+    "stages": [
+      {
+        "name_ko": "드림아트홀 [대전]",
+        "kopis_id": "FC000752-01",
+        "seats": 77
+      }
+    ]
+  },
+  {
+    "name_ko": "상명아트홀",
+    "address_ko": "서울특별시 종로구 동숭길 133 (동숭동)",
+    "lat": 37.5833331,
+    "lng": 127.00272719999998,
+    "kopis_imported": true,
+    "kopis_id": "FC000763",
+    "website": "https://www.smu.ac.kr/smarts/index.do",
+    "phone": "02-2075-2173",
+    "seats": 270,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC000763-01",
+        "seats": 176
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC000763-02",
+        "seats": 94
+      }
+    ]
+  },
+  {
+    "name_ko": "단막극장(구.대학로단막극장)",
+    "address_ko": "서울특별시 종로구 동숭4길 16-3 (동숭동)",
+    "lat": 37.5832792,
+    "lng": 127.00456329999997,
+    "kopis_imported": true,
+    "kopis_id": "FC000774",
+    "website": "https://admin.kopis.or.kr/mng/images/mng/sub/btn_edit.png",
+    "phone": "02-765-1544",
+    "seats": 100,
+    "stages": [
+      {
+        "name_ko": "단막극장(구.대학로단막극장)",
+        "kopis_id": "FC000774-01",
+        "seats": 100
+      }
+    ]
+  },
+  {
+    "name_ko": "대학로 자유극장 (자유문화발전소)",
+    "address_ko": "서울특별시 종로구 대학로12길 31 (동숭동)",
+    "lat": 37.5827026,
+    "lng": 127.00360520000004,
+    "kopis_imported": true,
+    "kopis_id": "FC000785",
+    "phone": "02-743-0661",
+    "seats": 233,
+    "stages": [
+      {
+        "name_ko": "대학로 자유극장 (자유문화발전소)",
+        "kopis_id": "FC000785-01",
+        "seats": 233
+      }
+    ]
+  },
+  {
+    "name_ko": "세우아트센터",
+    "address_ko": "서울특별시 종로구 대학로12길 49 (동숭동)",
+    "lat": 37.5819127,
+    "lng": 127.00396899999998,
+    "kopis_imported": true,
+    "kopis_id": "FC000794",
+    "phone": "070-7542-5089",
+    "seats": 262,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC000794-01",
+        "seats": 160
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC000794-02",
+        "seats": 102
+      }
+    ]
+  },
+  {
+    "name_ko": "틴틴홀",
+    "address_ko": "서울특별시 종로구 대학로10길 24 (동숭동)",
+    "lat": 37.5815685,
+    "lng": 127.00353990000008,
+    "kopis_imported": true,
+    "kopis_id": "FC000806",
+    "phone": "02-764-8760",
+    "seats": 244,
+    "stages": [
+      {
+        "name_ko": "틴틴홀",
+        "kopis_id": "FC000806-01",
+        "seats": 244
+      }
+    ]
+  },
+  {
+    "name_ko": "피카소소극장",
+    "address_ko": "서울특별시 종로구 대학로11길 38-11 (명륜4가)",
+    "lat": 37.582654,
+    "lng": 127.00063039999998,
+    "kopis_imported": true,
+    "kopis_id": "FC000825",
+    "website": "https://picassotheater.modoo.at/",
+    "phone": "02-3672-7971",
+    "seats": 140,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC000825-01",
+        "seats": 85
+      }
+    ]
+  },
+  {
+    "name_ko": "예스24아트원(구.대학로아트원씨어터)",
+    "address_ko": "서울특별시 종로구 대학로12길 83 (동숭동)",
+    "lat": 37.5802316,
+    "lng": 127.0040004,
+    "kopis_imported": true,
+    "kopis_id": "FC000833",
+    "phone": "02-762-0010",
+    "seats": 851,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC000833-01",
+        "seats": 393
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC000833-02",
+        "seats": 293
+      },
+      {
+        "name_ko": "3관",
+        "kopis_id": "FC000833-03",
+        "seats": 165
+      }
+    ]
+  },
+  {
+    "name_ko": "가온아트홀 [부산]",
+    "address_ko": "부산광역시 동구 자성로 133번길 10",
+    "lat": 35.1381412947754,
+    "lng": 129.065077043576,
+    "kopis_imported": true,
+    "kopis_id": "FC000838",
+    "website": "http://gaonart.alltheway.kr/",
+    "phone": "00-1600-1602",
+    "seats": 370,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC000838-01",
+        "seats": 150
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC000838-02",
+        "seats": 100
+      }
+    ]
+  },
+  {
+    "name_ko": "콘텐츠박스(구. 르메이에르 씨어터)",
+    "address_ko": "서울특별시 종로구 동숭길 55 (동숭동)",
+    "lat": 37.5807178,
+    "lng": 127.00416599999994,
+    "kopis_imported": true,
+    "kopis_id": "FC000841",
+    "phone": "02-747-2232",
+    "seats": 196,
+    "stages": [
+      {
+        "name_ko": "콘텐츠박스(구. 르메이에르 씨어터)",
+        "kopis_id": "FC000841-01",
+        "seats": 196
+      }
+    ]
+  },
+  {
+    "name_ko": "구로구민회관",
+    "address_ko": "서울특별시 구로구 가마산로25길 21 (구로동)",
+    "lat": 37.497057,
+    "lng": 126.88955880000003,
+    "kopis_imported": true,
+    "kopis_id": "FC000850",
+    "website": "https://www.guroartsvalley.or.kr/meetingHall?guroart_menu_cd=U0015",
+    "phone": "02-860-2592",
+    "seats": 531,
+    "stages": [
+      {
+        "name_ko": "구로구민회관",
+        "kopis_id": "FC000850-01",
+        "seats": 531
+      }
+    ]
+  },
+  {
+    "name_ko": "거제시청소년수련관",
+    "address_ko": "경상남도 거제시 계룡로 175 (고현동)",
+    "lat": 34.88487310000001,
+    "lng": 128.61892450000005,
+    "kopis_imported": true,
+    "kopis_id": "FC000854",
+    "website": "https://www.gmdc.co.kr/_gjyc/",
+    "phone": "055-639-8161",
+    "seats": 404,
+    "stages": [
+      {
+        "name_ko": "공연장",
+        "kopis_id": "FC000854-01",
+        "seats": 404
+      }
+    ]
+  },
+  {
+    "name_ko": "한울림소극장",
+    "address_ko": "대구광역시 남구 계명중앙1길 35-1 (대명동)",
+    "lat": 35.856223,
+    "lng": 128.58196509999993,
+    "kopis_imported": true,
+    "kopis_id": "FC000858",
+    "website": "http://www.hanwoollim.com/bbs/board.php?bo_table=notice&wr_id=8",
+    "phone": "053-246-2925",
+    "seats": 90,
+    "stages": [
+      {
+        "name_ko": "한울림소극장",
+        "kopis_id": "FC000858-01",
+        "seats": 90
+      }
+    ]
+  },
+  {
+    "name_ko": "명보아트홀",
+    "address_ko": "서울특별시 중구 마른내로 47 (초동)",
+    "lat": 37.564429,
+    "lng": 126.99300100000005,
+    "kopis_imported": true,
+    "kopis_id": "FC000883",
+    "website": "https://www.mbah.co.kr/",
+    "phone": "02-2274-2121",
+    "seats": 1818,
+    "stages": [
+      {
+        "name_ko": "하람홀",
+        "kopis_id": "FC000883-01",
+        "seats": 189
+      },
+      {
+        "name_ko": "다온홀 (B1F)",
+        "kopis_id": "FC000883-02",
+        "seats": 334
+      },
+      {
+        "name_ko": "가온홀 (B3F)",
+        "kopis_id": "FC000883-03",
+        "seats": 333
+      },
+      {
+        "name_ko": "라온홀 (3F)",
+        "kopis_id": "FC000883-04",
+        "seats": 334
+      },
+      {
+        "name_ko": "와일드와일드 전용관",
+        "kopis_id": "FC000883-05",
+        "seats": 294
+      },
+      {
+        "name_ko": "페인터즈 전용극장 (3층)",
+        "kopis_id": "FC000883-06",
+        "seats": 334
+      }
+    ]
+  },
+  {
+    "name_ko": "소극장 여우",
+    "address_ko": "강원도 춘천시 공지로 121-1 (석사동) 삼원빌딩 지하",
+    "lat": 37.8571091124131,
+    "lng": 127.746990735375,
+    "kopis_imported": true,
+    "kopis_id": "FC000902",
+    "website": "http://cafe.naver.com/itiki",
+    "phone": "033-241-1740",
+    "seats": 100,
+    "stages": [
+      {
+        "name_ko": "소극장 여우",
+        "kopis_id": "FC000902-01",
+        "seats": 100
+      }
+    ]
+  },
+  {
+    "name_ko": "씨어터 제이",
+    "address_ko": "충청북도 청주시 상당구 상당로69번길 12-6 (북문로1가)",
+    "lat": 36.6347375,
+    "lng": 127.49001010000006,
+    "kopis_imported": true,
+    "kopis_id": "FC000906",
+    "website": "http://cafe.daum.net/theatrej/",
+    "phone": "043-256-3338",
+    "seats": 180,
+    "stages": [
+      {
+        "name_ko": "씨어터 제이",
+        "kopis_id": "FC000906-01",
+        "seats": 180
+      }
+    ]
+  },
+  {
+    "name_ko": "KBS 수원아트홀",
+    "address_ko": "경기도 수원시 팔달구 인계로 123 (인계동)",
+    "lat": 37.271128,
+    "lng": 127.03089,
+    "kopis_imported": true,
+    "kopis_id": "FC000926",
+    "website": "http://www.kbssuwonart.co.kr/",
+    "phone": "031-216-5201",
+    "seats": 190,
+    "stages": [
+      {
+        "name_ko": "KBS 수원아트홀",
+        "kopis_id": "FC000926-01",
+        "seats": 190
+      }
+    ]
+  },
+  {
+    "name_ko": "문화공간 새벽 (구. 연극창고 새벽)",
+    "address_ko": "충청북도 청주시 서원구 수곡로 28 (수곡동)",
+    "lat": 36.6148911,
+    "lng": 127.4745811,
+    "kopis_imported": true,
+    "kopis_id": "FC000949",
+    "website": "http://cafe.daum.net/sabyuk/",
+    "phone": "043-286-7979",
+    "seats": 108,
+    "stages": [
+      {
+        "name_ko": "문화공간 새벽 (구. 연극창고 새벽)",
+        "kopis_id": "FC000949-01",
+        "seats": 108
+      }
+    ]
+  },
+  {
+    "name_ko": "북촌창우극장",
+    "address_ko": "서울특별시 종로구 창덕궁길 29-6 (원서동)",
+    "lat": 37.5788675,
+    "lng": 126.98884450000003,
+    "kopis_imported": true,
+    "kopis_id": "FC001066",
+    "website": "https://bcchangwoo.modoo.at/",
+    "phone": "02-747-3809",
+    "seats": 100,
+    "stages": [
+      {
+        "name_ko": "북촌창우극장",
+        "kopis_id": "FC001066-01",
+        "seats": 100
+      }
+    ]
+  },
+  {
+    "name_ko": "KNN시어터",
+    "address_ko": "부산광역시 해운대구 센텀서로 30 KNN타워",
+    "lat": 35.17369,
+    "lng": 129.12690099999998,
+    "kopis_imported": true,
+    "kopis_id": "FC001075",
+    "website": "https://www.instagram.com/knntheater.official/",
+    "phone": "051-664-7880",
+    "seats": 280,
+    "stages": [
+      {
+        "name_ko": "KNN시어터",
+        "kopis_id": "FC001075-01",
+        "seats": 280
+      }
+    ]
+  },
+  {
+    "name_ko": "소극장 혜화당 (구. 까망소극장)",
+    "address_ko": "서울특별시 종로구 대학로12길 63 (동숭동)",
+    "lat": 37.5812279,
+    "lng": 127.00391100000002,
+    "kopis_imported": true,
+    "kopis_id": "FC001085",
+    "website": "http://blog.naver.com/hehwadang",
+    "phone": "02-742-1505",
+    "seats": 115,
+    "stages": [
+      {
+        "name_ko": "소극장 혜화당 (구. 까망소극장)",
+        "kopis_id": "FC001085-01",
+        "seats": 105
+      }
+    ]
+  },
+  {
+    "name_ko": "대학로 스카이씨어터",
+    "address_ko": "서울특별시 종로구 대학로8가길 52 (동숭동)",
+    "lat": 37.5829439,
+    "lng": 127.00262709999993,
+    "kopis_imported": true,
+    "kopis_id": "FC001091",
+    "phone": "070-4106-8889",
+    "seats": 330,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC001091-01",
+        "seats": 200
+      },
+      {
+        "name_ko": "2관(5층 구 JK아트홀)",
+        "kopis_id": "FC001091-02",
+        "seats": 130
+      }
+    ]
+  },
+  {
+    "name_ko": "예술공간 혜화",
+    "address_ko": "서울특별시 종로구 혜화로 10-3 (혜화동)",
+    "lat": 37.586628,
+    "lng": 127.000475,
+    "kopis_imported": true,
+    "kopis_id": "FC001094",
+    "phone": "02-747-9139",
+    "seats": 110,
+    "stages": [
+      {
+        "name_ko": "예술공간 혜화",
+        "kopis_id": "FC001094-01",
+        "seats": 110
+      }
+    ]
+  },
+  {
+    "name_ko": "댕로홀",
+    "address_ko": "서울특별시 종로구 대학로12길 50 (동숭동)",
+    "lat": 37.5818195,
+    "lng": 127.00370980000002,
+    "kopis_imported": true,
+    "kopis_id": "FC001099",
+    "phone": "070-8600-8342",
+    "seats": 83,
+    "stages": [
+      {
+        "name_ko": "댕로홀",
+        "kopis_id": "FC001099-01",
+        "seats": 83
+      }
+    ]
+  },
+  {
+    "name_ko": "소명아트홀 (구.메가폴리스아트홀)",
+    "address_ko": "충청북도 청주시 상당구 중앙로 30 (북문로2가)",
+    "lat": 36.6396573,
+    "lng": 127.4889033,
+    "kopis_imported": true,
+    "kopis_id": "FC001106",
+    "website": "http://somyung.modoo.at/",
+    "phone": "043-222-1434",
+    "seats": 112,
+    "stages": [
+      {
+        "name_ko": "소명아트홀 (구.메가폴리스아트홀)",
+        "kopis_id": "FC001106-01",
+        "seats": 112
+      }
+    ]
+  },
+  {
+    "name_ko": "한국방송회관 코바코홀 (구. 브로드홀)",
+    "address_ko": "서울특별시 양천구 목동동로 233 (목동) 한국방송회관",
+    "lat": 37.5269334,
+    "lng": 126.87138789999995,
+    "kopis_imported": true,
+    "kopis_id": "FC001107",
+    "website": "https://broadcast.kobaco.co.kr/main.jsp",
+    "phone": "070-7581-8902",
+    "seats": 290,
+    "stages": [
+      {
+        "name_ko": "한국방송회관 코바코홀 (구. 브로드홀)",
+        "kopis_id": "FC001107-01",
+        "seats": 290
+      }
+    ]
+  },
+  {
+    "name_ko": "소나무예술극장",
+    "address_ko": "경기도 광명시 하안로288번길 15 (하안동)",
+    "lat": 37.4622125,
+    "lng": 126.88134300000002,
+    "kopis_imported": true,
+    "kopis_id": "FC001130",
+    "website": "https://blog.naver.com/pepe519",
+    "phone": "02-893-6977",
+    "seats": 200,
+    "stages": [
+      {
+        "name_ko": "공연장",
+        "kopis_id": "FC001130-01",
+        "seats": 200
+      }
+    ]
+  },
+  {
+    "name_ko": "아신극장",
+    "address_ko": "대전광역시 중구 대종로 458 (대흥동) 대산빌딩 2-3층",
+    "lat": 36.3256123,
+    "lng": 127.42803779999997,
+    "kopis_imported": true,
+    "kopis_id": "FC001134",
+    "website": "https://asinartcompany.modoo.at/",
+    "phone": "00-1599-9210",
+    "seats": 314,
+    "stages": [
+      {
+        "name_ko": "1관 (3층)",
+        "kopis_id": "FC001134-01",
+        "seats": 120
+      },
+      {
+        "name_ko": "2관 (2층)",
+        "kopis_id": "FC001134-02",
+        "seats": 194
+      }
+    ]
+  },
+  {
+    "name_ko": "안똔체홉극장",
+    "address_ko": "서울특별시 종로구 성균관로3길 23 (명륜3가)",
+    "lat": 37.5830504,
+    "lng": 126.99701000000005,
+    "kopis_imported": true,
+    "kopis_id": "FC001137",
+    "website": "http://www.chekhov.co.kr",
+    "phone": "02-745-8960",
+    "seats": 65,
+    "stages": [
+      {
+        "name_ko": "안똔체홉극장",
+        "kopis_id": "FC001137-01",
+        "seats": 65
+      },
+      {
+        "name_ko": "애플개러지 스튜디오 (1F)",
+        "kopis_id": "FC001137-02"
+      }
+    ]
+  },
+  {
+    "name_ko": "R&J씨어터(구. 연진아트홀)",
+    "address_ko": "서울특별시 종로구 낙산길 14 (동숭동)",
+    "lat": 37.5802937,
+    "lng": 127.00526530000002,
+    "kopis_imported": true,
+    "kopis_id": "FC001142",
+    "phone": "02-747-1912",
+    "seats": 127,
+    "stages": [
+      {
+        "name_ko": "R&J씨어터(구. 연진아트홀)",
+        "kopis_id": "FC001142-01",
+        "seats": 127
+      }
+    ]
+  },
+  {
+    "name_ko": "지즐소극장",
+    "address_ko": "서울특별시 종로구 성균관로4길 42 (명륜2가)",
+    "lat": 37.5847101,
+    "lng": 126.9996688,
+    "kopis_imported": true,
+    "kopis_id": "FC001156",
+    "website": "https://www.facebook.com/pages/%EC%A7%80%EC%A6%90%EC%86%8C%EA%B7%B9%EC%9E%A5/468578863227778",
+    "phone": "010-8596-6296",
+    "seats": 84,
+    "stages": [
+      {
+        "name_ko": "지즐소극장",
+        "kopis_id": "FC001156-01",
+        "seats": 84
+      }
+    ]
+  },
+  {
+    "name_ko": "정극장 (구. M시어터, 구.하모니아트홀)",
+    "address_ko": "서울특별시 종로구 대학로12길 69 (동숭동)",
+    "lat": 37.5818321,
+    "lng": 127.00342699999999,
+    "kopis_imported": true,
+    "kopis_id": "FC001172",
+    "phone": "02-6221-6485",
+    "seats": 118,
+    "stages": [
+      {
+        "name_ko": "정극장 (구. M시어터, 구.하모니아트홀)",
+        "kopis_id": "FC001172-01",
+        "seats": 118
+      }
+    ]
+  },
+  {
+    "name_ko": "브릭스씨어터 (구. 콘텐츠 그라운드)",
+    "address_ko": "서울특별시 종로구 대학로8길 25 (동숭동)",
+    "lat": 37.5809157,
+    "lng": 127.00370029999999,
+    "kopis_imported": true,
+    "kopis_id": "FC001199",
+    "phone": "010-7270-8281",
+    "seats": 202,
+    "stages": [
+      {
+        "name_ko": "브릭스씨어터 (구. 콘텐츠 그라운드)",
+        "kopis_id": "FC001199-01",
+        "seats": 202
+      }
+    ]
+  },
+  {
+    "name_ko": "제이원 씨어터 (구. 서완소극장, 구. 씨어터고리)",
+    "address_ko": "서울특별시 종로구 창경궁로34길 18-12",
+    "lat": 37.5841705,
+    "lng": 127.00042899999994,
+    "kopis_imported": true,
+    "kopis_id": "FC001201",
+    "phone": "02-926-4937",
+    "seats": 98,
+    "stages": [
+      {
+        "name_ko": "제이원 씨어터 (구. 서완소극장, 구. 씨어터고리)",
+        "kopis_id": "FC001201-01",
+        "seats": 98
+      }
+    ]
+  },
+  {
+    "name_ko": "동숭무대소극장",
+    "address_ko": "서울특별시 종로구 혜화로 35 (명륜1가)",
+    "lat": 37.5864426,
+    "lng": 127.00049820000004,
+    "kopis_imported": true,
+    "kopis_id": "FC001203",
+    "website": "http://cafe.naver.com/dsstage",
+    "phone": "010-8299-6553",
+    "seats": 150,
+    "stages": [
+      {
+        "name_ko": "동숭무대소극장",
+        "kopis_id": "FC001203-01",
+        "seats": 150
+      }
+    ]
+  },
+  {
+    "name_ko": "컬쳐씨어터(구. 휴먼시어터)",
+    "address_ko": "서울특별시 종로구 대학로8가길 80 (동숭동)",
+    "lat": 37.5824518,
+    "lng": 127.00325190000001,
+    "kopis_imported": true,
+    "kopis_id": "FC001207",
+    "phone": "010-9012-6001",
+    "seats": 120,
+    "stages": [
+      {
+        "name_ko": "컬쳐씨어터(구. 휴먼시어터)",
+        "kopis_id": "FC001207-01",
+        "seats": 120
+      }
+    ]
+  },
+  {
+    "name_ko": "홍익대 대학로 아트센터",
+    "address_ko": "서울특별시 종로구 대학로 57 (연건동)",
+    "lat": 37.5769696,
+    "lng": 127.00203310000006,
+    "kopis_imported": true,
+    "kopis_id": "FC001208",
+    "website": "http://www.hongikartcenter.com/main.do",
+    "phone": "02-742-0300",
+    "seats": 852,
+    "stages": [
+      {
+        "name_ko": "대극장",
+        "kopis_id": "FC001208-01",
+        "seats": 702
+      },
+      {
+        "name_ko": "소극장",
+        "kopis_id": "FC001208-02",
+        "seats": 150
+      }
+    ]
+  },
+  {
+    "name_ko": "공간아울",
+    "address_ko": "서울특별시 종로구 대학로 120 (동숭동)",
+    "lat": 37.5818372,
+    "lng": 127.00227960000007,
+    "kopis_imported": true,
+    "kopis_id": "FC001209",
+    "phone": "02-3675-0116",
+    "seats": 172,
+    "stages": [
+      {
+        "name_ko": "공간아울",
+        "kopis_id": "FC001209-01",
+        "seats": 172
+      }
+    ]
+  },
+  {
+    "name_ko": "예그린씨어터",
+    "address_ko": "서울특별시 종로구 동숭길 130-5 (동숭동)",
+    "lat": 37.5838441,
+    "lng": 127.00306009999997,
+    "kopis_imported": true,
+    "kopis_id": "FC001212",
+    "website": "http://yegreen.creatorlink.net/",
+    "phone": "02-6673-0100",
+    "seats": 202,
+    "stages": [
+      {
+        "name_ko": "예그린씨어터",
+        "kopis_id": "FC001212-01",
+        "seats": 202
+      }
+    ]
+  },
+  {
+    "name_ko": "소극장 창덕궁",
+    "address_ko": "서울특별시 종로구 창경궁로 227(명륜4가)",
+    "lat": 37.5824263,
+    "lng": 126.9977518,
+    "kopis_imported": true,
+    "kopis_id": "FC001215",
+    "website": "http://www.changgeuk.com/",
+    "phone": "02-742-7278",
+    "seats": 150,
+    "stages": [
+      {
+        "name_ko": "소극장 창덕궁",
+        "kopis_id": "FC001215-01",
+        "seats": 150
+      }
+    ]
+  },
+  {
+    "name_ko": "드림시어터 [대학로]",
+    "address_ko": "서울특별시 종로구 대학로10길 15 - 11",
+    "lat": 37.5822206,
+    "lng": 127.00276359999998,
+    "kopis_imported": true,
+    "kopis_id": "FC001218",
+    "website": "https://bulltheatre.modoo.at/?link=cb6i15sg",
+    "phone": "010-3749-0221",
+    "seats": 126,
+    "stages": [
+      {
+        "name_ko": "소극장",
+        "kopis_id": "FC001218-01",
+        "seats": 126
+      }
+    ]
+  },
+  {
+    "name_ko": "서연아트홀 (구. 인아소극장)",
+    "address_ko": "서울특별시 종로구 창경궁로 258 - 9",
+    "lat": 37.5838644,
+    "lng": 127.00056100000006,
+    "kopis_imported": true,
+    "kopis_id": "FC001223",
+    "phone": "070-5180-5956",
+    "seats": 150,
+    "stages": [
+      {
+        "name_ko": "서연아트홀 (구. 인아소극장)",
+        "kopis_id": "FC001223-01",
+        "seats": 150
+      }
+    ]
+  },
+  {
+    "name_ko": "극장 동국",
+    "address_ko": "서울특별시 종로구 창경궁로 259",
+    "lat": 37.58451489999999,
+    "lng": 127.0000258,
+    "kopis_imported": true,
+    "kopis_id": "FC001226",
+    "website": "https://www.facebook.com/PalyDongGuk",
+    "phone": "02-747-5296",
+    "seats": 82,
+    "stages": [
+      {
+        "name_ko": "극장 동국",
+        "kopis_id": "FC001226-01",
+        "seats": 82
+      }
+    ]
+  },
+  {
+    "name_ko": "하마씨어터(구. 가든씨어터)",
+    "address_ko": "서울특별시 종로구 대학로10길 15 - 11",
+    "lat": 37.5822206,
+    "lng": 127.00276359999998,
+    "kopis_imported": true,
+    "kopis_id": "FC001232",
+    "website": "https://blog.naver.com/hama9123",
+    "phone": "02-766-0830",
+    "seats": 270,
+    "stages": [
+      {
+        "name_ko": "하마씨어터(구. 가든씨어터)",
+        "kopis_id": "FC001232-01",
+        "seats": 270
+      }
+    ]
+  },
+  {
+    "name_ko": "기분좋은극장 [상무지구]",
+    "address_ko": "전남광주통합특별시 서구 상무중앙로 90 (치평동)",
+    "lat": 35.1548601,
+    "lng": 126.84892349999996,
+    "kopis_imported": true,
+    "kopis_id": "FC001234",
+    "website": "http://www.goplay.co.kr/",
+    "phone": "062-374-3304",
+    "seats": 220,
+    "stages": [
+      {
+        "name_ko": "기분좋은극장 [상무지구]",
+        "kopis_id": "FC001234-01",
+        "seats": 220
+      }
+    ]
+  },
+  {
+    "name_ko": "예스24 스테이지(구. DCF대명문화공장)",
+    "address_ko": "서울특별시 종로구 대학로12길 21 (동숭동)",
+    "lat": 37.5827158,
+    "lng": 127.00324840000007,
+    "kopis_imported": true,
+    "kopis_id": "FC001236",
+    "website": "https://yes24stage.com/",
+    "phone": "02-742-9637",
+    "seats": 962,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC001236-01",
+        "seats": 406
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC001236-02",
+        "seats": 301
+      },
+      {
+        "name_ko": "3관(구. 수현재씨어터)",
+        "kopis_id": "FC001236-03",
+        "seats": 255
+      }
+    ]
+  },
+  {
+    "name_ko": "BNK부산은행 조은극장",
+    "address_ko": "부산광역시 중구 구덕로34번길 4 (남포동2가)",
+    "lat": 35.0983004,
+    "lng": 129.03232530000002,
+    "kopis_imported": true,
+    "kopis_id": "FC001246",
+    "website": "http://www.gp-gp.co.kr/",
+    "phone": "00-1588-2757",
+    "seats": 572,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC001246-01",
+        "seats": 245
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC001246-02",
+        "seats": 167
+      },
+      {
+        "name_ko": "스타홀",
+        "kopis_id": "FC001246-03",
+        "seats": 160
+      }
+    ]
+  },
+  {
+    "name_ko": "더 씨어터",
+    "address_ko": "서울특별시 종로구 대학로3길 10 (효제동) 고운빌딩",
+    "lat": 37.5740036,
+    "lng": 127.00164489999997,
+    "kopis_imported": true,
+    "kopis_id": "FC001249",
+    "website": "http://cafe.daum.net/thetheatre",
+    "phone": "02-743-3382",
+    "seats": 96,
+    "stages": [
+      {
+        "name_ko": "더 씨어터",
+        "kopis_id": "FC001249-01",
+        "seats": 96
+      }
+    ]
+  },
+  {
+    "name_ko": "보라 아트홀(구. 지구인아트홀)",
+    "address_ko": "서울특별시 종로구 창경궁로 260 (명륜2가)",
+    "lat": 37.5843848,
+    "lng": 127.00051899999994,
+    "kopis_imported": true,
+    "kopis_id": "FC001250",
+    "phone": "02-745-3641",
+    "seats": 170,
+    "stages": [
+      {
+        "name_ko": "보라 아트홀(구. 지구인아트홀)",
+        "kopis_id": "FC001250-01",
+        "seats": 170
+      }
+    ]
+  },
+  {
+    "name_ko": "노원구민의전당(구. 노원구민회관)",
+    "address_ko": "서울특별시 노원구 동일로 1229 (중계동)",
+    "lat": 37.6389549,
+    "lng": 127.06633260000001,
+    "kopis_imported": true,
+    "kopis_id": "FC001264",
+    "website": "https://www.nowonsc.kr/fmcs/102",
+    "phone": "02-2289-6841",
+    "seats": 679,
+    "stages": [
+      {
+        "name_ko": "공연장",
+        "kopis_id": "FC001264-01",
+        "seats": 679
+      }
+    ]
+  },
+  {
+    "name_ko": "소극장 공유",
+    "address_ko": "서울특별시 종로구 창경궁로 303 (혜화동)",
+    "lat": 37.5875719,
+    "lng": 127.00320060000001,
+    "kopis_imported": true,
+    "kopis_id": "FC001266",
+    "website": "https://theatergongyou.com/",
+    "phone": "010-4879-0255",
+    "seats": 80,
+    "stages": [
+      {
+        "name_ko": "소극장 공유",
+        "kopis_id": "FC001266-01",
+        "seats": 80
+      }
+    ]
+  },
+  {
+    "name_ko": "나다소극장",
+    "address_ko": "부산광역시 남구 용소로40번길 11 (대연동)",
+    "lat": 35.1337216,
+    "lng": 129.10034740000003,
+    "kopis_imported": true,
+    "kopis_id": "FC001287",
+    "website": "http://blog.naver.com/nadatheater",
+    "phone": "070-4842-7558",
+    "seats": 80,
+    "stages": [
+      {
+        "name_ko": "나다소극장",
+        "kopis_id": "FC001287-01",
+        "seats": 80
+      }
+    ]
+  },
+  {
+    "name_ko": "어울림소극장 [원주]",
+    "address_ko": "강원도 원주시 중앙로 27 (인동)",
+    "lat": 37.346246,
+    "lng": 127.95375680000006,
+    "kopis_imported": true,
+    "kopis_id": "FC001288",
+    "phone": "010-5366-4545",
+    "seats": 85,
+    "stages": [
+      {
+        "name_ko": "어울림소극장 [원주]",
+        "kopis_id": "FC001288-01",
+        "seats": 85
+      }
+    ]
+  },
+  {
+    "name_ko": "루미나아트홀 (구.시온아트홀)",
+    "address_ko": "서울특별시 종로구 대학로8가길 52 (동숭동)",
+    "lat": 37.5829439,
+    "lng": 127.00262709999993,
+    "kopis_imported": true,
+    "kopis_id": "FC001298",
+    "website": "https://www.wwww.theblessed.net/",
+    "phone": "070-8719-9106",
+    "seats": 144,
+    "stages": [
+      {
+        "name_ko": "루미나아트홀 (구. 시온아트홀)",
+        "kopis_id": "FC001298-01",
+        "seats": 144
+      }
+    ]
+  },
+  {
+    "name_ko": "신한대학교 벧엘관",
+    "address_ko": "경기도 의정부시 호암로 95 (호원동)",
+    "lat": 37.7094314,
+    "lng": 127.04503030000001,
+    "kopis_imported": true,
+    "kopis_id": "FC001299",
+    "website": "http://www.shinhan.ac.kr/",
+    "phone": "031-870-3114",
+    "seats": 600,
+    "stages": [
+      {
+        "name_ko": "대강당",
+        "kopis_id": "FC001299-01",
+        "seats": 600
+      }
+    ]
+  },
+  {
+    "name_ko": "해피씨어터",
+    "address_ko": "서울특별시 종로구 대학로10길 5 (동숭동)",
+    "lat": 37.5818197,
+    "lng": 127.00255949999996,
+    "kopis_imported": true,
+    "kopis_id": "FC001303",
+    "phone": "02-747-2070",
+    "seats": 200,
+    "stages": [
+      {
+        "name_ko": "해피씨어터",
+        "kopis_id": "FC001303-01",
+        "seats": 200
+      }
+    ]
+  },
+  {
+    "name_ko": "극장 봄 (봄소극장)",
+    "address_ko": "서울특별시 성북구 삼선교로 14 (삼선동1가)",
+    "lat": 37.5875069,
+    "lng": 127.00735239999995,
+    "kopis_imported": true,
+    "kopis_id": "FC001331",
+    "website": "http://theaterbom.modoo.at",
+    "phone": "070-4127-8318",
+    "seats": 55,
+    "stages": [
+      {
+        "name_ko": "극장 봄",
+        "kopis_id": "FC001331-01",
+        "seats": 55
+      }
+    ]
+  },
+  {
+    "name_ko": "후용공연예술센터",
+    "address_ko": "강원도 원주시 문막읍 비야동길 11",
+    "lat": 37.312596,
+    "lng": 127.81722890000003,
+    "kopis_imported": true,
+    "kopis_id": "FC001336",
+    "website": "http://www.hooyongartscentre.com/main.php",
+    "phone": "033-732-0827",
+    "seats": 440,
+    "stages": [
+      {
+        "name_ko": "교실극장",
+        "kopis_id": "FC001336-02",
+        "seats": 120
+      },
+      {
+        "name_ko": "야외공연장",
+        "kopis_id": "FC001336-03",
+        "seats": 200
+      }
+    ]
+  },
+  {
+    "name_ko": "한해랑아트홀",
+    "address_ko": "전라북도 전주시 완산구 홍산중앙로 13 (효자동2가)",
+    "lat": 35.8161628,
+    "lng": 127.10896359999992,
+    "kopis_imported": true,
+    "kopis_id": "FC001365",
+    "website": "http://16444356.cusmore.com/",
+    "phone": "00-1644-4356",
+    "seats": 223,
+    "stages": [
+      {
+        "name_ko": "한해랑아트홀",
+        "kopis_id": "FC001365-01",
+        "seats": 223
+      }
+    ]
+  },
+  {
+    "name_ko": "한국만화박물관",
+    "address_ko": "경기도 부천시 길주로 1 (상동)",
+    "lat": 37.5084357,
+    "lng": 126.7418586,
+    "kopis_imported": true,
+    "kopis_id": "FC001371",
+    "website": "http://www.komacon.kr/comicsmuseum/index.asp",
+    "phone": "032-310-3090",
+    "seats": 386,
+    "stages": [
+      {
+        "name_ko": "만화영화상영관",
+        "kopis_id": "FC001371-01",
+        "seats": 386
+      }
+    ]
+  },
+  {
+    "name_ko": "떼아뜨르 다락 소극장",
+    "address_ko": "인천광역시 중구 신포로27번길 3 (중앙동4가)",
+    "lat": 37.4714118,
+    "lng": 126.62473279999995,
+    "kopis_imported": true,
+    "kopis_id": "FC001375",
+    "website": "http://cafe.daum.net/theatre-dalak",
+    "phone": "032-777-1959",
+    "seats": 90,
+    "stages": [
+      {
+        "name_ko": "떼아뜨르 다락 소극장",
+        "kopis_id": "FC001375-01",
+        "seats": 90
+      }
+    ]
+  },
+  {
+    "name_ko": "아루또소극장 (구. 소담소극장, 구. 코메디컬센터)",
+    "address_ko": "서울특별시 종로구 대학로8가길 48 (동숭동)",
+    "lat": 37.5828996,
+    "lng": 127.00240359999998,
+    "kopis_imported": true,
+    "kopis_id": "FC001379",
+    "phone": "02-6012-2511",
+    "seats": 97,
+    "stages": [
+      {
+        "name_ko": "아루또소극장 (구. 소담소극장, 구. 코메디컬센터)",
+        "kopis_id": "FC001379-01",
+        "seats": 97
+      }
+    ]
+  },
+  {
+    "name_ko": "SH아트홀",
+    "address_ko": "서울특별시 종로구 동숭길 25 (동숭동)",
+    "lat": 37.5798541,
+    "lng": 127.0035752,
+    "kopis_imported": true,
+    "kopis_id": "FC001384",
+    "website": "https://www.facebook.com/sharthall/",
+    "phone": "02-747-2265",
+    "seats": 260,
+    "stages": [
+      {
+        "name_ko": "SH아트홀",
+        "kopis_id": "FC001384-01",
+        "seats": 260
+      }
+    ]
+  },
+  {
+    "name_ko": "여우별아트홀",
+    "address_ko": "대구광역시 중구 동성로3길 35 (삼덕동1가)",
+    "lat": 35.866951,
+    "lng": 128.59729459999994,
+    "kopis_imported": true,
+    "kopis_id": "FC001393",
+    "website": "https://foxstar.modoo.at/",
+    "phone": "010-2875-1931",
+    "seats": 156,
+    "stages": [
+      {
+        "name_ko": "여우별아트홀",
+        "kopis_id": "FC001393-01",
+        "seats": 156
+      }
+    ]
+  },
+  {
+    "name_ko": "광주디자인센터",
+    "address_ko": "전남광주통합특별시 북구 첨단과기로176번길 27 (오룡동)",
+    "lat": 35.2238269,
+    "lng": 126.84684870000001,
+    "kopis_imported": true,
+    "kopis_id": "FC001406",
+    "website": "http://www.gdc.or.kr/",
+    "phone": "062-611-5000",
+    "seats": 300,
+    "stages": [
+      {
+        "name_ko": "이벤트홀",
+        "kopis_id": "FC001406-01",
+        "seats": 300
+      }
+    ]
+  },
+  {
+    "name_ko": "작은극장 다함",
+    "address_ko": "대전광역시 동구 대전로448번길 70 (가오동)",
+    "lat": 36.3074733,
+    "lng": 127.45554930000003,
+    "kopis_imported": true,
+    "kopis_id": "FC001407",
+    "phone": "042-282-2116",
+    "seats": 200,
+    "stages": [
+      {
+        "name_ko": "작은극장 다함",
+        "kopis_id": "FC001407-01",
+        "seats": 200
+      }
+    ]
+  },
+  {
+    "name_ko": "코델아트홀",
+    "address_ko": "서울특별시 종로구 동숭길 78 (동숭동) 지하1층",
+    "lat": 37.5817072,
+    "lng": 127.00428190000002,
+    "kopis_imported": true,
+    "kopis_id": "FC001414",
+    "website": "https://codellarthall.modoo.at/",
+    "phone": "010-6802-1974",
+    "seats": 120,
+    "stages": [
+      {
+        "name_ko": "코델아트홀",
+        "kopis_id": "FC001414-01",
+        "seats": 120
+      }
+    ]
+  },
+  {
+    "name_ko": "플러스씨어터(구. 컬처스페이스 엔유)",
+    "address_ko": "서울특별시 종로구 대학로12길 73 (동숭동)",
+    "lat": 37.5807747,
+    "lng": 127.00396490000003,
+    "kopis_imported": true,
+    "kopis_id": "FC001459",
+    "phone": "02-731-9199",
+    "seats": 314,
+    "stages": [
+      {
+        "name_ko": "플러스씨어터(구. 컬처스페이스 엔유)",
+        "kopis_id": "FC001459-01",
+        "seats": 314
+      }
+    ]
+  },
+  {
+    "name_ko": "상상나라극장",
+    "address_ko": "서울특별시 광진구 능동로 216 (능동)",
+    "lat": 37.5520117,
+    "lng": 127.0787724,
+    "kopis_imported": true,
+    "kopis_id": "FC001462",
+    "website": "https://www.seoulchildrensmuseum.org/",
+    "phone": "02-1600-8534",
+    "seats": 212,
+    "stages": [
+      {
+        "name_ko": "상상나라극장",
+        "kopis_id": "FC001462-01",
+        "seats": 212
+      }
+    ]
+  },
+  {
+    "name_ko": "부산예술대학교 원곡예술관",
+    "address_ko": "부산광역시 남구 못골번영로71번길 74 - 0 부산예술대학",
+    "lat": 35.1424179,
+    "lng": 129.08428709999998,
+    "kopis_imported": true,
+    "kopis_id": "FC001466",
+    "website": "http://www.busanarts.ac.kr/page/main/index.php",
+    "phone": "051-628-3990",
+    "seats": 594,
+    "stages": [
+      {
+        "name_ko": "공연장",
+        "kopis_id": "FC001466-01",
+        "seats": 594
+      }
+    ]
+  },
+  {
+    "name_ko": "링크아트센터드림",
+    "address_ko": "서울특별시 종로구 동숭길 123 (동숭동)",
+    "lat": 37.5820171,
+    "lng": 127.00353629999995,
+    "kopis_imported": true,
+    "kopis_id": "FC001528",
+    "website": "http://blog.naver.com/dreamartcenter",
+    "phone": "02-3481-8843",
+    "seats": 979,
+    "stages": [
+      {
+        "name_ko": "드림 1관",
+        "kopis_id": "FC001528-01",
+        "seats": 352
+      },
+      {
+        "name_ko": "드림 2관",
+        "kopis_id": "FC001528-02",
+        "seats": 211
+      },
+      {
+        "name_ko": "드림 3관",
+        "kopis_id": "FC001528-03",
+        "seats": 211
+      },
+      {
+        "name_ko": "드림 4관",
+        "kopis_id": "FC001528-04",
+        "seats": 205
+      }
+    ]
+  },
+  {
+    "name_ko": "여행자극장",
+    "address_ko": "서울특별시 성북구 성북로5길 9-3 (성북동1가)",
+    "lat": 37.5889086,
+    "lng": 127.00463660000003,
+    "kopis_imported": true,
+    "kopis_id": "FC001529",
+    "website": "https://yohangzatheatre.modoo.at/",
+    "phone": "070-7918-9077",
+    "seats": 100,
+    "stages": [
+      {
+        "name_ko": "여행자극장",
+        "kopis_id": "FC001529-01",
+        "seats": 100
+      }
+    ]
+  },
+  {
+    "name_ko": "엠스테이지 (구.인사아트홀)",
+    "address_ko": "서울특별시 종로구 인사동길 34-1 (관훈동)",
+    "lat": 37.5737858,
+    "lng": 126.98560870000006,
+    "kopis_imported": true,
+    "kopis_id": "FC001535",
+    "website": "https://www.samulnori.xyz/",
+    "phone": "02-2232-7952",
+    "seats": 286,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC001535-01",
+        "seats": 126
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC001535-03"
+      }
+    ]
+  },
+  {
+    "name_ko": "큐씨어터(구. 수상한흥신소전용관)",
+    "address_ko": "서울특별시 종로구 대학로8가길 79 (동숭동)",
+    "lat": 37.5824389,
+    "lng": 127.00354530000004,
+    "kopis_imported": true,
+    "kopis_id": "FC001539",
+    "website": "http://cms6.cku.ac.kr/user/indexSub.do?codyMenuSeq=1908&siteId=media",
+    "phone": "070-4162-8320",
+    "seats": 250,
+    "stages": [
+      {
+        "name_ko": "큐씨어터(구. 수상한흥신소전용관)",
+        "kopis_id": "FC001539-01",
+        "seats": 250
+      }
+    ]
+  },
+  {
+    "name_ko": "롯데마트 어린이소극장 [구미]",
+    "address_ko": "경상북도 구미시 구미대로22길 11 (신평동) 롯데마트 구미점 3층",
+    "lat": 36.1131943,
+    "lng": 128.36526129999993,
+    "kopis_imported": true,
+    "kopis_id": "FC001561",
+    "website": "http://company.lottemart.com/branch/bc/floorView.do?brnchCd=0100129",
+    "phone": "054-440-2490",
+    "seats": 184,
+    "stages": [
+      {
+        "name_ko": "어린이소극장",
+        "kopis_id": "FC001561-01",
+        "seats": 184
+      }
+    ]
+  },
+  {
+    "name_ko": "레미어린이극장 [금천]",
+    "address_ko": "서울특별시 금천구 두산로 71 (독산동)",
+    "lat": 37.4704705,
+    "lng": 126.89566919999993,
+    "kopis_imported": true,
+    "kopis_id": "FC001565",
+    "website": "http://www.reomusical.com/new/main/main.htm",
+    "phone": "02-868-5961",
+    "seats": 194,
+    "stages": [
+      {
+        "name_ko": "레미어린이극장 [금천]",
+        "kopis_id": "FC001565-01",
+        "seats": 194
+      }
+    ]
+  },
+  {
+    "name_ko": "비유아트홀(구. 효천아트센터 그라운드씬)",
+    "address_ko": "서울특별시 종로구 성균관로 87 (명륜1가)",
+    "lat": 37.5899206,
+    "lng": 126.9982675,
+    "kopis_imported": true,
+    "kopis_id": "FC001600",
+    "phone": "02-3676-2352",
+    "seats": 200,
+    "stages": [
+      {
+        "name_ko": "비유아트홀(구. 효천아트센터 그라운드씬)",
+        "kopis_id": "FC001600-01",
+        "seats": 200
+      }
+    ]
+  },
+  {
+    "name_ko": "아트포레스트 아트홀",
+    "address_ko": "서울특별시 종로구 대학로12길 22 (동숭동)",
+    "lat": 37.5825141,
+    "lng": 127.00306330000001,
+    "kopis_imported": true,
+    "kopis_id": "FC001603",
+    "phone": "02-3672-0900",
+    "seats": 367,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC001603-01",
+        "seats": 212
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC001603-02",
+        "seats": 155
+      }
+    ]
+  },
+  {
+    "name_ko": "제주난타극장",
+    "address_ko": "제주특별자치도 제주시 선돌목동길 56-26 (오등동)",
+    "lat": 33.4426234,
+    "lng": 126.53705500000001,
+    "kopis_imported": true,
+    "kopis_id": "FC001617",
+    "website": "http://nanta.i-pmc.co.kr/Nanta/kr/about/nantaTheater04.aspx",
+    "phone": "064-723-8878",
+    "seats": 651,
+    "stages": [
+      {
+        "name_ko": "제주난타극장",
+        "kopis_id": "FC001617-01",
+        "seats": 651
+      }
+    ]
+  },
+  {
+    "name_ko": "창작플랫폼 경험과 상상",
+    "address_ko": "서울특별시 영등포구 선유동2로 56 (당산동5가, 유원제일2차아파트)",
+    "lat": 37.532918,
+    "lng": 126.8988554,
+    "kopis_imported": true,
+    "kopis_id": "FC001631",
+    "website": "https://sites.google.com/view/enitheater2014",
+    "phone": "02-6949-2016",
+    "seats": 50,
+    "stages": [
+      {
+        "name_ko": "창작플랫폼 경험과 상상",
+        "kopis_id": "FC001631-01",
+        "seats": 50
+      }
+    ]
+  },
+  {
+    "name_ko": "레미어린이극장 [울산진장]",
+    "address_ko": "울산광역시 북구 진장유통로 64 (진장동)",
+    "lat": 35.5760407,
+    "lng": 129.35899289999998,
+    "kopis_imported": true,
+    "kopis_id": "FC001666",
+    "website": "http://www.reomusical.com/new/main/main.htm",
+    "phone": "052-288-8799",
+    "seats": 193,
+    "stages": [
+      {
+        "name_ko": "레미어린이극장 [울산진장]",
+        "kopis_id": "FC001666-01",
+        "seats": 193
+      }
+    ]
+  },
+  {
+    "name_ko": "뜻밖의 극장(구. 해우소소극장)",
+    "address_ko": "서울특별시 성북구 동소문로20나길 27 (동선동1가)",
+    "lat": 37.59245,
+    "lng": 127.0181255,
+    "kopis_imported": true,
+    "kopis_id": "FC001671",
+    "website": "https://blog.naver.com/theatre-uex",
+    "phone": "02-921-5080",
+    "seats": 50,
+    "stages": [
+      {
+        "name_ko": "뜻밖의 극장(구. 해우소소극장)",
+        "kopis_id": "FC001671-01",
+        "seats": 50
+      }
+    ]
+  },
+  {
+    "name_ko": "일터 소극장",
+    "address_ko": "부산광역시 동구 자성로141번길 13 (범일동)",
+    "lat": 35.1384481,
+    "lng": 129.06567140000004,
+    "kopis_imported": true,
+    "kopis_id": "FC001676",
+    "phone": "051-635-5370",
+    "seats": 100,
+    "stages": [
+      {
+        "name_ko": "일터 소극장",
+        "kopis_id": "FC001676-01",
+        "seats": 100
+      }
+    ]
+  },
+  {
+    "name_ko": "레미어린이극장 [광주수완]",
+    "address_ko": "전남광주통합특별시 광산구 장신로 98 (장덕동)",
+    "lat": 35.1901523,
+    "lng": 126.82035339999993,
+    "kopis_imported": true,
+    "kopis_id": "FC001678",
+    "website": "http://www.reomusical.com/new/main/main.htm?CPC_REFERER=https%3A%2F%2Fsearch.naver.com%2Fsearch.naver%3Fwhere%3Dnexearch%26sm%3Dtop_sug.pre%26fbm%3D1%26acr%3D1%26acq%3D%2",
+    "phone": "062-975-2860",
+    "seats": 305,
+    "stages": [
+      {
+        "name_ko": "레미어린이극장 [광주수완]",
+        "kopis_id": "FC001678-01",
+        "seats": 305
+      }
+    ]
+  },
+  {
+    "name_ko": "민송아트홀 (구. 브로드웨이아트홀)",
+    "address_ko": "서울특별시 종로구 대학로 144 (혜화동) 중원빌딩 6층",
+    "lat": 37.5839463,
+    "lng": 127.00204540000004,
+    "kopis_imported": true,
+    "kopis_id": "FC001682",
+    "website": "http://www.semyung.ac.kr/smenter/sub05_01.do",
+    "phone": "02-766-8134",
+    "seats": 466,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC001682-01",
+        "seats": 272
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC001682-02",
+        "seats": 194
+      }
+    ]
+  },
+  {
+    "name_ko": "소극장 쇠내골",
+    "address_ko": "충청북도 청주시 상당구 단재로 28",
+    "lat": 36.6246774,
+    "lng": 127.50130059999992,
+    "kopis_imported": true,
+    "kopis_id": "FC001688",
+    "website": "http://himusical.com/",
+    "phone": "010-6889-7388",
+    "seats": 115,
+    "stages": [
+      {
+        "name_ko": "소극장 쇠내골",
+        "kopis_id": "FC001688-01",
+        "seats": 115
+      }
+    ]
+  },
+  {
+    "name_ko": "이수아트홀 [대전]",
+    "address_ko": "대전광역시 서구 문정로 78 (탄방동)",
+    "lat": 36.3464125,
+    "lng": 127.38785259999997,
+    "kopis_imported": true,
+    "kopis_id": "FC001693",
+    "website": "https://isuart.modoo.at/",
+    "phone": "00-1644-4325",
+    "seats": 282,
+    "stages": [
+      {
+        "name_ko": "이수아트홀 [대전]",
+        "kopis_id": "FC000360-03",
+        "seats": 141
+      }
+    ]
+  },
+  {
+    "name_ko": "마루아트홀",
+    "address_ko": "서울특별시 종로구 대학로8가길 30 (동숭동)",
+    "lat": 37.582253,
+    "lng": 127.00254580000001,
+    "kopis_imported": true,
+    "kopis_id": "FC001815",
+    "website": "https://www.instagram.com/my_ps_partner_maruart/",
+    "phone": "070-4618-5753",
+    "seats": 170,
+    "stages": [
+      {
+        "name_ko": "마루아트홀",
+        "kopis_id": "FC001815-01",
+        "seats": 170
+      }
+    ]
+  },
+  {
+    "name_ko": "현대백화점 문화홀 [중동]",
+    "address_ko": "경기도 부천시 원미구 길주로 180 (중동)",
+    "lat": 37.504481,
+    "lng": 126.76095199999997,
+    "kopis_imported": true,
+    "kopis_id": "FC001824",
+    "website": "http://www.ehyundai.com/newCulture/CW/CW000001_V.do",
+    "phone": "032-623-3250",
+    "seats": 500,
+    "stages": [
+      {
+        "name_ko": "현대백화점 문화홀 [중동]",
+        "kopis_id": "FC001824-01",
+        "seats": 500
+      }
+    ]
+  },
+  {
+    "name_ko": "NOL 서경스퀘어(구. 서경대학교 공연예술센터)",
+    "address_ko": "서울특별시 종로구 동숭길 148 (혜화동)",
+    "lat": 37.583521,
+    "lng": 127.002139,
+    "kopis_imported": true,
+    "kopis_id": "FC001877",
+    "website": "https://www.skuniv.ac.kr/main",
+    "phone": "02-940-7114",
+    "seats": 704,
+    "stages": [
+      {
+        "name_ko": "스콘2관",
+        "kopis_id": "FC001877-02",
+        "seats": 264
+      },
+      {
+        "name_ko": "스콘1관",
+        "kopis_id": "FC001877-03",
+        "seats": 440
+      }
+    ]
+  },
+  {
+    "name_ko": "달밤엔씨어터",
+    "address_ko": "서울특별시 종로구 대학로14길 18-2 (혜화동)",
+    "lat": 37.5839551,
+    "lng": 127.00265549999995,
+    "kopis_imported": true,
+    "kopis_id": "FC001884",
+    "website": "https://www.instagram.com/dbncom/",
+    "phone": "02-985-5654",
+    "seats": 139,
+    "stages": [
+      {
+        "name_ko": "달밤엔씨어터",
+        "kopis_id": "FC001884-01",
+        "seats": 109
+      }
+    ]
+  },
+  {
+    "name_ko": "해바라기소극장 [부산]",
+    "address_ko": "부산광역시 남구 용소로13번길 30 (대연동)",
+    "lat": 35.1367693,
+    "lng": 129.1022655,
+    "kopis_imported": true,
+    "kopis_id": "FC001920",
+    "phone": "00-1600-1716",
+    "seats": 119,
+    "stages": [
+      {
+        "name_ko": "해바라기소극장 [부산]",
+        "kopis_id": "FC001920-01",
+        "seats": 119
+      }
+    ]
+  },
+  {
+    "name_ko": "더 서울라이티움 (갤러리아포레)",
+    "address_ko": "서울특별시 성동구 서울숲2길 32-14 (성수동1가)",
+    "lat": 37.5457838,
+    "lng": 127.0424798,
+    "kopis_imported": true,
+    "kopis_id": "FC002012",
+    "website": "http://www.seouliteum.com/",
+    "phone": "02-516-2513",
+    "seats": 800,
+    "stages": [
+      {
+        "name_ko": "G층 전용관",
+        "kopis_id": "FC002012-01",
+        "seats": 800
+      },
+      {
+        "name_ko": "더페이지 갤러리",
+        "kopis_id": "FC002012-02"
+      }
+    ]
+  },
+  {
+    "name_ko": "김포한강괜찮은홀",
+    "address_ko": "경기도 김포시 양촌읍 석모로 103 (석모리)",
+    "lat": 37.651561,
+    "lng": 126.6394602,
+    "kopis_imported": true,
+    "kopis_id": "FC002017",
+    "phone": "070-8886-2516",
+    "seats": 110,
+    "stages": [
+      {
+        "name_ko": "김포한강괜찮은홀",
+        "kopis_id": "FC002017-01",
+        "seats": 110
+      }
+    ]
+  },
+  {
+    "name_ko": "NC소극장 [안산고잔]",
+    "address_ko": "경기도 안산시 단원구 광덕대로 194 (고잔동)",
+    "lat": 37.3138933,
+    "lng": 126.8310464,
+    "kopis_imported": true,
+    "kopis_id": "FC002055",
+    "website": "https://blog.naver.com/manimani_ansan",
+    "phone": "031-414-2100",
+    "seats": 200,
+    "stages": [
+      {
+        "name_ko": "NC소극장 [안산고잔]",
+        "kopis_id": "FC002055-01",
+        "seats": 200
+      }
+    ]
+  },
+  {
+    "name_ko": "우리소극장 [의정부]",
+    "address_ko": "경기도 의정부시 용민로 483 (민락동)",
+    "lat": 37.7507781,
+    "lng": 127.1181088,
+    "kopis_imported": true,
+    "kopis_id": "FC002061",
+    "website": "https://woorihall.modoo.at/",
+    "phone": "010-3954-5899",
+    "seats": 50,
+    "stages": [
+      {
+        "name_ko": "우리소극장 [의정부]",
+        "kopis_id": "FC002061-01",
+        "seats": 50
+      }
+    ]
+  },
+  {
+    "name_ko": "업스테이지 (UP Stage)",
+    "address_ko": "서울특별시 종로구 동숭길 41 (동숭동)",
+    "lat": 37.5801085,
+    "lng": 127.0042703,
+    "kopis_imported": true,
+    "kopis_id": "FC002072",
+    "website": "https://www.spacecloud.kr/space/30147",
+    "phone": "070-4792-8342",
+    "seats": 153,
+    "stages": [
+      {
+        "name_ko": "업스테이지 (UP Stage)",
+        "kopis_id": "FC002072-01",
+        "seats": 153
+      }
+    ]
+  },
+  {
+    "name_ko": "롯데백화점 [영등포]",
+    "address_ko": "서울특별시 영등포구 경인로 846 (영등포동 618-496)",
+    "lat": 37.5648082,
+    "lng": 126.9810886,
+    "kopis_imported": true,
+    "kopis_id": "FC002120",
+    "website": "https://www.lotteshopping.com/branchShopGuide/storeInfoSub?cstrCd=0010&brndCd=B220104&cstrShopNo=SHP00000000000000030&flrCd=10",
+    "phone": "02-771-2500",
+    "seats": 374,
+    "stages": [
+      {
+        "name_ko": "문화홀",
+        "kopis_id": "FC002120-01",
+        "seats": 374
+      }
+    ]
+  },
+  {
+    "name_ko": "해녀의부엌",
+    "address_ko": "제주특별자치도 제주시 구좌읍 해맞이해안로 2265",
+    "lat": 33.4978223,
+    "lng": 126.9121785,
+    "kopis_imported": true,
+    "kopis_id": "FC002139",
+    "website": "http://www.haenyeo.space/",
+    "seats": 34,
+    "stages": [
+      {
+        "name_ko": "해녀의부엌",
+        "kopis_id": "FC002139-01",
+        "seats": 34
+      }
+    ]
+  },
+  {
+    "name_ko": "창원과학체험관",
+    "address_ko": "경상남도 창원시 성산구 충혼로72번길 16 (중앙동)",
+    "lat": 35.2303295,
+    "lng": 128.6615066,
+    "kopis_imported": true,
+    "kopis_id": "FC002179",
+    "website": "https://www.cwsc.go.kr/main/main.php",
+    "phone": "055-267-2676",
+    "seats": 180,
+    "stages": [
+      {
+        "name_ko": "다목적강당",
+        "kopis_id": "FC002179-01",
+        "seats": 160
+      },
+      {
+        "name_ko": "제2강의실",
+        "kopis_id": "FC002179-02",
+        "seats": 20
+      },
+      {
+        "name_ko": "야외북카페",
+        "kopis_id": "FC002179-03"
+      }
+    ]
+  },
+  {
+    "name_ko": "블라인드아트홀",
+    "address_ko": "서울특별시 광진구 아차산로 331-1 (자양동)",
+    "lat": 37.5376806,
+    "lng": 127.0799086,
+    "kopis_imported": true,
+    "kopis_id": "FC002219",
+    "website": "http://blindarthall.com/",
+    "phone": "070-8254-2182",
+    "seats": 70,
+    "stages": [
+      {
+        "name_ko": "블라인드아트홀",
+        "kopis_id": "FC002219-01",
+        "seats": 70
+      }
+    ]
+  },
+  {
+    "name_ko": "광야아트센터",
+    "address_ko": "서울특별시 강남구 선릉로 806 (청담동)",
+    "lat": 37.5238653,
+    "lng": 127.0396166,
+    "kopis_imported": true,
+    "kopis_id": "FC002226",
+    "website": "https://stgwangya.modoo.at/",
+    "phone": "02-741-9182",
+    "seats": 216,
+    "stages": [
+      {
+        "name_ko": "광야아트센터",
+        "kopis_id": "FC002226-01",
+        "seats": 216
+      }
+    ]
+  },
+  {
+    "name_ko": "대구마술극장 (블루마술극장)",
+    "address_ko": "대구광역시 달성군 화원읍 비슬로520길 6",
+    "lat": 35.8035367,
+    "lng": 128.5002487,
+    "kopis_imported": true,
+    "kopis_id": "FC002452",
+    "phone": "010-2536-0599",
+    "seats": 60,
+    "stages": [
+      {
+        "name_ko": "대구마술극장 (블루마술극장)",
+        "kopis_id": "FC002452-01",
+        "seats": 60
+      }
+    ]
+  },
+  {
+    "name_ko": "군포시평생학습원",
+    "address_ko": "경기도 군포시 고산로 263 (당동)",
+    "lat": 37.3463508,
+    "lng": 126.9430831,
+    "kopis_imported": true,
+    "kopis_id": "FC002471",
+    "website": "https://www.happygp.or.kr/",
+    "phone": "031-390-3050",
+    "seats": 87,
+    "stages": [
+      {
+        "name_ko": "상상극장",
+        "kopis_id": "FC002471-01",
+        "seats": 87
+      }
+    ]
+  },
+  {
+    "name_ko": "뉴코아소극장 [부천]",
+    "address_ko": "경기도 부천시 송내대로 239 (상동)",
+    "lat": 37.5041199,
+    "lng": 126.7566315,
+    "kopis_imported": true,
+    "kopis_id": "FC002478",
+    "website": "https://nc123.modoo.at/",
+    "phone": "032-624-8120",
+    "seats": 160,
+    "stages": [
+      {
+        "name_ko": "뉴코아소극장 [부천]",
+        "kopis_id": "FC002478-01",
+        "seats": 160
+      }
+    ]
+  },
+  {
+    "name_ko": "창작공간 기차",
+    "address_ko": "대구광역시 남구 양지로 114 (대명동)",
+    "lat": 35.8514637,
+    "lng": 128.5798559,
+    "kopis_imported": true,
+    "kopis_id": "FC002543",
+    "phone": "053-286-7879",
+    "seats": 70,
+    "stages": [
+      {
+        "name_ko": "창작공간 기차",
+        "kopis_id": "FC002543-01",
+        "seats": 70
+      }
+    ]
+  },
+  {
+    "name_ko": "씨어터 쿰",
+    "address_ko": "서울특별시 종로구 창경궁로 253-7 (명륜2가)",
+    "lat": 37.5844442,
+    "lng": 126.9994928,
+    "kopis_imported": true,
+    "kopis_id": "FC002588",
+    "phone": "02-6085-0015",
+    "seats": 111,
+    "stages": [
+      {
+        "name_ko": "씨어터 쿰",
+        "kopis_id": "FC002588-01",
+        "seats": 111
+      }
+    ]
+  },
+  {
+    "name_ko": "성수 소극장(일루미 스튜디오)",
+    "address_ko": "서울특별시 성동구 성덕정길 135-1 (성수동2가)",
+    "lat": 37.5366733,
+    "lng": 127.0584054,
+    "kopis_imported": true,
+    "kopis_id": "FC002589",
+    "website": "https://blog.naver.com/illumestudio",
+    "phone": "02-6396-5785",
+    "seats": 90,
+    "stages": [
+      {
+        "name_ko": "성수 소극장(일루미 스튜디오)",
+        "kopis_id": "FC002589-01",
+        "seats": 90
+      }
+    ]
+  },
+  {
+    "name_ko": "공간소극장 [대연역]",
+    "address_ko": "부산광역시 남구 수영로 지하 242 (대연동)",
+    "lat": 35.1342618,
+    "lng": 129.0944425,
+    "kopis_imported": true,
+    "kopis_id": "FC002674",
+    "website": "http://cafe.naver.com/ggtheater",
+    "phone": "051-611-8518",
+    "seats": 60,
+    "stages": [
+      {
+        "name_ko": "공간소극장 [대연역]",
+        "kopis_id": "FC002674-01",
+        "seats": 60
+      }
+    ]
+  },
+  {
+    "name_ko": "소극장 플랫폼74",
+    "address_ko": "서울특별시 종로구 동숭길 74 (동숭동)",
+    "lat": 37.5815333,
+    "lng": 127.0043015,
+    "kopis_imported": true,
+    "kopis_id": "FC002677",
+    "phone": "010-5150-9402",
+    "seats": 70,
+    "stages": [
+      {
+        "name_ko": "소극장 플랫폼74",
+        "kopis_id": "FC002677-01",
+        "seats": 70
+      }
+    ]
+  },
+  {
+    "name_ko": "라온아트홀",
+    "address_ko": "서울특별시 종로구 대학로10길 11 (동숭동)",
+    "lat": 37.581853,
+    "lng": 127.0028053,
+    "kopis_imported": true,
+    "kopis_id": "FC002760",
+    "seats": 206,
+    "stages": [
+      {
+        "name_ko": "라온아트홀",
+        "kopis_id": "FC002760-01",
+        "seats": 206
+      }
+    ]
+  },
+  {
+    "name_ko": "어댑터씨어터 1관 (구.어댑터플레이스)",
+    "address_ko": "부산광역시 수영구 광안해변로 193 (광안동)",
+    "lat": 35.1516557,
+    "lng": 129.1167408,
+    "kopis_imported": true,
+    "kopis_id": "FC002763",
+    "website": "http://www.adapter.theater",
+    "phone": "051-911-1447",
+    "seats": 80,
+    "stages": [
+      {
+        "name_ko": "어댑터씨어터 1관",
+        "kopis_id": "FC002763-01",
+        "seats": 80
+      }
+    ]
+  },
+  {
+    "name_ko": "후암스테이지",
+    "address_ko": "서울특별시 종로구 대학로11길 23 (명륜4가)",
+    "lat": 37.5820588,
+    "lng": 127.0004181,
+    "kopis_imported": true,
+    "kopis_id": "FC002777",
+    "website": "https://m.cafe.daum.net/mimania",
+    "seats": 230,
+    "stages": [
+      {
+        "name_ko": "후암스테이지 (구. 마라카 3관, 오씨어터)",
+        "kopis_id": "FC002777-01",
+        "seats": 115
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC002777-03"
+      }
+    ]
+  },
+  {
+    "name_ko": "후암씨어터(콘텐츠룸)",
+    "address_ko": "서울특별시 종로구 대학로11길 23 (명륜4가)",
+    "lat": 37.5820588,
+    "lng": 127.0004181,
+    "kopis_imported": true,
+    "kopis_id": "FC002782",
+    "seats": 100,
+    "stages": [
+      {
+        "name_ko": "후암씨어터(콘텐츠룸)",
+        "kopis_id": "FC002782-01",
+        "seats": 100
+      }
+    ]
+  },
+  {
+    "name_ko": "맥거핀 서교",
+    "address_ko": "서울특별시 마포구 양화로7길 28(서교동)",
+    "lat": 37.5519656,
+    "lng": 126.9146894,
+    "kopis_imported": true,
+    "kopis_id": "FC002815",
+    "phone": "010-8324-8454",
+    "stages": [
+      {
+        "name_ko": "맥거핀 서교",
+        "kopis_id": "FC002815-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "설렘아트홀",
+    "address_ko": "서울특별시 광진구 능동로19길 23(화양동)",
+    "lat": 37.5470491,
+    "lng": 127.0723822,
+    "kopis_imported": true,
+    "kopis_id": "FC002819",
+    "website": "https://arthallserlem.modoo.at/",
+    "phone": "010-3518-7843",
+    "seats": 55,
+    "stages": [
+      {
+        "name_ko": "설렘아트홀",
+        "kopis_id": "FC002819-01",
+        "seats": 55
+      }
+    ]
+  },
+  {
+    "name_ko": "우리소극장 [대학로]",
+    "address_ko": "서울특별시 종로구 이화장길 86-11(동숭동)",
+    "lat": 37.5792262,
+    "lng": 127.0051573,
+    "kopis_imported": true,
+    "kopis_id": "FC002820",
+    "website": "https://blog.naver.com/marupro01",
+    "phone": "070-4618-5632",
+    "seats": 114,
+    "stages": [
+      {
+        "name_ko": "우리소극장 [대학로]",
+        "kopis_id": "FC002820-01",
+        "seats": 114
+      }
+    ]
+  },
+  {
+    "name_ko": "초록씨어터",
+    "address_ko": "서울특별시 종로구 대학로 128(동숭동)",
+    "lat": 37.5827051,
+    "lng": 127.0021572,
+    "kopis_imported": true,
+    "kopis_id": "FC002854",
+    "website": "https://parangtheatre.modoo.at/",
+    "phone": "070-4870-1931",
+    "seats": 160,
+    "stages": [
+      {
+        "name_ko": "초록씨어터",
+        "kopis_id": "FC002854-01",
+        "seats": 160
+      }
+    ]
+  },
+  {
+    "name_ko": "소극장 빨간객석",
+    "address_ko": "경상남도 창원시 마산합포구 오동동14길 62(오동동)",
+    "lat": 35.2057603,
+    "lng": 128.5826597,
+    "kopis_imported": true,
+    "kopis_id": "FC002881",
+    "website": "https://m.blog.naver.com/gandhi2003",
+    "phone": "010-4507-6271",
+    "seats": 50,
+    "stages": [
+      {
+        "name_ko": "소극장 빨간객석",
+        "kopis_id": "FC002881-01",
+        "seats": 50
+      }
+    ]
+  },
+  {
+    "name_ko": "김영오 아트센터",
+    "address_ko": "전라북도 전주시 완산구 홍산북로 23-9(효자동2가)",
+    "lat": 35.818148,
+    "lng": 127.1042953,
+    "kopis_imported": true,
+    "kopis_id": "FC002905",
+    "website": "https://blog.naver.com/kyoartcenter",
+    "phone": "063-227-8287",
+    "seats": 190,
+    "stages": [
+      {
+        "name_ko": "김영오 아트센터",
+        "kopis_id": "FC002905-01",
+        "seats": 190
+      }
+    ]
+  },
+  {
+    "name_ko": "아스가르드 씨어터 (구. 낙산씨어터)",
+    "address_ko": "서울특별시 종로구 동숭길 140(혜화동)",
+    "lat": 37.5836705,
+    "lng": 127.0025639,
+    "kopis_imported": true,
+    "kopis_id": "FC002932",
+    "phone": "02-6012-2511",
+    "seats": 92,
+    "stages": [
+      {
+        "name_ko": "아스가르드 씨어터 (구. 낙산씨어터)",
+        "kopis_id": "FC002932-01",
+        "seats": 92
+      }
+    ]
+  },
+  {
+    "name_ko": "스튜디오 블루",
+    "address_ko": "서울특별시 종로구 대학로8가길 80(동숭동)",
+    "lat": 37.5824773,
+    "lng": 127.003268,
+    "kopis_imported": true,
+    "kopis_id": "FC002989",
+    "phone": "02-725-9207",
+    "seats": 180,
+    "stages": [
+      {
+        "name_ko": "스튜디오 블루",
+        "kopis_id": "FC002989-01",
+        "seats": 180
+      }
+    ]
+  },
+  {
+    "name_ko": "서울문화재단",
+    "address_ko": "서울특별시 종로구 동숭길 122(동숭동)",
+    "lat": 37.583699,
+    "lng": 127.0037167,
+    "kopis_imported": true,
+    "kopis_id": "FC003018",
+    "website": "https://www.sfac.or.kr/site/SFAC_KOR/09/10911010000002021111611.jsp",
+    "phone": "02-758-2145",
+    "seats": 462,
+    "stages": [
+      {
+        "name_ko": "대학로극장 쿼드 (예술청)",
+        "kopis_id": "FC003018-01",
+        "seats": 372
+      },
+      {
+        "name_ko": "프로젝트룸 (5층)",
+        "kopis_id": "FC003018-02",
+        "seats": 50
+      },
+      {
+        "name_ko": "주식회사 지옥관리(1,2층)",
+        "kopis_id": "FC003018-03"
+      },
+      {
+        "name_ko": "렉처룸(아고라)",
+        "kopis_id": "FC003018-04",
+        "seats": 40
+      },
+      {
+        "name_ko": "세미나실",
+        "kopis_id": "FC003018-05"
+      }
+    ]
+  },
+  {
+    "name_ko": "제나아트홀 (구. 룸씨어터)",
+    "address_ko": "서울특별시 종로구 대학로10길 12(동숭동) 지하1층",
+    "lat": 37.5816149,
+    "lng": 127.0028075,
+    "kopis_imported": true,
+    "kopis_id": "FC003171",
+    "seats": 204,
+    "stages": [
+      {
+        "name_ko": "제나아트홀 (구. 룸씨어터)",
+        "kopis_id": "FC003171-01",
+        "seats": 204
+      }
+    ]
+  },
+  {
+    "name_ko": "아트하우스",
+    "address_ko": "서울특별시 종로구 대학로10길 26(동숭동)",
+    "lat": 37.5816067,
+    "lng": 127.0037204,
+    "kopis_imported": true,
+    "kopis_id": "FC003224",
+    "seats": 212,
+    "stages": [
+      {
+        "name_ko": "아트하우스",
+        "kopis_id": "FC003224-01",
+        "seats": 212
+      }
+    ]
+  },
+  {
+    "name_ko": "링크아트센터",
+    "address_ko": "서울특별시 종로구 대학로14길 29(혜화동)",
+    "lat": 37.5846899,
+    "lng": 127.0022947,
+    "kopis_imported": true,
+    "kopis_id": "FC003244",
+    "seats": 860,
+    "stages": [
+      {
+        "name_ko": "페이코홀",
+        "kopis_id": "FC003244-01",
+        "seats": 470
+      },
+      {
+        "name_ko": "벅스홀",
+        "kopis_id": "FC003244-02",
+        "seats": 390
+      }
+    ]
+  },
+  {
+    "name_ko": "스타스테이지",
+    "address_ko": "서울특별시 종로구 대학로12길 15(동숭동)",
+    "lat": 37.5827347,
+    "lng": 127.002845,
+    "kopis_imported": true,
+    "kopis_id": "FC003274",
+    "phone": "010-3239-0523",
+    "seats": 204,
+    "stages": [
+      {
+        "name_ko": "스타스테이지",
+        "kopis_id": "FC003274-01",
+        "seats": 204
+      }
+    ]
+  },
+  {
+    "name_ko": "경상대학교 칠암캠퍼스",
+    "address_ko": "경상남도 진주시 동진로 33(칠암동)",
+    "lat": 35.1792659,
+    "lng": 128.0920809,
+    "kopis_imported": true,
+    "kopis_id": "FC003302",
+    "phone": "055-751-3114",
+    "seats": 400,
+    "stages": [
+      {
+        "name_ko": "대강당",
+        "kopis_id": "FC003302-01",
+        "seats": 400
+      }
+    ]
+  },
+  {
+    "name_ko": "P&F 씨어터",
+    "address_ko": "인천광역시 제물포구 차이나타운로52번길 15 (선린동)",
+    "lat": 37.475004,
+    "lng": 126.617836,
+    "kopis_imported": true,
+    "kopis_id": "FC003303",
+    "stages": [
+      {
+        "name_ko": "P&F 씨어터",
+        "kopis_id": "FC003303-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "김수현드라마아트홀",
+    "address_ko": "충청북도 청주시 상당구 우암산로41번길 21(수동)",
+    "lat": 36.6413094,
+    "lng": 127.4941215,
+    "kopis_imported": true,
+    "kopis_id": "FC003362",
+    "website": "http://kimsoohyundrama.org/",
+    "phone": "043-225-9262",
+    "seats": 115,
+    "stages": [
+      {
+        "name_ko": "김수현드라마아트홀",
+        "kopis_id": "FC003362-01",
+        "seats": 115
+      }
+    ]
+  },
+  {
+    "name_ko": "도토리씨어터",
+    "address_ko": "서울특별시 종로구 대학로12길 63(동숭동)",
+    "lat": 37.5812241,
+    "lng": 127.0040212,
+    "kopis_imported": true,
+    "kopis_id": "FC003374",
+    "seats": 232,
+    "stages": [
+      {
+        "name_ko": "핫식스 1관",
+        "kopis_id": "FC003374-01",
+        "seats": 126
+      },
+      {
+        "name_ko": "너목들 2관",
+        "kopis_id": "FC003374-02",
+        "seats": 106
+      }
+    ]
+  },
+  {
+    "name_ko": "오마이갓 전용관",
+    "address_ko": "서울특별시 종로구 동숭길 68 (동숭동)",
+    "lat": 37.5813131,
+    "lng": 127.0043055,
+    "kopis_imported": true,
+    "kopis_id": "FC003396",
+    "seats": 78,
+    "stages": [
+      {
+        "name_ko": "오마이갓 전용관",
+        "kopis_id": "FC003396-01",
+        "seats": 78
+      }
+    ]
+  },
+  {
+    "name_ko": "신포아트홀",
+    "address_ko": "인천광역시 중구 신포로31번길 6 (관동3가)",
+    "lat": 37.4719449,
+    "lng": 126.6252219,
+    "kopis_imported": true,
+    "kopis_id": "FC003425",
+    "website": "https://blog.naver.com/n9016",
+    "phone": "032-514-2150",
+    "seats": 50,
+    "stages": [
+      {
+        "name_ko": "신포아트홀",
+        "kopis_id": "FC003425-01",
+        "seats": 50
+      }
+    ]
+  },
+  {
+    "name_ko": "롯데월드",
+    "address_ko": "서울특별시 송파구 올림픽로 240 (잠실동)",
+    "lat": 37.5113096,
+    "lng": 127.0981418,
+    "kopis_imported": true,
+    "kopis_id": "FC003502",
+    "stages": [
+      {
+        "name_ko": "민속박물관",
+        "kopis_id": "FC003502-01"
+      },
+      {
+        "name_ko": "국가유산체험센터",
+        "kopis_id": "FC003502-02"
+      }
+    ]
+  },
+  {
+    "name_ko": "롯데마트 [월드컵]",
+    "address_ko": "전남광주통합특별시 서구 금화로 240 (풍암동)",
+    "lat": 35.1336461,
+    "lng": 126.8748299,
+    "kopis_imported": true,
+    "kopis_id": "FC003589",
+    "seats": 50,
+    "stages": [
+      {
+        "name_ko": "행복을 주는 가족극장",
+        "kopis_id": "FC003589-01",
+        "seats": 50
+      }
+    ]
+  },
+  {
+    "name_ko": "상상플레이스 여순광점(여수 웅천 트리마제벨마레 2305호)",
+    "address_ko": "전남광주통합특별시 여수시 여문문화1길 36 (여서동)",
+    "lat": 34.752993,
+    "lng": 127.703683,
+    "kopis_imported": true,
+    "kopis_id": "FC003658",
+    "stages": [
+      {
+        "name_ko": "상상플레이스 여순광점",
+        "kopis_id": "FC003658-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "명륜아트홀",
+    "address_ko": "서울특별시 종로구 성균관로 48-2 (명륜1가)",
+    "lat": 37.586808,
+    "lng": 126.9967585,
+    "kopis_imported": true,
+    "kopis_id": "FC003682",
+    "seats": 119,
+    "stages": [
+      {
+        "name_ko": "명륜아트홀",
+        "kopis_id": "FC003682-01",
+        "seats": 119
+      }
+    ]
+  },
+  {
+    "name_ko": "한바탕 소극장",
+    "address_ko": "서울특별시 송파구 송이로32길 19 (문정동)",
+    "lat": 37.4882251,
+    "lng": 127.1277366,
+    "kopis_imported": true,
+    "kopis_id": "FC003776",
+    "stages": [
+      {
+        "name_ko": "한바탕 소극장",
+        "kopis_id": "FC003776-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "아라아트홀",
+    "address_ko": "서울특별시 종로구 대학로8가길 30 (동숭동)",
+    "lat": 37.582294,
+    "lng": 127.0025606,
+    "kopis_imported": true,
+    "kopis_id": "FC003839",
+    "stages": [
+      {
+        "name_ko": "아라아트홀",
+        "kopis_id": "FC003839-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "대학로 무하아트센터",
+    "address_ko": "서울특별시 종로구 이화장길 72 (동숭동)",
+    "lat": 37.5784995,
+    "lng": 127.0046477,
+    "kopis_imported": true,
+    "kopis_id": "FC003868",
+    "seats": 164,
+    "stages": [
+      {
+        "name_ko": "대학로 무하아트센터",
+        "kopis_id": "FC003868-01",
+        "seats": 164
+      },
+      {
+        "name_ko": "2관(2F)",
+        "kopis_id": "FC003868-02"
+      }
+    ]
+  },
+  {
+    "name_ko": "더더더",
+    "address_ko": "서울특별시 중구 을지로38길 9-4 (광희동1가)",
+    "lat": 37.5660433,
+    "lng": 127.0039785,
+    "kopis_imported": true,
+    "kopis_id": "FC003918",
+    "stages": [
+      {
+        "name_ko": "더더더",
+        "kopis_id": "FC003918-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "소다아트홀",
+    "address_ko": "경기도 김포시 김포한강9로75번길 180 (구래동, 두원타워)",
+    "lat": 37.6449162,
+    "lng": 126.6244803,
+    "kopis_imported": true,
+    "kopis_id": "FC003921",
+    "stages": [
+      {
+        "name_ko": "소다아트홀",
+        "kopis_id": "FC003921-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "사랑새아트홀",
+    "address_ko": "경상남도 창원시 성산구 용지로169번길 11-26 (용호동)",
+    "lat": 35.2297216,
+    "lng": 128.680144,
+    "kopis_imported": true,
+    "kopis_id": "FC003932",
+    "website": "https://www.instagram.com/lovebirds_arthall/",
+    "stages": [
+      {
+        "name_ko": "사랑새아트홀",
+        "kopis_id": "FC003932-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "어댑터씨어터 2관",
+    "address_ko": "부산광역시 수영구 광남로 102 (광안동, 에이스 로얄 팰리스)",
+    "lat": 35.1508961,
+    "lng": 129.1154563,
+    "kopis_imported": true,
+    "kopis_id": "FC003956",
+    "website": "https://adapter.theater/index",
+    "seats": 92,
+    "stages": [
+      {
+        "name_ko": "어댑터씨어터 2관",
+        "kopis_id": "FC003956-01",
+        "seats": 92
+      }
+    ]
+  },
+  {
+    "name_ko": "송도 건원테크노큐브",
+    "address_ko": "인천광역시 연수구 송도과학로16번길 13-18 (송도동)",
+    "lat": 37.3810207,
+    "lng": 126.6608134,
+    "kopis_imported": true,
+    "kopis_id": "FC003987",
+    "seats": 80,
+    "stages": [
+      {
+        "name_ko": "송도 건원테크노큐브",
+        "kopis_id": "FC003987-01",
+        "seats": 80
+      },
+      {
+        "name_ko": "마술극장 (B1)",
+        "kopis_id": "FC003987-02"
+      }
+    ]
+  },
+  {
+    "name_ko": "라온씨어터",
+    "address_ko": "서울특별시 종로구 대학로10길 12 (동숭동) 3층",
+    "lat": 37.5816149,
+    "lng": 127.0028075,
+    "kopis_imported": true,
+    "kopis_id": "FC004018",
+    "stages": [
+      {
+        "name_ko": "라온씨어터",
+        "kopis_id": "FC004018-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "카페 모베터블루스",
+    "address_ko": "서울특별시 종로구 동숭4길 4 (동숭동)",
+    "lat": 37.5830523,
+    "lng": 127.0039951,
+    "kopis_imported": true,
+    "kopis_id": "FC004060",
+    "stages": [
+      {
+        "name_ko": "카페 모베터블루스",
+        "kopis_id": "FC004060-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "시윤아트홀",
+    "address_ko": "서울특별시 종로구 대학로 116 (동숭동)",
+    "lat": 37.5815327,
+    "lng": 127.0023365,
+    "kopis_imported": true,
+    "kopis_id": "FC004075",
+    "phone": "02-1661-3123",
+    "stages": [
+      {
+        "name_ko": "시윤아트홀 (B1)",
+        "kopis_id": "FC004075-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "든해소극장 (구. 모모씨어터)",
+    "address_ko": "서울특별시 종로구 성균관로 15-8 (명륜3가)",
+    "lat": 37.5839742,
+    "lng": 126.9972423,
+    "kopis_imported": true,
+    "kopis_id": "FC004098",
+    "stages": [
+      {
+        "name_ko": "든해소극장 (구. 모모씨어터) (B1)",
+        "kopis_id": "FC004098-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "TOUCH FIVE 전용관",
+    "address_ko": "서울특별시 마포구 와우산로 76-1 (서교동)",
+    "lat": 37.551274,
+    "lng": 126.9235668,
+    "kopis_imported": true,
+    "kopis_id": "FC004129",
+    "stages": [
+      {
+        "name_ko": "TOUCH FIVE 전용관",
+        "kopis_id": "FC004129-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "유어타입 본점",
+    "address_ko": "부산광역시 수영구 광남로 157 (광안동) 2층",
+    "lat": 35.155379,
+    "lng": 129.1180795,
+    "kopis_imported": true,
+    "kopis_id": "FC004167",
+    "stages": [
+      {
+        "name_ko": "유어타입 본점",
+        "kopis_id": "FC004167-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "브이씨어터",
+    "address_ko": "서울특별시 종로구 혜화로 18 (혜화동)",
+    "lat": 37.5871701,
+    "lng": 127.0001984,
+    "kopis_imported": true,
+    "kopis_id": "FC004208",
+    "stages": [
+      {
+        "name_ko": "브이씨어터",
+        "kopis_id": "FC004208-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "한국항공대학교",
+    "address_ko": "경기도 고양시 덕양구 항공대학로 76 (화전동)",
+    "lat": 37.5990163,
+    "lng": 126.8641725,
+    "kopis_imported": true,
+    "kopis_id": "FC004244",
+    "seats": 50,
+    "stages": [
+      {
+        "name_ko": "투데이아트홀",
+        "kopis_id": "FC004244-01",
+        "seats": 50
+      }
+    ]
+  },
+  {
+    "name_ko": "서울연극창작센터",
+    "address_ko": "서울특별시 성북구 성북로 8 (동소문동1가)",
+    "lat": 37.5892179,
+    "lng": 127.0060408,
+    "kopis_imported": true,
+    "kopis_id": "FC004282",
+    "website": "https://stccenter.or.kr/",
+    "phone": "02-758-1607",
+    "seats": 352,
+    "stages": [
+      {
+        "name_ko": "서울씨어터 101 (1F)",
+        "kopis_id": "FC004282-01",
+        "seats": 150
+      },
+      {
+        "name_ko": "서울씨어터 202 (5F)",
+        "kopis_id": "FC004282-02",
+        "seats": 202
+      },
+      {
+        "name_ko": "야외무대(3F)",
+        "kopis_id": "FC004282-03"
+      }
+    ]
+  },
+  {
+    "name_ko": "가로수극장 [창원]",
+    "address_ko": "경상남도 창원시 성산구 창이대로460번길 11 (용호동)",
+    "lat": 35.2380731,
+    "lng": 128.6844783,
+    "kopis_imported": true,
+    "kopis_id": "FC004328",
+    "phone": "055-294-9498",
+    "seats": 50,
+    "stages": [
+      {
+        "name_ko": "가로수극장 [창원]",
+        "kopis_id": "FC004328-01",
+        "seats": 50
+      }
+    ]
+  },
+  {
+    "name_ko": "홍대 씨어터 윤",
+    "address_ko": "서울특별시 마포구 와우산로 147-1 (서교동)",
+    "lat": 37.5544451,
+    "lng": 126.9294953,
+    "kopis_imported": true,
+    "kopis_id": "FC004364",
+    "seats": 100,
+    "stages": [
+      {
+        "name_ko": "홍대 씨어터 윤",
+        "kopis_id": "FC004364-01",
+        "seats": 100
+      }
+    ]
+  },
+  {
+    "name_ko": "미래아트홀",
+    "address_ko": "서울특별시 종로구 창경궁로35길 26 (혜화동)",
+    "lat": 37.5869481,
+    "lng": 127.0021179,
+    "kopis_imported": true,
+    "kopis_id": "FC004394",
+    "seats": 70,
+    "stages": [
+      {
+        "name_ko": "미래아트홀",
+        "kopis_id": "FC004394-01",
+        "seats": 70
+      }
+    ]
+  },
+  {
+    "name_ko": "스폿라이트",
+    "address_ko": "서울특별시 종로구 대명1길 7 (명륜4가)",
+    "lat": 37.583135,
+    "lng": 127.001009,
+    "kopis_imported": true,
+    "kopis_id": "FC004537",
+    "seats": 100,
+    "stages": [
+      {
+        "name_ko": "스폿라이트",
+        "kopis_id": "FC004537-01",
+        "seats": 100
+      }
+    ]
+  },
+  {
+    "name_ko": "나인 씨어터",
+    "address_ko": "서울특별시 종로구 대학로8가길 30 (동숭동)",
+    "lat": 37.582287,
+    "lng": 127.002558,
+    "kopis_imported": true,
+    "kopis_id": "FC004548",
+    "seats": 100,
+    "stages": [
+      {
+        "name_ko": "나인 씨어터",
+        "kopis_id": "FC004548-01",
+        "seats": 100
+      }
+    ]
+  },
+  {
+    "name_ko": "뮤지컬펍 커튼콜",
+    "address_ko": "서울특별시 종로구 대학로12길 22 (동숭동)",
+    "lat": 37.582494,
+    "lng": 127.003088,
+    "kopis_imported": true,
+    "kopis_id": "FC004586",
+    "seats": 30,
+    "stages": [
+      {
+        "name_ko": "뮤지컬펍 커튼콜",
+        "kopis_id": "FC004586-01",
+        "seats": 30
+      }
+    ]
+  },
+  {
+    "name_ko": "대학로 스타릿홀",
+    "address_ko": "서울특별시 종로구 대학로8가길 111 (동숭동)",
+    "lat": 37.580965,
+    "lng": 127.00349,
+    "kopis_imported": true,
+    "kopis_id": "FC004589",
+    "seats": 234,
+    "stages": [
+      {
+        "name_ko": "공연장",
+        "kopis_id": "FC004589-01",
+        "seats": 184
+      },
+      {
+        "name_ko": "2관(5F)",
+        "kopis_id": "FC004589-02",
+        "seats": 50
+      }
+    ]
+  },
+  {
+    "name_ko": "퀴어페미연극센터",
+    "address_ko": "서울특별시 성북구 동소문로 65-2 (동소문동4가)",
+    "lat": 37.59178,
+    "lng": 127.012609,
+    "kopis_imported": true,
+    "kopis_id": "FC004597",
+    "stages": [
+      {
+        "name_ko": "페미씨어터",
+        "kopis_id": "FC004597-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "상상플레이스 전주이룸",
+    "address_ko": "전북특별자치도 전주시 완산구 용머리로 36 (효자동1가)",
+    "lat": 35.805453,
+    "lng": 127.114404,
+    "kopis_imported": true,
+    "kopis_id": "FC004769",
+    "stages": [
+      {
+        "name_ko": "상상플레이스 전주이룸",
+        "kopis_id": "FC004769-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "롯데식품관 문화홀 [평촌]",
+    "address_ko": "경기도 안양시 동안구 시민대로160번길 20 (호계동)",
+    "lat": 37.388579,
+    "lng": 126.950187,
+    "kopis_imported": true,
+    "kopis_id": "FC004773",
+    "seats": 50,
+    "stages": [
+      {
+        "name_ko": "롯데식품관 문화홀 [평촌]",
+        "kopis_id": "FC004773-01",
+        "seats": 50
+      }
+    ]
+  },
+  {
+    "name_ko": "링크더스페이스(LINK THE SPACE)",
+    "address_ko": "서울특별시 종로구 대학로8가길 105 (동숭동)",
+    "lat": 37.581375,
+    "lng": 127.003527,
+    "kopis_imported": true,
+    "kopis_id": "FC004779",
+    "website": "http://www.linkartcenter.co.kr/notice",
+    "seats": 431,
+    "stages": [
+      {
+        "name_ko": "1관",
+        "kopis_id": "FC004779-01",
+        "seats": 280
+      },
+      {
+        "name_ko": "2관",
+        "kopis_id": "FC004779-02",
+        "seats": 151
+      }
+    ]
+  },
+  {
+    "name_ko": "런던스테이지 [대전 중구]",
+    "address_ko": "대전광역시 중구 대종로 460 (대흥동)",
+    "lat": 36.325739,
+    "lng": 127.427879,
+    "kopis_imported": true,
+    "kopis_id": "FC004785",
+    "website": "https://www.instagram.com/londonstage_dj",
+    "stages": [
+      {
+        "name_ko": "런던스테이지(2F)",
+        "kopis_id": "FC004785-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "공간 서론",
+    "address_ko": "서울특별시 성북구 동소문로 24 (동소문동2가)",
+    "lat": 37.589381,
+    "lng": 127.008781,
+    "kopis_imported": true,
+    "kopis_id": "FC004799",
+    "seats": 50,
+    "stages": [
+      {
+        "name_ko": "공간 서론",
+        "kopis_id": "FC004799-01",
+        "seats": 50
+      }
+    ]
+  },
+  {
+    "name_ko": "레드루즈씨어터",
+    "address_ko": "서울특별시 강남구 학동로2길 56 (논현동)",
+    "lat": 37.507965,
+    "lng": 127.023609,
+    "kopis_imported": true,
+    "kopis_id": "FC004812",
+    "seats": 40,
+    "stages": [
+      {
+        "name_ko": "레드루즈씨어터",
+        "kopis_id": "FC004812-01",
+        "seats": 40
+      }
+    ]
+  },
+  {
+    "name_ko": "소극장 성북오름",
+    "address_ko": "서울특별시 성북구 동소문로15길 49 (동소문동6가)",
+    "lat": 37.594726,
+    "lng": 127.013755,
+    "kopis_imported": true,
+    "kopis_id": "FC004866",
+    "seats": 101,
+    "stages": [
+      {
+        "name_ko": "소극장 성북오름",
+        "kopis_id": "FC004866-01",
+        "seats": 101
+      }
+    ]
+  },
+  {
+    "name_ko": "남극장(NAM THEATER)",
+    "address_ko": "서울특별시 관악구 관악로14나길 13 (봉천동)",
+    "lat": 37.477433,
+    "lng": 126.957441,
+    "kopis_imported": true,
+    "kopis_id": "FC004889",
+    "website": "https://www.instagram.com/namtheater/",
+    "seats": 68,
+    "stages": [
+      {
+        "name_ko": "남극장(4F)",
+        "kopis_id": "FC004889-01",
+        "seats": 68
+      }
+    ]
+  },
+  {
+    "name_ko": "킨키[부산]",
+    "address_ko": "부산광역시 수영구 남천동로108번길 46 (남천동)",
+    "lat": 35.146634,
+    "lng": 129.113651,
+    "kopis_imported": true,
+    "kopis_id": "FC004909",
+    "seats": 20,
+    "stages": [
+      {
+        "name_ko": "킨키 [부산]",
+        "kopis_id": "FC004909-01",
+        "seats": 20
+      }
+    ]
+  },
+  {
+    "name_ko": "롯데시네마 에비뉴엘 [서울 중구]",
+    "address_ko": "서울특별시 중구 남대문로 73 (남대문로2가)",
+    "lat": 37.5642,
+    "lng": 126.98172,
+    "kopis_imported": true,
+    "kopis_id": "FC004938",
+    "website": "https://www.lottecinema.co.kr/NLCHS/Cinema/Detail?divisionCode=1&detailDivisionCode=1&cinemaID=1001",
+    "stages": [
+      {
+        "name_ko": "롯데시네마 에비뉴엘",
+        "kopis_id": "FC004938-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "블랙박스 1357",
+    "address_ko": "서울특별시 종로구 대학로 135-7 (명륜4가)",
+    "lat": 37.583127,
+    "lng": 127.001154,
+    "kopis_imported": true,
+    "kopis_id": "FC004947",
+    "stages": [
+      {
+        "name_ko": "블랙박스 1357(B1)",
+        "kopis_id": "FC004947-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "창작공간 BBB",
+    "address_ko": "서울특별시 종로구 이화장길 46 (이화동)",
+    "lat": 37.577362,
+    "lng": 127.004709,
+    "kopis_imported": true,
+    "kopis_id": "FC004998",
+    "seats": 70,
+    "stages": [
+      {
+        "name_ko": "창작공간 BBB",
+        "kopis_id": "FC004998-01",
+        "seats": 70
+      }
+    ]
+  },
+  {
+    "name_ko": "충북혁신도시 복합혁신센터",
+    "address_ko": "충청북도 진천군 덕산읍 대하로 203",
+    "lat": 36.90842,
+    "lng": 127.538018,
+    "kopis_imported": true,
+    "kopis_id": "FC005022",
+    "seats": 365,
+    "stages": [
+      {
+        "name_ko": "공연장",
+        "kopis_id": "FC005022-01",
+        "seats": 365
+      }
+    ]
+  },
+  {
+    "name_ko": "CAFE 비온디앤",
+    "address_ko": "서울특별시 중구 세종대로18길 28 (북창동)",
+    "lat": 37.563693,
+    "lng": 126.978619,
+    "kopis_imported": true,
+    "kopis_id": "FC005055",
+    "seats": 30,
+    "stages": [
+      {
+        "name_ko": "CAFE 비온디앤",
+        "kopis_id": "FC005055-01",
+        "seats": 30
+      }
+    ]
+  },
+  {
+    "name_ko": "정관에듀파크",
+    "address_ko": "부산광역시 기장군 정관읍 모전로 11",
+    "lat": 35.340381,
+    "lng": 129.164337,
+    "kopis_imported": true,
+    "kopis_id": "FC005056",
+    "website": "https://jglib.gijang.go.kr/edupark/main.do",
+    "seats": 626,
+    "stages": [
+      {
+        "name_ko": "소학대홀",
+        "kopis_id": "FC005056-01",
+        "seats": 626
+      }
+    ]
+  },
+  {
+    "name_ko": "소극장 도어",
+    "address_ko": "서울특별시 강북구 한천로143길 12 (수유동)",
+    "lat": 37.640803,
+    "lng": 127.024598,
+    "kopis_imported": true,
+    "kopis_id": "FC005089",
+    "seats": 50,
+    "stages": [
+      {
+        "name_ko": "소극장 도어",
+        "kopis_id": "FC005089-01",
+        "seats": 50
+      }
+    ]
+  },
+  {
+    "name_ko": "더벙커 전용관",
+    "address_ko": "서울특별시 종로구 동숭길 143 (동숭동)",
+    "lat": 37.583265,
+    "lng": 127.002436,
+    "kopis_imported": true,
+    "kopis_id": "FC005101",
+    "stages": [
+      {
+        "name_ko": "더벙커 전용관",
+        "kopis_id": "FC005101-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "대흥씨어터",
+    "address_ko": "대전광역시 중구 중앙로130번길 35 (대흥동)",
+    "lat": 36.326621,
+    "lng": 127.425147,
+    "kopis_imported": true,
+    "kopis_id": "FC005144",
+    "stages": [
+      {
+        "name_ko": "대흥씨어터",
+        "kopis_id": "FC005144-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "문래창작소극장",
+    "address_ko": "서울특별시 영등포구 경인로77길 2-1 (문래동2가)",
+    "lat": 37.512483,
+    "lng": 126.893748,
+    "kopis_imported": true,
+    "kopis_id": "FC005165",
+    "website": "https://www.ljh-festival.com/hall/",
+    "stages": [
+      {
+        "name_ko": "소극장",
+        "kopis_id": "FC005165-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "인혜야",
+    "address_ko": "서울특별시 성북구 동소문로2길 31 (동소문동2가)",
+    "lat": 37.587954,
+    "lng": 127.008054,
+    "kopis_imported": true,
+    "kopis_id": "FC005186",
+    "stages": [
+      {
+        "name_ko": "인혜야",
+        "kopis_id": "FC005186-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "ttcc room(테이크 더 커튼콜)",
+    "address_ko": "서울특별시 중구 동호로30길 30 (장충동2가)",
+    "lat": 37.561025,
+    "lng": 127.004599,
+    "kopis_imported": true,
+    "kopis_id": "FC005190",
+    "website": "https://www.instagram.com/t_t_c_c_/",
+    "stages": [
+      {
+        "name_ko": "ttcc room",
+        "kopis_id": "FC005190-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "노웨어스튜디오",
+    "address_ko": "서울특별시 중랑구 봉화산로3길 40 (중화동)",
+    "lat": 37.603386,
+    "lng": 127.07579,
+    "kopis_imported": true,
+    "kopis_id": "FC005199",
+    "seats": 8,
+    "stages": [
+      {
+        "name_ko": "노웨어스튜디오",
+        "kopis_id": "FC005199-01",
+        "seats": 8
+      }
+    ]
+  },
+  {
+    "name_ko": "소셜클럽 아이엘엘",
+    "address_ko": "서울특별시 마포구 와우산로13길 21 (상수동)",
+    "lat": 37.54928,
+    "lng": 126.922163,
+    "kopis_imported": true,
+    "kopis_id": "FC005208",
+    "website": "https://www.instagram.com/social_club_ill",
+    "stages": [
+      {
+        "name_ko": "소셜클럽 아이엘엘(B1)",
+        "kopis_id": "FC005208-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "애기똥풀 인형극장",
+    "address_ko": "경기도 수원시 팔달구 팔달로 167 (화서동)",
+    "lat": 37.2831,
+    "lng": 127.00622,
+    "kopis_imported": true,
+    "kopis_id": "FC005248",
+    "website": "https://www.facebook.com/agiddongpul",
+    "stages": [
+      {
+        "name_ko": "애기똥풀 인형극장(3F)",
+        "kopis_id": "FC005248-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "프로젝트그룹 낙타 스튜디오",
+    "address_ko": "서울특별시 강북구 솔샘로 270-1 (미아동)",
+    "lat": 37.618877,
+    "lng": 127.022499,
+    "kopis_imported": true,
+    "kopis_id": "FC005252",
+    "stages": [
+      {
+        "name_ko": "프로젝트그룹 낙타 스튜디오(B1)",
+        "kopis_id": "FC005252-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "아프커피바 올림픽공원점",
+    "address_ko": "서울특별시 강동구 성안로 37 (성내동)",
+    "lat": 37.527242,
+    "lng": 127.130248,
+    "kopis_imported": true,
+    "kopis_id": "FC005259",
+    "seats": 20,
+    "stages": [
+      {
+        "name_ko": "아프커피바 올림픽공원점",
+        "kopis_id": "FC005259-01",
+        "seats": 20
+      }
+    ]
+  },
+  {
+    "name_ko": "부산예술회관",
+    "address_ko": "부산광역시 남구 용소로 78 (대연동)",
+    "lat": 35.1307275,
+    "lng": 129.10258479999993,
+    "kopis_imported": true,
+    "kopis_id": "FC000257",
+    "website": "http://www.bsart.or.kr/html/comm/main.asp",
+    "phone": "051-612-1372",
+    "seats": 240,
+    "stages": [
+      {
+        "name_ko": "부산예술회관",
+        "kopis_id": "FC000257-01",
+        "seats": 240
+      }
+    ]
+  },
+  {
+    "name_ko": "달성문화원",
+    "address_ko": "대구광역시 달성군 현풍면 현풍동로 92",
+    "lat": 35.6988635,
+    "lng": 128.45199760000003,
+    "kopis_imported": true,
+    "kopis_id": "FC000335",
+    "website": "http://dalseong.kccf.or.kr/",
+    "phone": "053-611-0010",
+    "seats": 190,
+    "stages": [
+      {
+        "name_ko": "달성문화원",
+        "kopis_id": "FC000335-01",
+        "seats": 190
+      }
+    ]
+  },
+  {
+    "name_ko": "진남문예회관",
+    "address_ko": "전남광주통합특별시 여수시 좌수영로 69 (광무동)",
+    "lat": 34.747093351712,
+    "lng": 127.72793172676,
+    "kopis_imported": true,
+    "kopis_id": "FC000506",
+    "phone": "061-659-3770",
+    "seats": 1226,
+    "stages": [
+      {
+        "name_ko": "진남문예회관",
+        "kopis_id": "FC000506-01",
+        "seats": 266
+      }
+    ]
+  },
+  {
+    "name_ko": "오정아트홀",
+    "address_ko": "경기도 부천시 성오로 172 (오정동)",
+    "lat": 37.527703,
+    "lng": 126.79657169999996,
+    "kopis_imported": true,
+    "kopis_id": "FC000643",
+    "website": "http://www.bcf.or.kr/coro/conc/conctour/concerttourList5.act",
+    "phone": "032-677-1844",
+    "seats": 404,
+    "stages": [
+      {
+        "name_ko": "오정아트홀",
+        "kopis_id": "FC000643-01",
+        "seats": 404
+      }
+    ]
+  },
+  {
+    "name_ko": "대전 서구 관저문예회관",
+    "address_ko": "대전광역시 서구 관저동로105번길 20",
+    "lat": 36.30168159999999,
+    "lng": 127.3394323,
+    "kopis_imported": true,
+    "kopis_id": "FC001194",
+    "website": "http://www.seogu.go.kr/art/contents/dms/main.jsp",
+    "phone": "042-288-2790",
+    "seats": 254,
+    "stages": [
+      {
+        "name_ko": "대전 서구 관저문예회관",
+        "kopis_id": "FC001194-01",
+        "seats": 254
+      }
+    ]
+  },
+  {
+    "name_ko": "성균관대학교 새천년홀",
+    "address_ko": "서울특별시 종로구 성균관로 25 - 2",
+    "lat": 37.5871833,
+    "lng": 126.99308329999997,
+    "kopis_imported": true,
+    "kopis_id": "FC001351",
+    "website": "http://hall.skku.edu",
+    "phone": "02-760-1068",
+    "seats": 754,
+    "stages": [
+      {
+        "name_ko": "성균관대학교 새천년홀",
+        "kopis_id": "FC001351-01",
+        "seats": 754
+      }
+    ]
+  },
+  {
+    "name_ko": "강동구민회관",
+    "address_ko": "서울특별시 강동구 상암로 168 (천호동) 강동구민회관",
+    "lat": 37.5457299,
+    "lng": 127.14120419999995,
+    "kopis_imported": true,
+    "kopis_id": "FC001451",
+    "website": "https://www.igangdong.or.kr/page/ce/ce_0101.asp",
+    "phone": "02-488-5542",
+    "seats": 609,
+    "stages": [
+      {
+        "name_ko": "대강당",
+        "kopis_id": "FC001451-01",
+        "seats": 609
+      }
+    ]
+  },
+  {
+    "name_ko": "청석에듀씨어터",
+    "address_ko": "경기도 광주시 청석로 288-9 (쌍령동)",
+    "lat": 37.4124012,
+    "lng": 127.26720780000005,
+    "kopis_imported": true,
+    "kopis_id": "FC001602",
+    "website": "http://edutheater.co.kr/",
+    "phone": "031-766-7585",
+    "seats": 207,
+    "stages": [
+      {
+        "name_ko": "청석에듀씨어터",
+        "kopis_id": "FC001602-01",
+        "seats": 207
+      }
+    ]
+  },
+  {
+    "name_ko": "조이마루아트홀",
+    "address_ko": "대전광역시 유성구 엑스포로97번길 40 (도룡동)",
+    "lat": 36.3767096,
+    "lng": 127.39080369999999,
+    "kopis_imported": true,
+    "kopis_id": "FC001691",
+    "phone": "042-862-2221",
+    "seats": 446,
+    "stages": [
+      {
+        "name_ko": "조이마루아트홀",
+        "kopis_id": "FC001691-01",
+        "seats": 196
+      }
+    ]
+  },
+  {
+    "name_ko": "화성시어린이문화센터",
+    "address_ko": "경기도 화성시 봉담읍 동화길 146",
+    "lat": 37.2123698,
+    "lng": 126.9607136,
+    "kopis_imported": true,
+    "kopis_id": "FC002277",
+    "website": "https://childrenjob.hscity.go.kr/performance/performance_list.do",
+    "phone": "031-5183-3200",
+    "seats": 224,
+    "stages": [
+      {
+        "name_ko": "아이누리극장",
+        "kopis_id": "FC002277-01",
+        "seats": 224
+      }
+    ]
+  },
+  {
+    "name_ko": "광명문화예술교육지원센터 광명극장",
+    "address_ko": "경기도 광명시 철망산로 2(하안동)",
+    "lat": 37.4667641,
+    "lng": 126.8699008,
+    "kopis_imported": true,
+    "kopis_id": "FC002857",
+    "website": "http://gm-arte.or.kr/index.php",
+    "phone": "02-2621-8890",
+    "seats": 480,
+    "stages": [
+      {
+        "name_ko": "광명문화예술교육지원센터 광명극장",
+        "kopis_id": "FC002857-01",
+        "seats": 480
+      }
+    ]
+  },
+  {
+    "name_ko": "Bibistudio",
+    "address_ko": "서울특별시 은평구 갈현로 250 (갈현동)",
+    "lat": 37.6191498,
+    "lng": 126.915675,
+    "kopis_imported": true,
+    "kopis_id": "FC004067",
+    "seats": 12,
+    "stages": [
+      {
+        "name_ko": "Bibistudio",
+        "kopis_id": "FC004067-01",
+        "seats": 12
+      }
+    ]
+  },
+  {
+    "name_ko": "카페 인더볼 (inthebowl)",
+    "address_ko": "경기도 용인시 수지구 동천로113번길 22-10 (동천동)",
+    "lat": 37.3353185,
+    "lng": 127.0907505,
+    "kopis_imported": true,
+    "kopis_id": "FC004271",
+    "website": "https://www.instagram.com/space_inthebowl",
+    "stages": [
+      {
+        "name_ko": "카페 인더볼 (B2)",
+        "kopis_id": "FC004271-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "광복극장",
+    "address_ko": "서울특별시 종로구 성균관로 15-10 (명륜3가)",
+    "lat": 37.583886,
+    "lng": 126.997156,
+    "kopis_imported": true,
+    "kopis_id": "FC004482",
+    "stages": [
+      {
+        "name_ko": "광복극장(B1)",
+        "kopis_id": "FC004482-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "findemich (핀더미히)",
+    "address_ko": "인천광역시 제물포구 신포로31번길 47 (관동2가)",
+    "lat": 37.472655,
+    "lng": 126.623106,
+    "kopis_imported": true,
+    "kopis_id": "FC005234",
+    "stages": [
+      {
+        "name_ko": "findemich",
+        "kopis_id": "FC005234-01"
+      }
+    ]
   }
 ]
