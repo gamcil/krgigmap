@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { fetchKopisEvents, normalizePerformance, requestKopis } = require('./kopis');
+const { fetchKopisEvents, listPerformances, normalizePerformance, requestKopis } = require('./kopis');
 const { matchEventsToVenues } = require('./venuematcher');
 const { reconcileVenues } = require('./import-kopis-venues');
 const { loadShowdeeEvents } = require('./showdee');
@@ -99,13 +99,13 @@ test('an HTTP 200 service-key error stops the KOPIS fetch without exposing the k
     assert.equal(fetch.mock.callCount(), 1);
 });
 
-test('transient KOPIS HTTP 400 and 503 responses retry the same list request', async t => {
-    const responses = [new Response('', { status: 400 }), new Response('', { status: 503 }),
-        new Response('<dbs><db><mt20id>PF1</mt20id></db></dbs>')];
+test('KOPIS retries the same list window when the first three attempts fail', async t => {
+    const responses = [400, 503, 400].map(status => new Response('', { status }));
+    responses.push(new Response('<dbs><db><mt20id>PF1</mt20id></db></dbs>'));
     const fetch = t.mock.method(globalThis, 'fetch', async () => responses.shift());
-    const parameters = { stdate: '20261215', eddate: '20270114', shcate: 'CCCA', cpage: 1 };
-    assert.deepEqual(await requestKopis('pblprfr', 'test-key', parameters), [{ mt20id: 'PF1' }]);
-    assert.equal(fetch.mock.callCount(), 3);
+    const rows = await listPerformances('2027-09-21', '2027-10-21', 'test-key', 'GGGA');
+    assert.deepEqual(rows, [{ mt20id: 'PF1' }]);
+    assert.equal(fetch.mock.callCount(), 4);
     assert.equal(new Set(fetch.mock.calls.map(call => call.arguments[0].href)).size, 1);
 });
 
@@ -118,19 +118,21 @@ test('KOPIS HTTP 403 fails immediately and identifies the affected list page', a
     assert.equal(fetch.mock.callCount(), 1);
 });
 
-test('the fetcher reads each configured genre and retries only the failed detail request', async t => {
+test('one unfiltered list covers all KOPIS genres and only the failed detail is retried', async t => {
     const requests = [];
     let detailFailed = false;
+    const names = [
+        '대중음악', '서양음악(클래식)', '한국음악(국악)', '연극', '뮤지컬',
+        '무용(서양/한국무용)', '대중무용', '서커스/마술', '복합'
+    ];
     t.mock.method(globalThis, 'fetch', async url => {
-        const genre = url.searchParams.get('shcate');
         const id = url.pathname.split('/').at(-1);
-        requests.push(genre || id);
-        if (genre) {
-            const ids = {
-                CCCD: ['PF1'], CCCA: ['PF1', 'PF2'], CCCC: ['PF3'], AAAA: ['PF4'], GGGA: ['PF5'],
-                BBBC: ['PF6'], BBBE: ['PF7'], EEEB: ['PF8'], EEEA: ['PF9']
-            }[genre];
-            const listings = ids.map(id => '<db><mt20id>' + id + '</mt20id><prfnm>Fixture</prfnm>' +
+        requests.push(id);
+        if (id === 'pblprfr') {
+            assert.equal(url.searchParams.has('shcate'), false);
+            assert.equal(url.searchParams.get('rows'), '100');
+            const listings = names.map((name, index) =>
+                `<db><mt20id>PF${index + 1}</mt20id><prfnm>Fixture</prfnm><genrenm>${name}</genrenm>` +
                 '<prfpdfrom>2027.01.09</prfpdfrom><prfpdto>2027.01.09</prfpdto></db>');
             return new Response('<dbs>' + listings.join('') + '</dbs>');
         }
@@ -145,7 +147,7 @@ test('the fetcher reads each configured genre and retries only the failed detail
     });
     const events = await fetchKopisEvents(date, date, 'test-key');
     assert.deepEqual(requests, [
-        'CCCD', 'CCCA', 'CCCC', 'AAAA', 'GGGA', 'BBBC', 'BBBE', 'EEEB', 'EEEA',
+        'pblprfr',
         'PF1', 'PF2', 'PF3', 'PF4', 'PF2', 'PF5', 'PF6', 'PF7', 'PF8', 'PF9'
     ]);
     assert.deepEqual(events.map(event => [event.kopisId, event.genre]), [
@@ -171,11 +173,12 @@ test('KOPIS refreshes details when the change feed reports an edit and retains f
     t.mock.method(globalThis, 'fetch', async url => {
         const id = url.pathname.split('/').at(-1);
         if (id === 'pblprfr') {
+            assert.equal(url.searchParams.has('shcate'), false);
             const afterDate = url.searchParams.get('afterdate');
             if (afterDate) changeChecks.push(afterDate);
             const ids = afterDate ? (changed ? ['PF1'] : []) : ['PF1', 'PF2'];
             return new Response('<dbs>' + ids.map(id =>
-                `<db><mt20id>${id}</mt20id><prfnm>Fixture</prfnm><prfpdfrom>2027.01.09</prfpdfrom><prfpdto>2027.01.20</prfpdto><prfstate>${cancelled && id === 'PF2' ? '공연취소' : '공연예정'}</prfstate></db>`
+                `<db><mt20id>${id}</mt20id><prfnm>Fixture</prfnm><genrenm>대중음악</genrenm><prfpdfrom>2027.01.09</prfpdfrom><prfpdto>2027.01.20</prfpdto><prfstate>${cancelled && id === 'PF2' ? '공연취소' : '공연예정'}</prfstate></db>`
             ).join('') + '</dbs>');
         }
         requests.push(id);
@@ -193,7 +196,7 @@ test('KOPIS refreshes details when the change feed reports an edit and retains f
     cancelled = true;
     const cached = await fetchKopisEvents('2027-01-18', end, 'test-key', { cacheFile, previousEvents });
     assert.deepEqual(requests, []);
-    assert.deepEqual(new Set(changeChecks), new Set(['20270108']));
+    assert.deepEqual(changeChecks, ['20270108']);
     assert.deepEqual(cached.map(event => [event.kopisId, event.date]), [
         ['PF1', '2027-01-18'], ['PF1', '2027-01-19'], ['PF1', '2027-01-20']
     ]);

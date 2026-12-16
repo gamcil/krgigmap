@@ -2,6 +2,7 @@
  * Fetch event data from RA
  */
 
+const { fetchJson } = require('./fetch-json.js');
 const endpoint = 'https://ra.co/graphql';
 const headers = {
   'authority': 'ra.co',
@@ -66,15 +67,11 @@ async function fetchRAEvents(startDate, endDate, pageSize = 100, area = 75, maxP
       pageSize: pageSize,
       page: page
     };
-    const response = await fetch(endpoint, {
+    const json = await fetchJson(endpoint, 'RA page ' + page, {
       method: 'POST',
       headers: headers,
       body: JSON.stringify({ query, variables })
     });
-    if (!response.ok) {
-      throw new Error(`RA request failed (${response.status} ${response.statusText})`);
-    }
-    const json = await response.json();
     if (json.errors?.length) {
       throw new Error(`RA GraphQL request failed: ${json.errors.map(error => error.message).join('; ')}`);
     }

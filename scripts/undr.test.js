@@ -48,6 +48,23 @@ test('invalid undr feeds fail the update', async t => {
     await assert.rejects(fetchUndrEvents(date, date), /Invalid undr.live feed: events.ko.json/);
 });
 
+test('undr retries only the JSON request that fails temporarily', async t => {
+    mockFeeds(t);
+    const fetchFeeds = globalThis.fetch;
+    const calls = [];
+    t.mock.method(globalThis, 'fetch', async (url, options) => {
+        assert.ok(options.signal instanceof AbortSignal);
+        const file = url.split('/').at(-1);
+        const first = !calls.includes(file);
+        calls.push(file);
+        if (file === 'events.en.json' && first) return new Response(null, { status: 503 });
+        return fetchFeeds(url);
+    });
+    const [event] = await fetchUndrEvents(date, date);
+    assert.equal(event.title_en, 'Jazz concert');
+    assert.deepEqual(calls, ['events.ko.json', 'events.en.json', 'venues.en.json', 'venue-masters.json', 'events.en.json']);
+});
+
 test('undr keeps an untimed show on its advertised day without displaying midnight', async t => {
     mockFeeds(t, {
         'events.ko.json': [{

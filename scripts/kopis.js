@@ -2,6 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { XMLParser, XMLValidator } = require('fast-xml-parser');
 const Holidays = require('date-holidays');
+const { retryAfterMs } = require('./fetch-json.js');
 
 const BASE_URL = 'https://kopis.or.kr/openApi/restful/';
 const PAGE_SIZE = 100;
@@ -18,6 +19,7 @@ const genres = {
     EEEB: { key: 'circus-magic', name: '서커스/마술' },
     EEEA: { key: 'multidisciplinary', name: '복합' }
 };
+const genreCodeByName = new Map(Object.entries(genres).map(([code, { name }]) => [name, code]));
 const koreanHolidays = new Holidays('KR');
 const holidaysByYear = new Map();
 
@@ -44,10 +46,13 @@ function isPublicHoliday(date) {
 
 class KopisUnavailable extends Error {}
 
-async function fetchKopisXml(url, label) {
+async function fetchKopisXml(url, label, retryDelays) {
     let failure;
-    for (const delay of [0, 1000, 3000]) {
-        if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+    let retryAfter = 0;
+    for (const delay of retryDelays) {
+        const wait = Math.max(delay, retryAfter);
+        if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+        retryAfter = 0;
         let response;
         try {
             response = await fetch(url, {
@@ -66,6 +71,8 @@ async function fetchKopisXml(url, label) {
         // KOPIS has returned intermittent HTTP 400s for requests that succeed on retry.
         if (![400, 408, 429].includes(status) && status < 500) throw new Error(message);
         failure = new KopisUnavailable(message);
+        retryAfter = retryAfterMs(response);
+        if (retryAfter > 60_000) throw new KopisUnavailable(message + '. Retry-After exceeds 60s.');
     }
     throw failure;
 }
@@ -74,10 +81,11 @@ async function requestKopis(endpoint, key, parameters = {}) {
     const url = new URL(endpoint, BASE_URL);
     url.search = new URLSearchParams({ service: key, ...parameters });
     let label = parameters.stdate
-        ? `${endpoint} (${parameters.shcate}, ${parameters.stdate}–${parameters.eddate}, page ${parameters.cpage})`
+        ? `${endpoint} (${parameters.shcate ?? 'all genres'}, ${parameters.stdate}–${parameters.eddate}, page ${parameters.cpage})`
         : endpoint;
     if (parameters.afterdate) label += ' afterdate=' + parameters.afterdate;
-    const xml = await fetchKopisXml(url, label);
+    const retryDelays = parameters.stdate ? [0, 1000, 3000, 8000, 16000, 30000, 60000] : [0, 1000, 3000];
+    const xml = await fetchKopisXml(url, label, retryDelays);
     if (XMLValidator.validate(xml) !== true || /<!DOCTYPE/i.test(xml)) {
         throw new Error('Invalid KOPIS XML for ' + label);
     }
@@ -100,7 +108,7 @@ async function listPerformances(start, end, key, genreCode = 'CCCD', afterDate) 
             const rows = await requestKopis('pblprfr', key, {
                 stdate: first.replaceAll('-', ''),
                 eddate: last.replaceAll('-', ''),
-                shcate: genreCode,
+                ...(genreCode && { shcate: genreCode }),
                 cpage: page,
                 rows: PAGE_SIZE,
                 ...(afterDate && { afterdate: afterDate.replaceAll('-', '') })
@@ -158,8 +166,7 @@ function normalizePerformance(listing, detail, start, end, genreCode = 'CCCD') {
     if (/취소|공연완료/.test(detail.prfstate || listing.prfstate || '')) return [];
     if (isOverseasPerformance(listing) || isOverseasPerformance(detail)) return [];
     const performance = { ...listing, ...detail };
-    const genre = Object.values(genres).find(({ name }) => name === performance.genrenm?.trim())?.key
-        ?? genres[genreCode].key;
+    const genre = genres[genreCodeByName.get(performance.genrenm?.trim()) ?? genreCode].key;
     const first = performance.prfpdfrom?.replaceAll('.', '-');
     const last = performance.prfpdto?.replaceAll('.', '-');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(first) || !/^\d{4}-\d{2}-\d{2}$/.test(last) || first > last) {
@@ -222,13 +229,16 @@ function listingSignature(listing) {
 }
 
 async function fetchKopisEvents(start, end, key, {
-    cacheFile, previousEvents = new Map(), genreCodes = Object.keys(genres)
+    cacheFile, previousEvents = new Map(), genreCodes
 } = {}) {
+    const genreFilters = genreCodes ?? [null];
     const byId = new Map();
-    for (const genreCode of genreCodes) {
-        if (!Object.hasOwn(genres, genreCode)) throw new Error('Unsupported KOPIS genre: ' + genreCode);
-        for (const listing of await listPerformances(start, end, key, genreCode)) {
+    for (const filter of genreFilters) {
+        if (filter !== null && !Object.hasOwn(genres, filter)) throw new Error('Unsupported KOPIS genre: ' + filter);
+        for (const listing of await listPerformances(start, end, key, filter)) {
             if (/취소|공연완료/.test(listing.prfstate || '') || isOverseasPerformance(listing) || byId.has(listing.mt20id)) continue;
+            const genreCode = filter ?? genreCodeByName.get(listing.genrenm?.trim());
+            if (!genreCode) throw new Error('Unrecognized KOPIS listing genre for ' + listing.mt20id);
             byId.set(listing.mt20id, { listing, genreCode });
         }
     }
@@ -239,8 +249,8 @@ async function fetchKopisEvents(start, end, key, {
     if (cache.size && scanDate) {
         // Overlap the last scan day because KOPIS only accepts a date, without a time.
         try {
-            for (const genreCode of genreCodes) {
-                const changed = await listPerformances(start, end, key, genreCode, addDays(scanDate, -1));
+            for (const filter of genreFilters) {
+                const changed = await listPerformances(start, end, key, filter, addDays(scanDate, -1));
                 for (const { mt20id } of changed) {
                     const saved = cache.get(mt20id);
                     if (saved) saved.needsRefresh = true;
@@ -313,8 +323,12 @@ async function fetchKopisEvents(start, end, key, {
         if (cacheFile && cache.size) {
             await fs.mkdir(path.dirname(cacheFile), { recursive: true });
             const temporary = cacheFile + '.' + process.pid + '.tmp';
-            await fs.writeFile(temporary, JSON.stringify({ scanDate: scannedOn, details: Object.fromEntries(cache) }));
-            await fs.rename(temporary, cacheFile);
+            try {
+                await fs.writeFile(temporary, JSON.stringify({ scanDate: scannedOn, details: Object.fromEntries(cache) }));
+                await fs.rename(temporary, cacheFile);
+            } finally {
+                await fs.rm(temporary, { force: true });
+            }
         }
     }
     if (cacheFile) {

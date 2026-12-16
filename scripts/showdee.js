@@ -5,52 +5,17 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
-
-// DEPRECATED: old JSON endpoint no longer updated
-async function fetchShowdeeEventsOld(date) {
-    const endpoint = "https://showdeerocks.com/data/"
-    const response = await fetch(endpoint, {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json',
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36'
-        }
-    });
-
-    if (!response.ok) {
-        console.error(`Failed for "${url}":`, response.statusText);
-        return null;
-    }
-
-    const data = await response.json();
-
-    return Object.entries(data)
-        .map(([key, event]) => ({
-            showdeeId: key,
-            source: 'showdee',
-            artists: event.artist.split(', ').map(artist => artist.trim()),
-            location: event.location,
-            startTime: `${event.date}T${event.time}`,
-            date: event.date,
-            eventUrl: event.ticket,
-            entry: event.entry
-        }))
-        .filter(event => event.date >= date);
-}
+const { fetchJson } = require('./fetch-json.js');
 
 async function fetchShowdeeEvents(limit = 50, cursor = null) {
     const endpoint = `https://showdeerocks.com/api/v1/performances?limit=${limit}${cursor ? `&cursor=${cursor}` : ''}`;
-    const response = await fetch(endpoint, {
+    const data = await fetchJson(endpoint, 'Showdee performances', {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36'
         }
     });
-    if (!response.ok) {
-        throw new Error(`Showdee request failed (${response.status} ${response.statusText}): ${endpoint}`);
-    }
-    const data = await response.json();
     if (!Array.isArray(data?.items)) {
         throw new Error(`Showdee returned an invalid performances response: ${endpoint}`);
     }
@@ -77,9 +42,6 @@ async function fetchAllShowdeeEvents(batches = 10, limit = 50) {
     for (let i = 0; i < batches; i++) {
         console.log(`Batch ${i + 1}/${batches}`);
         const result = await fetchShowdeeEvents(limit, cursor);
-        if (!result) {
-            throw new Error(`Showdee pagination stopped before batch ${i + 1}`);
-        }
         for (const event of result.events) {
             if (event.showdeeId === undefined || event.showdeeId === null) {
                 throw new Error('Showdee returned a performance without an ID');
@@ -116,8 +78,12 @@ async function loadShowdeeEvents(snapshotPath) {
     const events = await fetchAllShowdeeEvents();
     const temporary = snapshotPath + '.' + randomUUID() + '.tmp';
     await fs.mkdir(path.dirname(snapshotPath), { recursive: true });
-    await fs.writeFile(temporary, JSON.stringify(events));
-    await fs.rename(temporary, snapshotPath);
+    try {
+        await fs.writeFile(temporary, JSON.stringify(events));
+        await fs.rename(temporary, snapshotPath);
+    } finally {
+        await fs.rm(temporary, { force: true });
+    }
     return events;
 }
 

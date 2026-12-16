@@ -1,3 +1,4 @@
+const { fetchJson } = require('./fetch-json.js');
 const BASE_URL = 'https://undr.live/api/seoul/jazz/';
 const koreaDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' });
 const koreaTime = new Intl.DateTimeFormat('en-GB', {
@@ -6,9 +7,7 @@ const koreaTime = new Intl.DateTimeFormat('en-GB', {
 const validTime = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 
 async function readFeed(filename, key) {
-    const response = await fetch(BASE_URL + filename, { signal: AbortSignal.timeout(20000) });
-    if (!response.ok) throw new Error(`undr.live ${filename} returned HTTP ${response.status}`);
-    const rows = await response.json();
+    const rows = await fetchJson(BASE_URL + filename, 'undr.live ' + filename);
     if (!Array.isArray(rows) || !rows.length || rows.some(row => typeof row?.[key] !== 'string' || !row[key])) {
         throw new Error('Invalid undr.live feed: ' + filename);
     }

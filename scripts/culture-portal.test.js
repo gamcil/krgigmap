@@ -90,6 +90,7 @@ test('festival area locations use a regional center and duplicate notices stay o
 
 test('the wider listing query paginates and fetches details only for exhibitions in the publication window', async t => {
     const calls = [];
+    let duplicatePage = true;
     t.mock.method(globalThis, 'fetch', async url => {
         assert.equal(url.searchParams.get('serviceKey'), 'test+key=');
         const page = url.searchParams.get('PageNo');
@@ -106,7 +107,9 @@ test('the wider listing query paginates and fetches details only for exhibitions
         const future = '<item><seq>103</seq><title>예정된 전시</title><startDate>20270115</startDate><endDate>20270301</endDate></item>';
         const items = page === '1'
             ? Array.from({length: 100}, (_, index) => '<item><seq>' + (index + 1) + '</seq><title>대관 모집</title></item>').join('')
-            : page === '2' ? ongoing + expired + future : ongoing;
+            : page === '2' && duplicatePage ? ongoing.replace('101', '100') + expired + future
+                : page === '2' ? ongoing + expired + future : ongoing;
+        if (page === '2') duplicatePage = false;
         return new Response('<response><header><resultCode>00</resultCode></header><body><totalCount>103</totalCount>' +
             '<items>' + items + '</items></body></response>');
     });
@@ -116,14 +119,15 @@ test('the wider listing query paginates and fetches details only for exhibitions
     const preview = buildCulturePreview(snapshot, []);
     assert.equal(preview.start, start);
     assert.deepEqual(preview.exhibitions.map(({startDate, endDate}) => [startDate, endDate]), [['2026-01-01', '2027-02-01']]);
-    assert.deepEqual(calls, ['1', '2', 'detail:101']);
+    assert.deepEqual(calls, ['1', '2', '1', '2', 'detail:101']);
 });
 
-test('rate-limited requests retry and successful details survive an interrupted run', async t => {
+test('transient errors retry and successful details survive daily quota exhaustion', async t => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'gigmap-culture-test-'));
     t.after(() => fs.rm(directory, { recursive: true, force: true }));
     const cacheFile = path.join(directory, 'details.json');
     const calls = [];
+    let listingAttempts = 0;
     let retry = true;
     let dailyQuotaUsed = true;
     const row = seq => '<item><seq>' + seq + '</seq><title>전시</title></item>';
@@ -135,7 +139,12 @@ test('rate-limited requests retry and successful details survive an interrupted 
     t.mock.method(globalThis, 'fetch', async url => {
         const id = url.searchParams.get('seq');
         calls.push(id || 'list');
-        if (!id) return new Response(result(row('1') + row('2')));
+        if (!id) {
+            listingAttempts++;
+            if (listingAttempts === 1) throw new TypeError('fetch failed');
+            if (listingAttempts === 2) return new Response(null, { status: 503 });
+            return new Response(result(row('1') + row('2')));
+        }
         if (id === '1' && retry) {
             retry = false;
             return rateLimit('23');
@@ -146,7 +155,7 @@ test('rate-limited requests retry and successful details survive an interrupted 
 
     const fetchPreview = () => fetchCultureSnapshot(start, end, 'test-key', { cacheFile });
     await assert.rejects(fetchPreview, /429 \(API code 22\)/);
-    assert.deepEqual(calls.splice(0), ['list', '1', '1', '2']);
+    assert.deepEqual(calls.splice(0), ['list', 'list', 'list', '1', '1', '2']);
     assert.deepEqual(Object.keys(JSON.parse(await fs.readFile(cacheFile, 'utf8'))), ['1']);
     dailyQuotaUsed = false;
     const snapshot = await fetchPreview();

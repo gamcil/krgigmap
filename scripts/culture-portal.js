@@ -4,12 +4,13 @@ const { randomUUID } = require('node:crypto');
 const { setTimeout: pause } = require('node:timers/promises');
 const { decodeHTMLStrict } = require('entities');
 const { XMLParser, XMLValidator } = require('fast-xml-parser');
+const { retryAfterMs } = require('./fetch-json.js');
 const venues = require('./venues.json');
 
 const endpoint = 'https://apis.data.go.kr/B553457/cultureinfo/';
 const pageSize = 100;
 const requestInterval = 1200;
-const retryDelays = [2000, 5000, 12000, 30000];
+const retryDelays = [2000, 5000, 12000, 30000, 60000];
 const parser = new XMLParser({ parseTagValue: false });
 const asList = value => Array.isArray(value) ? value : value ? [value] : [];
 const text = value => typeof value === 'string' ? decodeHTMLStrict(value).trim() : '';
@@ -89,20 +90,22 @@ async function requestCulturePortal(operation, params, key) {
             response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(20000) });
             body = await response.text();
         } catch {
-            throw new Error('Culture Portal request failed for ' + operation);
+            response = undefined;
         }
-        const xml = !/<!DOCTYPE/i.test(body) && XMLValidator.validate(body) === true;
+        const xml = typeof body === 'string' && !/<!DOCTYPE/i.test(body) && XMLValidator.validate(body) === true;
         const parsed = xml ? parser.parse(body) : {};
         const code = parsed.OpenAPI_ServiceResponse?.cmmMsgHeader?.returnReasonCode ?? parsed.response?.header?.resultCode;
-        if (response.ok && ['0', '00', '0000'].includes(code) && parsed.response?.body) return parsed.response.body;
+        if (response?.ok && ['0', '00', '0000'].includes(code) && parsed.response?.body) return parsed.response.body;
         const reason = /^\d+$/.test(code) ? ' (API code ' + code + ')' : xml ? '' : ' without valid XML';
-        const failure = 'Culture Portal ' + operation + ' returned HTTP ' + response.status + reason;
-        const rateLimited = code === '23' || (response.status === 429 && code !== '22');
-        if (!rateLimited || attempt >= retryDelays.length) throw Object.assign(new Error(failure), { code });
-        const retryAfter = response.headers.get('retry-after');
-        const requestedDelay = /^\d+$/.test(retryAfter) ? 1000 * Number(retryAfter) : Date.parse(retryAfter) - Date.now();
-        const delay = Math.max(retryDelays[attempt], requestedDelay || 0);
-        if (delay > 60000) throw new Error(failure + '. Retry after ' + retryAfter);
+        const failure = response ? 'Culture Portal ' + operation + ' returned HTTP ' + response.status + reason
+            : 'Culture Portal request failed for ' + operation;
+        const transient = !response || ['01', '04', '23'].includes(code) ||
+            [408, 429].includes(response.status) || response.status >= 500;
+        if (code === '22' || !transient || attempt >= retryDelays.length) {
+            throw Object.assign(new Error(failure), { code });
+        }
+        const delay = Math.max(retryDelays[attempt], retryAfterMs(response));
+        if (delay > 60000) throw new Error(failure + '. Retry-After exceeds 60s.');
         console.error(failure + '. Retrying in ' + Math.ceil(delay / 1000) + 's.');
         await pause(delay);
     }
@@ -111,9 +114,12 @@ async function requestCulturePortal(operation, params, key) {
 async function readDetailCache(cacheFile) {
     if (!cacheFile) return {};
     try {
-        return JSON.parse(await fs.readFile(cacheFile, 'utf8'));
+        const cache = JSON.parse(await fs.readFile(cacheFile, 'utf8'));
+        if (cache && typeof cache === 'object' && !Array.isArray(cache)) return cache;
+        throw new SyntaxError('Expected an object');
     } catch (error) {
-        if (error.code !== 'ENOENT') throw error;
+        if (error instanceof SyntaxError) console.warn('Ignoring invalid Culture Portal detail cache.');
+        else if (error.code !== 'ENOENT') throw error;
         return {};
     }
 }
@@ -128,14 +134,9 @@ async function saveDetailCache(cacheFile, cache) {
     }
 }
 
-async function fetchCultureSnapshot(start, end, key, {
-    cacheFile, maxDetailAgeMs = Infinity, listingStart = start, genre = 'exhibition'
-} = {}) {
-    async function request(operation, params) {
-        await pause(requestInterval);
-        return requestCulturePortal(operation, params, key);
-    }
+class CultureListingChanged extends Error {}
 
+async function listCultureEvents(request, genre, listingStart, end) {
     const items = new Map();
     let total;
     for (let page = 1; ; page++) {
@@ -148,13 +149,32 @@ async function fetchCultureSnapshot(start, end, key, {
         total ??= count;
         if (!/^\d+$/.test(listing.totalCount) || !Number.isSafeInteger(count) || count !== total ||
             batch.length !== Math.min(pageSize, total - (page - 1) * pageSize)) {
-            throw new Error(`Culture Portal ${genre} results changed at page ${page}`);
+            throw new CultureListingChanged(`Culture Portal ${genre} results changed at page ${page}`);
         }
         for (const row of batch) {
-            if (!/^\d+$/.test(row.seq) || items.has(row.seq)) throw new Error(`Invalid or repeated ${genre} ID on page ${page}`);
+            if (!/^\d+$/.test(row.seq)) throw new Error(`Invalid Culture Portal ${genre} ID on page ${page}`);
+            if (items.has(row.seq)) throw new CultureListingChanged(`Repeated Culture Portal ${genre} ID on page ${page}`);
             items.set(row.seq, row);
         }
-        if (items.size === total) break;
+        if (items.size === total) return items;
+    }
+}
+
+async function fetchCultureSnapshot(start, end, key, {
+    cacheFile, maxDetailAgeMs = Infinity, listingStart = start, genre = 'exhibition'
+} = {}) {
+    async function request(operation, params) {
+        await pause(requestInterval);
+        return requestCulturePortal(operation, params, key);
+    }
+
+    let items;
+    try {
+        items = await listCultureEvents(request, genre, listingStart, end);
+    } catch (error) {
+        if (!(error instanceof CultureListingChanged)) throw error;
+        console.warn(error.message + '. Restarting from page 1.');
+        items = await listCultureEvents(request, genre, listingStart, end);
     }
     const candidates = [...items.values()].filter(row => {
         const title = text(row.title);
