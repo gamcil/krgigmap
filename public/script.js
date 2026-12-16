@@ -977,6 +977,8 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
     let listButton;
 
     const inlineCalendarOpen = () => sheet.dataset.calendarOpen === 'true';
+    const shortDesktop = window.matchMedia('(min-width: 769px) and (max-height: 900px)');
+    const usesInlineCalendar = () => mobile.matches || shortDesktop.matches;
     function setInlineCalendar(open) {
         if (open === inlineCalendarOpen()) return;
         if (open) {
@@ -997,6 +999,15 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
         else list.scrollTop = calendarScroll;
     }
 
+    function updateDateControls() {
+        const showWeek = usesInlineCalendar() && sheet.dataset.view === 'browse';
+        const wasHidden = weekPicker.hidden;
+        inlineToggle.hidden = !showWeek;
+        browserToday.hidden = !mobile.matches || !showWeek || previousWeek.disabled;
+        weekPicker.hidden = !showWeek;
+        if (wasHidden && showWeek) revealSelectedWeekDay();
+    }
+
     function show(view) {
         if (view !== 'browse') setInlineCalendar(false);
         sheet.dataset.view = view;
@@ -1015,11 +1026,7 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
         expand.setAttribute('aria-expanded', String(view === 'detail'));
         list.hidden = !listing;
         filters.hidden = view !== 'browse';
-        inlineToggle.hidden = !mobile.matches || view !== 'browse';
-        browserToday.hidden = !mobile.matches || view !== 'browse' || previousWeek.disabled;
-        const weekWasHidden = weekPicker.hidden;
-        weekPicker.hidden = !mobile.matches || view !== 'browse';
-        if (weekWasHidden && !weekPicker.hidden) revealSelectedWeekDay();
+        updateDateControls();
         detail.hidden = !showingEvent;
     }
 
@@ -1425,14 +1432,14 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
         browse.focus({ preventScroll: true });
     });
     sheet.addEventListener('keydown', event => {
-        if (event.key !== 'Escape' || (close.hidden && back.hidden)) return;
+        if (event.key !== 'Escape' || (!inlineCalendarOpen() && close.hidden && back.hidden)) return;
         event.stopPropagation();
-        if (!mobile.matches) return back.click();
         if (inlineCalendarOpen()) {
             setInlineCalendar(false);
             inlineToggle.focus();
             return;
         }
+        if (!mobile.matches) return back.click();
         close.click();
     });
     function placeSheet() {
@@ -1441,6 +1448,10 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
     mobile.addEventListener('change', () => {
         reset();
         placeSheet();
+    });
+    shortDesktop.addEventListener('change', () => {
+        if (!usesInlineCalendar()) setInlineCalendar(false);
+        updateDateControls();
     });
     placeSheet();
     new ResizeObserver(() => {
