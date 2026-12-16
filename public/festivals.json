@@ -1,201 +1,7 @@
 {
   "updateDate": "2026-12-16",
-  "features": [
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.994431,
-          37.559311
-        ]
-      },
-      "properties": {
-        "name_ko": "남산골한옥마을 일원",
-        "address_ko": "서울특별시 중구 퇴계로34길 28",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "festival",
-            "cultureId": "413351",
-            "title": "[남산골한옥마을] 2026 남산골 세시절기 <동지>",
-            "startDate": "2026-12-19",
-            "endDate": "2026-12-19",
-            "eventUrl": "https://hanokmaeul.co.kr/",
-            "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/5d73e2969b94497594af5a61c3f70cce.jpg",
-            "regionLabel": "유료\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t, \n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t무료",
-            "title_en": "[Namsan-gol Hanok Village] 2026 Namsan-gol Seasonal Customs <Dongji>"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.912238820603,
-          34.686442163713
-        ]
-      },
-      "properties": {
-        "name_ko": "빠삐용Zip 감옥당·영화당 (옛 장흥교도소)",
-        "address_ko": "전남광주통합특별시 장흥군 장흥읍 장흥로 98",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "festival",
-            "cultureId": "413171",
-            "title": "[전남 장흥] 빠삐용Zip 크리스마스 행사 - 서로살장 장터 · 리스 워크숍 · 마당극 · 하림×패치워크로드 콘서트",
-            "startDate": "2026-12-19",
-            "endDate": "2026-12-19",
-            "eventUrl": "https://www.jangheung.go.kr/papillonzip",
-            "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/88e2887e16ba4e2384841361134d7608.jpg",
-            "entry": "무료",
-            "regionLabel": "전남광주통합특별시 장흥군",
-            "title_en": "[Jangheung, Jeonnam] Pappy Yong Zip Christmas Event - Seoro-saljang Market · Reuse Workshop · Ma-danggeuk · Harim × Patchwork Road Concert"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          127.07174,
-          37.49569
-        ]
-      },
-      "properties": {
-        "name_ko": "SETEC 제3전시실",
-        "address_ko": "서울특별시 강남구 남부순환로 3104",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "festival",
-            "cultureId": "410370",
-            "title": "2026 소공인 페스타",
-            "startDate": "2026-12-22",
-            "endDate": "2026-12-23",
-            "eventUrl": "https://sogonginfesta.kr/index.html",
-            "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/529348c5df604cfaaa6ede08374d0265.jpg",
-            "entry": "무료",
-            "regionLabel": "서울특별시 강남구",
-            "title_en": "2026 Small Manufacturers Festival"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          129.12719560000005,
-          35.1711778
-        ]
-      },
-      "properties": {
-        "name_ko": "영화의 전당",
-        "address_ko": "부산 해운대구 수영강변대로 120",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "festival",
-            "cultureId": "409789",
-            "title": "크리스마스 빌리지 부산 2026",
-            "startDate": "2026-11-26",
-            "endDate": "2026-12-25",
-            "eventUrl": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&menuCd=DOM_000000204012000000&dataSid=6506",
-            "regionLabel": "부산 해운대구",
-            "title_en": "Christmas Village Busan 2026"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          128.63355,
-          38.117331
-        ]
-      },
-      "properties": {
-        "name_ko": "양양 낙산해변 알바트로스 광장 일원",
-        "address_ko": "강원특별자치도 양양군 강현면 해맞이길 55",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "festival",
-            "cultureId": "410582",
-            "title": "2026 낙산 크리스마스 마켓&축제 <모두의 크리스마스>",
-            "startDate": "2026-12-24",
-            "endDate": "2026-12-26",
-            "eventUrl": "https://www.yycf.or.kr/contents/general_notices_view.html?idx=1995&bbs_idx=1&page=1&key=",
-            "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/390cf2e5152343bca1bc0f8860d774d9.jpg",
-            "entry": "무료",
-            "schedule": "14:00-22:00",
-            "regionLabel": "강원특별자치도 양양군",
-            "title_en": "2026 Naksan Christmas Market & Festival <Everyone's Christmas>"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.97798,
-          37.56921
-        ]
-      },
-      "properties": {
-        "name_ko": "서울특별시 중구 청계천 청계광장 일대",
-        "address_ko": "서울특별시 종로구 청계천로 1",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "festival",
-            "cultureId": "407806",
-            "title": "12회 2026 청계천의 빛",
-            "startDate": "2026-12-11",
-            "endDate": "2026-12-31",
-            "eventUrl": "http://www.seoulcl.kr/main/index.html",
-            "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/c718b6b44efc46cc913f339e8f933938.png",
-            "entry": "무료",
-            "schedule": "매일 18:00~22:00",
-            "regionLabel": "서울특별시 종로구",
-            "title_en": "12th 2026 Light on Cheonggyecheon"
-          }
-        ]
-      }
-    }
-  ],
+  "features": [],
   "areaEvents": [
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "413475",
-      "title": "부산공립미술관 세계화 전략수립을 위한 정책토론회",
-      "startDate": "2026-12-18",
-      "endDate": "2026-12-18",
-      "eventUrl": "https://art.busan.go.kr/lecetuxre2/view.nm?programno=2277&pagingParms=62f695fc44dc9e7e7901fb6ed7f9f1e10af370af4ad410d3699d50fc7fedc0f2c43831640e5162a08142683e4300e78efdffc309f8568c34ed88bcf9bd3cd70dc43831640e5162a0d205fef3732b872e0820d662c36fca05df2684ad0c1c0821a5623ea8b76bb93d504839b8d4c5023a5ea22a83a47cd3852bc5f0c78182afe53020bdd135d19f21e4eccc024ca67779f465b694124105e0438f7303d649ad76200658667c60188dab263cbadc6c6674dcf307fc6ee83997eb38ec7940398f85141cc56bb2bfdbb19cf9add9d7b27d110f2e8c69e9dfc044cd97a280c61157c395a62d5c4ec835881d9d7ddd5bfdcd5a76f4fb6ab0c7c4e402afb404f880971e68a399f7bf2ef070abc4cba7c1d1c2ed7f3d053dbd916c096959a21348370fb1fc6818793b8a4f22a74509a56d47d81dc83bfc61f0cf1c3c814b9d5b603fbcdda9e3a191e6822fc261ada71dfd38ef91c0bc13c89e3ddb7bb32018253d27287c87e84963a38e40fdeb3a7d4ba805a005b00db3ef34bc7bf07bb3d54ce0385a0ea420bdf0a4fbcf22ae63cf165f14b5a4c05ce633ee7aaf6adc1c9035c37cdf487c4a2653de24b1edf0091c4f77cc0d0d293275f4f62531e366185755779801380f3b206f34457d0bed59e76208b417e8912a1d6ff6b9165e926ff753b1f680c54a0bc00f08249d2a72aaee358d0d7dfb384720be59353131a71e90fc71402d7487aff334216f68f864b868a80280b79139925e2519e9538753b3bd2406c249529f3486db4e043aa55087a24b4ec83b3a749a61cd0314f3d8bef1a1801827d059d18d6451ff536331e82d5070d362bcad36e2e8f2b43f4d247b6729b5ab4132371b7a75a75043bcaaf8d22677d08312cae8dbcb03f7a27e14",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/fad877b5f82042c7b11744d816a3c2bf.png",
-      "entry": "무료",
-      "schedule": "14:00-16:30",
-      "regionLabel": "부산광역시 해운대구",
-      "areaCenter": [
-        129.154839286818,
-        35.1690106933975
-      ],
-      "location": "부산시립미술관 1층 다목적홀",
-      "locationUnpinned": true,
-      "title_en": "Policy Discussion Meeting for Establishing Global Strategy at Busan Public Art Museum"
-    },
     {
       "source": "culture-portal",
       "genre": "festival",
@@ -204,9 +10,9 @@
       "startDate": "2026-07-25",
       "endDate": "2026-12-19",
       "eventUrl": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&menuCd=DOM_000000204012000000&dataSid=6111",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202608/78e11303d3e045dcb32373284b6b4ed6.png",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202608/78e11303d3e045dcb32373284b6b4ed6.png",
       "entry": "무료",
-      "regionLabel": "부산광역시 중구",
+      "regionLabel": "부산 중구",
       "areaCenter": [
         129.030902,
         35.1035075
@@ -217,57 +23,19 @@
     {
       "source": "culture-portal",
       "genre": "festival",
-      "cultureId": "408401",
-      "title": "2026 정조테마공연장 주말 프로그램 <정조 K 스테이지>",
+      "cultureId": "394120",
+      "title": "2026 별바다부산 나이트페스타",
       "startDate": "2026-08-01",
-      "endDate": "2026-12-19",
-      "eventUrl": "https://www.swcf.or.kr/?p=29_view&idx=3031&listUrl=29&curYear=2026&curMonth=11&searchDetail_flag=&page=1",
-      "entry": "무료",
-      "regionLabel": "경기 수원시",
+      "endDate": "2026-12-31",
+      "eventUrl": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&menuCd=DOM_000000204012000000&dataSid=6148",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202610/16490794426c4fdbbaf1bf5633070465.jpg",
+      "regionLabel": "부산 해운대구",
       "areaCenter": [
-        127.0158163,
-        37.2795433
+        129.154839286818,
+        35.1690106933975
       ],
-      "location": "경기 수원시 팔달구 정조로 817",
-      "locationUnpinned": true,
-      "title_en": "2026 Jeongjo Theme Performance Venue Weekend Program <Jeongjo K Stage>"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "413226",
-      "title": "[무료행사/사전신청] 마스터피스토크-금천예술공장: 원로예술가 × 입주작가 멘토링 프로그램 '램프'",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-19",
-      "eventUrl": "https://www.sfac.or.kr/artspace/artspace/geumcheon_notice.do?cbIdx=975&bcIdx=139192&type=",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/1b9ea78ce2574612be242ec2eaa4efb4.jpg",
-      "entry": "무료",
-      "schedule": "13:00-17:00",
-      "regionLabel": "서울특별시 금천구",
-      "areaCenter": [
-        126.89584289656891,
-        37.4687771
-      ],
-      "location": "B1 워크숍룸",
-      "locationUnpinned": true,
-      "title_en": "[Free Event/Pre-registration] Masterpiece Talk - Geumcheon Art Factory: Senior Artists × Resident Artists Mentoring Program \"Lamp\""
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "413344",
-      "title": "[휘경행복도서관] 2026년 연말 행사 「휘경 HAPPY WINTER」",
-      "startDate": "2026-12-01",
-      "endDate": "2026-12-20",
-      "eventUrl": "https://ddmac.or.kr/sub09/sub03.php",
-      "regionLabel": "서울 동대문구",
-      "areaCenter": [
-        127.052773,
-        37.583383
-      ],
-      "location": "서울 동대문구 장안벚꽃로 323",
-      "locationUnpinned": true,
-      "title_en": "[Hwegyeong Happiness Library] 2026 Year-End Event \"Hwegyeong HAPPY WINTER\""
+      "location": "apec나루공원 외",
+      "title_en": "2026 Byeolbada Busan Night Festa"
     },
     {
       "source": "culture-portal",
@@ -277,10 +45,8 @@
       "startDate": "2026-11-11",
       "endDate": "2026-12-23",
       "eventUrl": "https://www.seoulfilmcenter.com/evnt/view.do?evntSn=2611090001&key=2508270012&pageIndex=1&sw=&sc_sttsCd=&sc_wDateS=&sc_wDateE=",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/ab55360465024545898d8eb07fc4dcd0.png",
-      "entry": "무료",
-      "schedule": "17:00 - 19:00",
-      "regionLabel": "서울특별시 중구",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/ab55360465024545898d8eb07fc4dcd0.png",
+      "regionLabel": "서울 중구",
       "areaCenter": [
         126.99125599999999,
         37.563693
@@ -292,93 +58,21 @@
     {
       "source": "culture-portal",
       "genre": "festival",
-      "cultureId": "410352",
-      "title": "2026 그림책 문화살롱 작가의 목소리로 만나는 그림책",
-      "startDate": "2026-11-15",
-      "endDate": "2026-12-26",
-      "eventUrl": "https://www.cbfc.or.kr/home/sub.php?menukey=6446&mod=view&no=2484030",
-      "entry": "무료",
-      "regionLabel": "충북 청주시",
-      "areaCenter": [
-        127.4889033,
-        36.6396741
-      ],
-      "location": "충북 청주시 상당구 상당로 82",
-      "locationUnpinned": true,
-      "title_en": "2026 Picture Book Culture Salon: Meeting Picture Books Through Writers' Voices"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "412174",
-      "title": "제20회 성남동 눈꽃축제",
-      "startDate": "2026-12-24",
-      "endDate": "2026-12-27",
-      "eventUrl": "https://ulsansnow.com/",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/7706ced920754b9ca0df8df5682c19ed.jpg",
-      "entry": "무료",
-      "regionLabel": "울산광역시 중구",
-      "areaCenter": [
-        129.3224548,
-        35.5675428773092
-      ],
-      "location": "울산 중구 성남동 젊음의거리 일원",
-      "title_en": "The 20th Seongnam-dong Snow Flower Festival"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "412794",
-      "title": "2026 디지털아트 컬처랩 쇼케이스 《오픈 랩》 연계 프로그램 <오픈 랩 크리틱>",
-      "startDate": "2026-12-10",
-      "endDate": "2026-12-30",
-      "eventUrl": "http://gmap.gwangju.go.kr/",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/df254f0a28674e8fb9a91f59daa79389.png",
-      "entry": "무료",
-      "regionLabel": "서울",
-      "areaCenter": [
-        126.9925357,
-        37.5523153
-      ],
-      "location": "서울시립 서서울미술관 다목적홀",
-      "locationUnpinned": true,
-      "title_en": "2026 Digital Art Culture Lab Showcase \"Open Lab\" Related Program <Open Lab Critique>"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "394120",
-      "title": "2026 별바다부산 나이트페스타",
-      "startDate": "2026-08-01",
-      "endDate": "2026-12-31",
-      "eventUrl": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&menuCd=DOM_000000204012000000&dataSid=6148",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202610/16490794426c4fdbbaf1bf5633070465.jpg",
-      "entry": "무료",
-      "regionLabel": "부산광역시 해운대구",
+      "cultureId": "409789",
+      "title": "크리스마스 빌리지 부산 2026",
+      "startDate": "2026-11-26",
+      "endDate": "2026-12-25",
+      "eventUrl": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&menuCd=DOM_000000204012000000&dataSid=6506",
+      "imgSrc": "http://www.culture.go.kr/upload/rdf/26/11/rdf_2026112721175290477.jpg",
+      "entry": "[홈페이지 내용 참고]",
+      "regionLabel": "부산 해운대구",
       "areaCenter": [
         129.154839286818,
         35.1690106933975
       ],
-      "location": "apec나루공원 외",
-      "title_en": "2026 Byeolbada Busan Night Festa"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "409587",
-      "title": "2026 함평 겨울빛축제",
-      "startDate": "2026-12-18",
-      "endDate": "2026-12-31",
-      "eventUrl": "https://www.hpftf.or.kr/contentsView.do?pageId=www259",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/f26f38bf44084061a721b835e350ac1e.jpg",
-      "entry": "무료",
-      "regionLabel": "전남광주통합특별시 함평군",
-      "areaCenter": [
-        126.520433113,
-        35.0560541221
-      ],
-      "location": "함평엑스포공원 및 읍 시가지 일원",
-      "title_en": "Winter Light Festival Hampyeong 2026"
+      "location": "영화의 전당",
+      "locationUnpinned": true,
+      "title_en": "Christmas Village Busan 2026"
     },
     {
       "source": "culture-portal",
@@ -388,9 +82,8 @@
       "startDate": "2026-11-28",
       "endDate": "2027-01-10",
       "eventUrl": "https://www.haeundae.go.kr/tour/index.do?menuCd=DOM_000000309006000000",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/cf4a04f0516b4870ac55dfdaa603f7c3.jpg",
-      "entry": "무료",
-      "regionLabel": "부산광역시 해운대구",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/cf4a04f0516b4870ac55dfdaa603f7c3.jpg",
+      "regionLabel": "부산 해운대구",
       "areaCenter": [
         129.154839286818,
         35.1690106933975
@@ -406,9 +99,8 @@
       "startDate": "2026-12-01",
       "endDate": "2027-01-10",
       "eventUrl": "https://www.instagram.com/chilgokctf/",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/035791c720db473a812287ce9b381cec.jpg",
-      "entry": "무료",
-      "regionLabel": "경상북도 칠곡군",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/035791c720db473a812287ce9b381cec.jpg",
+      "regionLabel": "경북 칠곡군",
       "areaCenter": [
         128.41762970000002,
         36.015599
@@ -419,14 +111,234 @@
     {
       "source": "culture-portal",
       "genre": "festival",
+      "cultureId": "412794",
+      "title": "2026 디지털아트 컬처랩 쇼케이스 《오픈 랩》 연계 프로그램 <오픈 랩 크리틱>",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-30",
+      "eventUrl": "http://gmap.gwangju.go.kr/",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/df254f0a28674e8fb9a91f59daa79389.png",
+      "regionLabel": "서울 남구",
+      "location": "서울시립 서서울미술관 다목적홀",
+      "locationUnpinned": true,
+      "title_en": "2026 Digital Art Culture Lab Showcase \"Open Lab\" Related Program <Open Lab Critique>"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "409620",
+      "title": "2026 서울빛초롱축제",
+      "startDate": "2026-12-11",
+      "endDate": "2027-01-31",
+      "eventUrl": "https://www.instagram.com/seoullanternfestival/",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/7d81bc6c059f42e28e91c81c7666fa5f.png",
+      "regionLabel": "서울 종로구",
+      "areaCenter": [
+        127.00164489999997,
+        37.5820588
+      ],
+      "location": "청계천(청계광장-삼일교)",
+      "title_en": "2026 Seoul Light Lantern Festival"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "407806",
+      "title": "12회 2026 청계천의 빛",
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-31",
+      "eventUrl": "http://www.seoulcl.kr/main/index.html",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/c718b6b44efc46cc913f339e8f933938.png",
+      "regionLabel": "서울 종로구",
+      "areaCenter": [
+        127.00164489999997,
+        37.5820588
+      ],
+      "location": "서울특별시 중구 청계천 청계광장 일대",
+      "locationUnpinned": true,
+      "title_en": "12th 2026 Light on Cheonggyecheon"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "413475",
+      "title": "부산공립미술관 세계화 전략수립을 위한 정책토론회",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-18",
+      "eventUrl": "https://art.busan.go.kr/lecetuxre2/view.nm?programno=2277&pagingParms=62f695fc44dc9e7e7901fb6ed7f9f1e10af370af4ad410d3699d50fc7fedc0f2c43831640e5162a08142683e4300e78efdffc309f8568c34ed88bcf9bd3cd70dc43831640e5162a0d205fef3732b872e0820d662c36fca05df2684ad0c1c0821a5623ea8b76bb93d504839b8d4c5023a5ea22a83a47cd3852bc5f0c78182afe53020bdd135d19f21e4eccc024ca67779f465b694124105e0438f7303d649ad76200658667c60188dab263cbadc6c6674dcf307fc6ee83997eb38ec7940398f85141cc56bb2bfdbb19cf9add9d7b27d110f2e8c69e9dfc044cd97a280c61157c395a62d5c4ec835881d9d7ddd5bfdcd5a76f4fb6ab0c7c4e402afb404f880971e68a399f7bf2ef070abc4cba7c1d1c2ed7f3d053dbd916c096959a21348370fb1fc6818793b8a4f22a74509a56d47d81dc83bfc61f0cf1c3c814b9d5b603fbcdda9e3a191e6822fc261ada71dfd38ef91c0bc13c89e3ddb7bb32018253d27287c87e84963a38e40fdeb3a7d4ba805a005b00db3ef34bc7bf07bb3d54ce0385a0ea420bdf0a4fbcf22ae63cf165f14b5a4c05ce633ee7aaf6adc1c9035c37cdf487c4a2653de24b1edf0091c4f77cc0d0d293275f4f62531e366185755779801380f3b206f34457d0bed59e76208b417e8912a1d6ff6b9165e926ff753b1f680c54a0bc00f08249d2a72aaee358d0d7dfb384720be59353131a71e90fc71402d7487aff334216f68f864b868a80280b79139925e2519e9538753b3bd2406c249529f3486db4e043aa55087a24b4ec83b3a749a61cd0314f3d8bef1a1801827d059d18d6451ff536331e82d5070d362bcad36e2e8f2b43f4d247b6729b5ab4132371b7a75a75043bcaaf8d22677d08312cae8dbcb03f7a27e14",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/fad877b5f82042c7b11744d816a3c2bf.png",
+      "regionLabel": "부산 해운대구",
+      "areaCenter": [
+        129.154839286818,
+        35.1690106933975
+      ],
+      "location": "부산시립미술관 1층 다목적홀",
+      "locationUnpinned": true,
+      "title_en": "Policy Discussion Meeting for Establishing Global Strategy at Busan Public Art Museum"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "409587",
+      "title": "2026 함평 겨울빛축제",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-31",
+      "eventUrl": "https://www.hpftf.or.kr/contentsView.do?pageId=www259",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/f26f38bf44084061a721b835e350ac1e.jpg",
+      "regionLabel": "전남광주통합 함평군",
+      "location": "함평엑스포공원 및 읍 시가지 일원",
+      "title_en": "Winter Light Festival Hampyeong 2026"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "413351",
+      "title": "[남산골한옥마을] 2026 남산골 세시절기 <동지>",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
+      "eventUrl": "https://hanokmaeul.co.kr/",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/5d73e2969b94497594af5a61c3f70cce.jpg",
+      "regionLabel": "서울 중구",
+      "areaCenter": [
+        126.99125599999999,
+        37.563693
+      ],
+      "location": "남산골한옥마을 일원",
+      "locationUnpinned": true,
+      "title_en": "[Namsan-gol Hanok Village] 2026 Namsan-gol Seasonal Customs <Dongji>"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "413171",
+      "title": "[전남 장흥] 빠삐용Zip 크리스마스 행사 - 서로살장 장터 · 리스 워크숍 · 마당극 · 하림×패치워크로드 콘서트",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
+      "eventUrl": "https://onoffmix.com/event/354975",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/88e2887e16ba4e2384841361134d7608.jpg",
+      "regionLabel": "전남광주통합 장흥군",
+      "areaCenter": [
+        126.912238820603,
+        34.686442163713
+      ],
+      "location": "빠삐용Zip 감옥당·영화당 (옛 장흥교도소)",
+      "locationUnpinned": true,
+      "title_en": "[Jangheung, Jeonnam] Pappy Yong Zip Christmas Event - Seoro-saljang Market · Reuse Workshop · Ma-danggeuk · Harim × Patchwork Road Concert"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "413226",
+      "title": "[무료행사/사전신청] 마스터피스토크-금천예술공장: 원로예술가 × 입주작가 멘토링 프로그램 '램프'",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
+      "eventUrl": "https://form.everestwebdeals.co/?form=987ba050632a8664e6b48db07455f5a8",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/1b9ea78ce2574612be242ec2eaa4efb4.jpg",
+      "regionLabel": "서울 금천구",
+      "areaCenter": [
+        126.89584289656891,
+        37.4687771
+      ],
+      "location": "B1 워크숍룸",
+      "locationUnpinned": true,
+      "title_en": "[Free Event/Pre-registration] Masterpiece Talk - Geumcheon Art Factory: Senior Artists × Resident Artists Mentoring Program \"Lamp\""
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "410370",
+      "title": "2026 소공인 페스타",
+      "startDate": "2026-12-22",
+      "endDate": "2026-12-23",
+      "eventUrl": "https://event-us.kr/sgifesta/event/140612",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/529348c5df604cfaaa6ede08374d0265.jpg",
+      "regionLabel": "서울 강남구",
+      "areaCenter": [
+        127.03934633198,
+        37.5148701
+      ],
+      "location": "SETEC 제3전시실",
+      "locationUnpinned": true,
+      "title_en": "2026 Small Manufacturers Festival"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "405669",
+      "title": "2026 제천 겨울왕국 페스티벌 시즌 2",
+      "startDate": "2026-12-23",
+      "endDate": "2027-01-30",
+      "eventUrl": "https://www.jccf.or.kr/bbs/board.php?bo_table=w6_1&wr_id=685&page=1",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202610/71232c46ad5c4acb9755e9421405ac00.png",
+      "regionLabel": "충북 제천시",
+      "areaCenter": [
+        128.2083233,
+        37.1356797
+      ],
+      "location": "제천예술의전당 광장 등 원도심 일원, 의림지 일원",
+      "title_en": "2026 Jecheon Winter Kingdom Festival Season 2"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "412174",
+      "title": "제20회 성남동 눈꽃축제",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-27",
+      "eventUrl": "https://ulsansnow.com/",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/7706ced920754b9ca0df8df5682c19ed.jpg",
+      "regionLabel": "울산 중구",
+      "areaCenter": [
+        129.321958,
+        35.5634452
+      ],
+      "location": "울산 중구 성남동 젊음의거리 일원",
+      "title_en": "The 20th Seongnam-dong Snow Flower Festival"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "410582",
+      "title": "2026 낙산 크리스마스 마켓&축제 <모두의 크리스마스>",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-26",
+      "eventUrl": "https://www.yycf.or.kr/contents/general_notices_view.html?idx=1995&bbs_idx=1&page=1&key=",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/390cf2e5152343bca1bc0f8860d774d9.jpg",
+      "regionLabel": "강원 양양군",
+      "areaCenter": [
+        128.7203030843357,
+        38.02547334407362
+      ],
+      "location": "양양 낙산해변 알바트로스 광장 일원",
+      "locationUnpinned": true,
+      "title_en": "2026 Naksan Christmas Market & Festival <Everyone's Christmas>"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "412172",
+      "title": "제22회 하얀 설렘의 시작 포천백운계곡 동장군축제",
+      "startDate": "2026-12-24",
+      "endDate": "2027-02-09",
+      "eventUrl": "https://dongjangkun.com/index.php",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/42adda6e271040f8a4dc248f6881b640.jpg",
+      "regionLabel": "경기 포천시",
+      "areaCenter": [
+        127.21221459999992,
+        37.8958535
+      ],
+      "location": "백운계곡 일원",
+      "title_en": "The 22nd White Excitement Begins Pocheon Baekun Valley Dragon King Festival"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
       "cultureId": "412171",
       "title": "제10회 겨울공주 군밤축제",
       "startDate": "2027-01-20",
       "endDate": "2027-01-24",
       "eventUrl": "https://www.gongjugunbam.com/",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/cb5f3c1e8262407585c761ad798aeb65.jpg",
-      "entry": "무료",
-      "regionLabel": "충청남도 공주시",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/cb5f3c1e8262407585c761ad798aeb65.jpg",
+      "regionLabel": "충남 공주시",
       "areaCenter": [
         127.11140380000006,
         36.4641
@@ -442,9 +354,8 @@
       "startDate": "2027-01-22",
       "endDate": "2027-01-24",
       "eventUrl": "http://www.ydfesta.com/",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/ee8e4266d872449886c9b3255dd320af.jpg",
-      "entry": "무료",
-      "regionLabel": "충청북도 영동군",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/ee8e4266d872449886c9b3255dd320af.jpg",
+      "regionLabel": "충북 영동군",
       "areaCenter": [
         127.7865137,
         36.1563534
@@ -456,67 +367,13 @@
     {
       "source": "culture-portal",
       "genre": "festival",
-      "cultureId": "405669",
-      "title": "2026 제천 겨울왕국 페스티벌 시즌 2",
-      "startDate": "2026-12-23",
-      "endDate": "2027-01-30",
-      "eventUrl": "https://www.jccf.or.kr/bbs/board.php?bo_table=w6_1&wr_id=685&page=1",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202610/71232c46ad5c4acb9755e9421405ac00.png",
-      "entry": "무료",
-      "regionLabel": "충청북도 제천시",
-      "areaCenter": [
-        128.2083233,
-        37.1356797
-      ],
-      "location": "제천예술의전당 광장 등 원도심 일원, 의림지 일원",
-      "title_en": "2026 Jecheon Winter Kingdom Festival Season 2"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "409620",
-      "title": "2026 서울빛초롱축제",
-      "startDate": "2026-12-11",
-      "endDate": "2027-01-31",
-      "eventUrl": "https://www.instagram.com/seoullanternfestival/",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/7d81bc6c059f42e28e91c81c7666fa5f.png",
-      "entry": "무료",
-      "regionLabel": "서울특별시 종로구",
-      "areaCenter": [
-        126.97798,
-        37.56921
-      ],
-      "location": "청계천(청계광장-삼일교)",
-      "title_en": "2026 Seoul Light Lantern Festival"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "412172",
-      "title": "제22회 하얀 설렘의 시작 포천백운계곡 동장군축제",
-      "startDate": "2026-12-24",
-      "endDate": "2027-02-09",
-      "eventUrl": "https://dongjangkun.com/index.php",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/42adda6e271040f8a4dc248f6881b640.jpg",
-      "regionLabel": "경기도 포천시",
-      "areaCenter": [
-        127.21221459999992,
-        37.8958535
-      ],
-      "location": "백운계곡 일원",
-      "title_en": "The 22nd White Excitement Begins Pocheon Baekun Valley Dragon King Festival"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
       "cultureId": "407374",
       "title": "2027 논산세계딸기산업엑스포",
       "startDate": "2027-02-26",
       "endDate": "2027-03-21",
       "eventUrl": "https://www.2027nonsanexpo.or.kr/kor.do",
-      "imgSrc": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/eebdb2efb52641c6ac314428cf867ebb.jpg",
-      "schedule": "09:30 ~ 18:00",
-      "regionLabel": "충청남도 논산시",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/eebdb2efb52641c6ac314428cf867ebb.jpg",
+      "regionLabel": "충남 논산시",
       "areaCenter": [
         127.1086932,
         36.1821463
