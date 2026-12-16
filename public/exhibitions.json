@@ -5643,6 +5643,35 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          129.0767636,
+          35.0863305
+        ]
+      },
+      "properties": {
+        "name_ko": "피아크",
+        "website": "https://blog.naver.com/busanpark2021",
+        "culturePlaceId": "13534",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "413842",
+            "title": "푸룻푸룻 프렌즈 : 빠씨를 찾아서2 <과일 속으로>",
+            "startDate": "2026-12-11",
+            "endDate": "2027-03-28",
+            "eventUrl": "https://booking.naver.com/booking/5/bizes/1787188",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/dc236f1d98fb43bd92cfc4e647cce062.png",
+            "entry": "성인 16,000원, 청소년 14,000원, 어린이 13,000원",
+            "title_en": "Purutputu Friends: Searching for Pasi 2 <Into Fruits>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           127.01421162103271,
           37.48023893523679
         ]
