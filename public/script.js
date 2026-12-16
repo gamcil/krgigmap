@@ -36,16 +36,21 @@ function eventGenreTag(event) {
     return tag;
 }
 
-function eventMarkerSvg({ color, glyph }, width, height) {
+function eventMarkerSvg({ color, glyph }, width, height, count = '') {
+    const badge = count ? `
+        <circle cx="21" cy="7" r="6.4" fill="#20232a" stroke="#fff" stroke-width="1.2"/>
+        <text x="21" y="7" dy=".34em" text-anchor="middle" fill="#fff"
+            font-family="system-ui, sans-serif" font-size="${count.length > 2 ? 6.1 : count.length === 2 ? 7.3 : 8.8}" font-weight="700">${count}</text>` : '';
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 28 36" aria-hidden="true">
         <path class="event-sheet-pin-outline" d="M14 35C12 34 1.5 21 1.5 14a12.5 12.5 0 0 1 25 0C26.5 21 16 34 14 35Z" fill="${color}" stroke="#fff" stroke-width="1.4"/>
         <g transform="translate(6 6)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${glyph}</g>
+        ${badge}
     </svg>`;
 }
 
-async function addEventMarkerImage(map, type, marker) {
+async function addEventMarkerImage(map, type, marker, count) {
     const image = new Image();
-    image.src = 'data:image/svg+xml,' + encodeURIComponent(eventMarkerSvg(marker, 84, 108));
+    image.src = 'data:image/svg+xml,' + encodeURIComponent(eventMarkerSvg(marker, 84, 108, count));
     await image.decode();
     if (!map.hasImage(type)) map.addImage(type, image, { pixelRatio: 3 });
 }
@@ -314,6 +319,7 @@ function updateActiveVenues(geojson, scheduled, rowsByVenue, showInactive) {
         const types = new Set(rows.map(row => eventMarkerType(row.event)));
         props.active = rows.length > 0;
         props.marker = types.size > 1 ? 'mixed' : types.values().next().value || '';
+        props.markerCount = rows.length < 2 ? '' : rows.length > 99 ? '99+' : String(rows.length);
         props.visible = props.active || (showInactive && !scheduled.has(feature));
     }
 }
@@ -989,7 +995,7 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
         }
         const marker = eventMarkers[event ? eventMarkerType(event) : feature.properties.marker];
         const element = document.createElement('div');
-        if (marker) element.innerHTML = eventMarkerSvg(marker, 35, 45);
+        if (marker) element.innerHTML = eventMarkerSvg(marker, 35, 45, feature.properties.markerCount);
         selectedPin = new maplibregl.Marker({ element, anchor: marker ? 'bottom' : 'center' });
         element.classList.add('event-sheet-selected-pin');
         element.classList.toggle('event-sheet-selected-pin-inactive', !marker);
@@ -1533,7 +1539,11 @@ async function loadMap() {
     });
     const eventSheet = setUpEventSheet(map, artists, geojson.features, areaEvents, todayDate, maximumDate, selectDate, (scheduled, rowsByVenue) => {
         updateActiveVenues(geojson, scheduled, rowsByVenue, inactiveOption.checked);
-        map.getSource('places')?.setData(geojson);
+        const places = map.getSource('places');
+        if (places) {
+            addVenueCountImages();
+            places.setData(geojson);
+        }
         if (!eventSheet.mobile.matches || eventSheet.inlineCalendarOpen()) redrawCalendar();
     });
     const calendarToggle = document.getElementById('event-info-toggle');
@@ -1644,7 +1654,9 @@ async function loadMap() {
             source: 'places',
             filter: ['==', 'active', true],
             layout: {
-                'icon-image': ['get', 'marker'],
+                'icon-image': ['coalesce',
+                    ['image', ['concat', ['get', 'marker'], '-', ['get', 'markerCount']]],
+                    ['image', ['get', 'marker']]],
                 'icon-size': 1,
                 'icon-anchor': 'bottom',
                 'icon-allow-overlap': true,
@@ -1691,10 +1703,21 @@ async function loadMap() {
         });       
     }
     
+    function addVenueCountImages() {
+        const variants = new Map();
+        for (const { properties: { marker, markerCount } } of geojson.features) {
+            if (markerCount) variants.set(marker + '-' + markerCount, [eventMarkers[marker], markerCount]);
+        }
+        for (const [id, [marker, count]] of variants) {
+            if (!map.hasImage(id)) addEventMarkerImage(map, id, marker, count).catch(console.error);
+        }
+    }
+
     function addToMap() {
         for (const [type, marker] of Object.entries(eventMarkers)) {
             if (!map.hasImage(type)) addEventMarkerImage(map, type, marker).catch(console.error);
         }
+        addVenueCountImages();
         sources.forEach(source => {
             if (!map.getSource(source.id)) {
                 map.addSource(source.id, { type: source.type, data: source.data, generateId: true });
