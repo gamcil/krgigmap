@@ -1023,21 +1023,36 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
         detail.hidden = !showingEvent;
     }
 
-    function centerMapLocation(center, zoom) {
-        if (!center) return;
+    function mapPanelInsets() {
         const mapBounds = mapContainer.getBoundingClientRect();
-        let offset;
         if (mobile.matches) {
             const top = mapDateToggle.getBoundingClientRect().bottom - mapBounds.top;
-            const visibleBottom = mapContainer.clientHeight - sheet.offsetHeight;
-            offset = [0, (Math.max(0, top) + visibleBottom - mapContainer.clientHeight) / 2];
-        } else {
-            offset = [(calendarHome.getBoundingClientRect().right - mapBounds.left) / 2, 0];
+            return { top: Math.max(0, top), bottom: sheet.offsetHeight, left: 0, right: 0 };
         }
+        return { top: 0, bottom: 0, left: calendarHome.getBoundingClientRect().right - mapBounds.left, right: 0 };
+    }
+
+    function centerMapLocation(center, zoom) {
+        if (!center) return;
+        const { top, bottom, left, right } = mapPanelInsets();
         map.easeTo({
-            center, offset, zoom,
+            center, zoom, offset: [(left - right) / 2, (top - bottom) / 2],
             duration: reducedMotion.matches ? 0 : 250
         });
+    }
+
+    function zoomToCluster(center, expansionZoom, venues) {
+        if (venues.length > 1) {
+            const bounds = new maplibregl.LngLatBounds();
+            for (const venue of venues) bounds.extend(venue.geometry.coordinates);
+            const padding = Object.fromEntries(Object.entries(mapPanelInsets()).map(([edge, inset]) => [edge, inset + 48]));
+            const camera = map.cameraForBounds(bounds, { padding, maxZoom: 15, bearing: map.getBearing() });
+            if (camera?.zoom >= expansionZoom && camera.zoom > map.getZoom()) {
+                map.easeTo({ ...camera, duration: reducedMotion.matches ? 0 : 250 });
+                return;
+            }
+        }
+        centerMapLocation(center, expansionZoom);
     }
 
     function clearHighlight() {
@@ -1439,7 +1454,7 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
     }
 
     return {
-        mobile, update, openBrowser, selectVenue, dismiss, centerMapLocation,
+        mobile, update, openBrowser, selectVenue, dismiss, zoomToCluster,
         inlineCalendarOpen, setInlineCalendar, calendarCounts: () => ({ counts: countsByDate, kinds: dateCountKinds })
     };
 }
@@ -1818,9 +1833,12 @@ async function loadMap() {
             button.addEventListener('click', async event => {
                 event.stopPropagation();
                 try {
-                    const zoom = await source.getClusterExpansionZoom(id);
-                    if (map.getSource('event-clusters') === source && clusterMarkers.has(id)) {
-                        eventSheet.centerMapLocation(geometry.coordinates, zoom);
+                    const [zoom, venues] = await Promise.all([
+                        source.getClusterExpansionZoom(id),
+                        properties.point_count <= 6 ? source.getClusterLeaves(id, properties.point_count, 0).catch(() => []) : []
+                    ]);
+                    if (map.getSource('event-clusters') === source && clusterMarkers.get(id)?.getElement() === button) {
+                        eventSheet.zoomToCluster(geometry.coordinates, zoom, venues);
                     }
                 } catch {
                     // The active filter may have replaced the cluster while the request was pending.
