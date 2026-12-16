@@ -1382,6 +1382,10 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
 }
 
 function setUpGenreFilters(options, updateFilters) {
+    function preventSelection(event) {
+        event.preventDefault();
+    }
+
     function isOnlySelected(input) {
         return input.checked && options.every(option => option === input || !option.checked);
     }
@@ -1412,12 +1416,20 @@ function setUpGenreFilters(options, updateFilters) {
         let suppressClick = false;
         function clearPress() {
             clearTimeout(press?.timer);
+            if (press?.type === 'touch') {
+                document.body.classList.remove('event-genre-press');
+                document.removeEventListener('selectstart', preventSelection, true);
+            }
             press = undefined;
         }
         input.addEventListener('pointerdown', event => {
             clearPress();
             suppressClick = false;
             if (event.button !== 0 || !event.isPrimary) return;
+            if (event.pointerType === 'touch') {
+                document.body.classList.add('event-genre-press');
+                document.addEventListener('selectstart', preventSelection, true);
+            }
             press = {
                 id: event.pointerId, type: event.pointerType, x: event.clientX, y: event.clientY,
                 timer: setTimeout(() => {

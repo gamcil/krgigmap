@@ -1260,6 +1260,14 @@ span.event-genre-tag {
     border: 0;
 }
 
+#event-list-genres,
+#event-list-genres input,
+.event-genre-press * {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
 #event-list-genres label {
     position: relative;
     flex: none;
@@ -1268,8 +1276,6 @@ span.event-genre-tag {
     min-height: 44px;
     font-size: 12px;
     cursor: pointer;
-    -webkit-touch-callout: none;
-    user-select: none;
 }
 
 #event-list-genres input {
