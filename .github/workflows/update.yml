@@ -93,8 +93,10 @@ jobs:
 
       - name: Reuse English title translations
         id: titles
+        continue-on-error: ${{ !inputs.benchmark }}
         shell: bash
         run: |
+          snapshots=(public/{data,exhibitions,festivals}.json)
           if [[ "${{ inputs.benchmark }}" == true ]]; then
             export TITLE_TRANSLATION_TABLE="$RUNNER_TEMP/title-benchmark.jsonl"
             export TITLE_SNAPSHOT="$RUNNER_TEMP/title-benchmark.json"
@@ -115,21 +117,15 @@ jobs:
           }));
           NODE
             printf 'TITLE_TRANSLATION_TABLE=%s\nTITLE_SNAPSHOT=%s\n' "$TITLE_TRANSLATION_TABLE" "$TITLE_SNAPSHOT" >> "$GITHUB_ENV"
+            snapshots=("$TITLE_SNAPSHOT")
           fi
-          missing=$(node scripts/translate-titles.js --cache-only "${TITLE_SNAPSHOT:-public/data.json}")
-          if [[ -z "${TITLE_SNAPSHOT:-}" ]]; then
-            for snapshot in public/exhibitions.json public/festivals.json; do
-              [[ -f "$snapshot" ]] || continue
-              pending=$(node scripts/translate-titles.js --cache-only "$snapshot")
-              missing=$((missing + pending))
-            done
-          fi
+          missing=$(node scripts/translate-titles.js --cache-only "${snapshots[@]}")
           echo "missing=$missing" >> "$GITHUB_OUTPUT"
           printf 'OLLAMA_MODELS=%s\n' "$RUNNER_TEMP/gigmap-ollama/models" >> "$GITHUB_ENV"
 
       - name: Restore CPU runtime and model
         id: model-cache
-        if: steps.titles.outputs.missing != '0'
+        if: steps.titles.outcome == 'success' && steps.titles.outputs.missing != '0'
         continue-on-error: true
         uses: actions/cache/restore@v6
         with:
@@ -138,7 +134,7 @@ jobs:
 
       - name: Install pinned Ollama and import Hy-MT3
         id: model-install
-        if: steps.titles.outputs.missing != '0' && steps.model-cache.outputs.cache-hit != 'true'
+        if: steps.model-cache.outcome != 'skipped' && steps.model-cache.outputs.cache-hit != 'true'
         continue-on-error: true
         timeout-minutes: 10
         shell: bash
@@ -177,13 +173,9 @@ jobs:
           ollama_pid=$!
           trap 'kill "$ollama_pid" 2>/dev/null || true' EXIT
           curl -fsS --retry 30 --retry-connrefused --retry-delay 1 "http://$OLLAMA_HOST/api/version"
-          node scripts/translate-titles.js "${TITLE_SNAPSHOT:-public/data.json}"
-          if [[ -z "${TITLE_SNAPSHOT:-}" ]]; then
-            for snapshot in public/exhibitions.json public/festivals.json; do
-              [[ -f "$snapshot" ]] || continue
-              node scripts/translate-titles.js "$snapshot"
-            done
-          fi
+          snapshots=(public/{data,exhibitions,festivals}.json)
+          if [[ -n "${TITLE_SNAPSHOT:-}" ]]; then snapshots=("$TITLE_SNAPSHOT"); fi
+          node scripts/translate-titles.js "${snapshots[@]}"
 
       - name: Check translation benchmark
         if: inputs.benchmark && steps.translate.outcome != 'success'

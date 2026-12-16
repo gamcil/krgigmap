@@ -31,7 +31,7 @@ async function translateTitle(title, glossary) {
     return { translation: usable ? translation : null, loadMs: (result.load_duration || 0) / 1e6 };
 }
 
-async function main(filename, cacheOnly) {
+async function translateSnapshot(filename, cache, cacheOnly) {
     const original = await fs.readFile(filename, 'utf8');
     const snapshot = JSON.parse(original);
     const events = [
@@ -53,8 +53,6 @@ async function main(filename, cacheOnly) {
         }
     }
 
-    const saved = await fs.readFile(cacheFile, 'utf8');
-    const cache = new Map(saved.split('\n').filter(Boolean).map(line => JSON.parse(line)));
     const pending = [];
     let filled = 0;
 
@@ -93,6 +91,7 @@ async function main(filename, cacheOnly) {
             const { translation, loadMs } = result;
             modelLoadMs += loadMs;
             await fs.appendFile(cacheFile, JSON.stringify([key, translation]) + '\n');
+            cache.set(key, translation);
             applyTranslation(group, translation);
             if (!translation) rejected++;
             checked++;
@@ -114,7 +113,6 @@ async function main(filename, cacheOnly) {
 
     if (cacheOnly) {
         console.error('Reused English titles for ' + filled + ' rows. Missing ' + pending.length + ' distinct titles.');
-        console.log(pending.length);
     } else {
         console.log('Checked ' + checked + '/' + pending.length + ' missing titles in '
             + ((performance.now() - started) / 1000).toFixed(1) + 's including '
@@ -122,11 +120,21 @@ async function main(filename, cacheOnly) {
             + filled + ' rows. Unusable outputs: ' + rejected + '.');
     }
     if (failure) throw failure;
+    return pending.length;
 }
 
-const args = process.argv.slice(2);
-const filename = args.find(arg => arg !== '--cache-only') || path.join(__dirname, '../public/data.json');
-main(path.resolve(filename), args.includes('--cache-only')).catch(error => {
+async function main(args) {
+    const cacheOnly = args.includes('--cache-only');
+    const filenames = args.filter(arg => arg !== '--cache-only');
+    if (!filenames.length) filenames.push(path.join(__dirname, '../public/data.json'));
+    const saved = await fs.readFile(cacheFile, 'utf8');
+    const cache = new Map(saved.split('\n').filter(Boolean).map(line => JSON.parse(line)));
+    let missing = 0;
+    for (const filename of filenames) missing += await translateSnapshot(path.resolve(filename), cache, cacheOnly);
+    if (cacheOnly) console.log(missing);
+}
+
+main(process.argv.slice(2)).catch(error => {
     console.error('Translation stopped. ' + error.message);
     if (error.cause) console.error(error.cause.message);
     process.exitCode = 1;
