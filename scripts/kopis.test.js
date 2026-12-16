@@ -258,6 +258,32 @@ test('similar titles with the same artist and showtime consolidate across KOPIS 
     ]);
 });
 
+test('KOPIS festival and program listings merge only when one program matches the session', async () => {
+    const festival = {
+        source: 'kopis', genre: 'play', date: '2026-12-16', kopisId: 'PF307187',
+        kopisFacilityId: 'FC001218', kopisStageId: 'FC001218-01',
+        title: '극단아리랑 40주년 기념 릴레이 페스티벌',
+        showingTimes: ['20:00'], artists: ['김동순', '박영남', '조현숙'],
+        entry: '전석 15,000원', ticketUrls: ['https://booking.naver.com/booking/12/bizes/622670']
+    };
+    const program = {
+        ...festival, kopisId: 'PF307381', title: festival.title + ', 명랑시골로맨스 동백꽃',
+        artists: ['김동순', '박영남', '양신우'], ticketUrls: [booking]
+    };
+    const otherProgram = { ...program, kopisId: 'PF308550', title: festival.title + ', 낙하산' };
+    const otherTime = { ...otherProgram, showingTimes: ['17:00'] };
+    const uncoveredDate = { ...festival, date: '2026-12-17' };
+    const { geojson, duplicateCount } = await matchEventsToVenues([festival, program, otherTime, uncoveredDate]);
+    assert.equal(duplicateCount, 1);
+    const listings = geojson.features.flatMap(feature => feature.properties.events);
+    assert.deepEqual(listings.map(event => [event.kopisId, event.date]),
+        [[program.kopisId, festival.date], [otherTime.kopisId, festival.date], [festival.kopisId, uncoveredDate.date]]);
+    assert.deepEqual(listings[0].artists, program.artists);
+    assert.deepEqual(listings[0].ticketUrls, [booking, ...festival.ticketUrls]);
+    const ambiguous = await matchEventsToVenues([festival, program, otherProgram]);
+    assert.equal(ambiguous.duplicateCount, 0);
+});
+
 test('a verified Showdee event ID selects its hall while a shared venue name stays ambiguous', async () => {
     const common = { source: 'showdee', date: '2026-12-13', location: 'JS 아트홀' };
     const result = await matchEventsToVenues([

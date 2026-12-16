@@ -148,6 +148,34 @@ function samePerformance(record, candidate) {
         (left.artists.length > 1 || (!undr && (!left.title || !right.title)));
 }
 
+const festivalTitle = /(?:페스티벌|축제|festival)$/;
+
+function isFestivalProgram(festival, program) {
+    const parent = festival.event;
+    const child = program.event;
+    const left = festival.comparable;
+    const right = program.comparable;
+    if (!child.kopisId || parent.kopisId === child.kopisId || festivalTitle.test(right.title) ||
+        festival.venueIndex !== program.venueIndex ||
+        parent.kopisStageId !== child.kopisStageId || parent.genre !== child.genre ||
+        left.times.length !== right.times.length || !left.times.every(time => right.times.includes(time)) ||
+        normalized(parent.entry) !== normalized(child.entry) || !overlaps(left.artists, right.artists)) return false;
+    // The program must name the festival explicitly, followed by its own billing.
+    return [...(child.title || '').matchAll(/[,，:：](?=\s*\S)/g)]
+        .some(separator => titleKey({ date: child.date, title: child.title.slice(0, separator.index) }) === left.title);
+}
+
+function mergeBookingLinks(primary, secondary) {
+    const links = new Map();
+    for (const link of [...bookingLinks(primary), ...bookingLinks(secondary)]) {
+        const key = ticketKey(link);
+        if (key && (!links.has(key) || /^https:\/\/nol\.yanolja\.com\/ticket\/products\//i.test(link))) {
+            links.set(key, link);
+        }
+    }
+    if (links.size) primary.ticketUrls = [...links.values()];
+}
+
 function mergeListing(primary, secondary) {
     const merged = primary.event;
     const other = secondary.event;
@@ -162,14 +190,7 @@ function mergeListing(primary, secondary) {
         primary.comparable = comparable(merged);
         return;
     }
-    const links = new Map();
-    for (const link of [...bookingLinks(merged), ...bookingLinks(other)]) {
-        const key = ticketKey(link);
-        if (key && (!links.has(key) || /^https:\/\/nol\.yanolja\.com\/ticket\/products\//i.test(link))) {
-            links.set(key, link);
-        }
-    }
-    if (links.size) merged.ticketUrls = [...links.values()];
+    mergeBookingLinks(merged, other);
     const sources = merged.additionalSources || [];
     if (!sources.some(source => source.source === other.source && source.url === other.eventUrl)) {
         merged.additionalSources = [...sources, { source: other.source, url: other.eventUrl }];
@@ -209,8 +230,19 @@ function mergeEventDuplicates(records) {
 
         const nonUndr = day.filter(record => record.event.source !== 'undr');
         const kopis = nonUndr.filter(record => record.event.source === 'kopis' && record.venueIndex !== undefined);
+        const festivalPrograms = [];
+        for (const festival of kopis) {
+            const { event, comparable: billing } = festival;
+            if (!event.kopisId || !event.kopisStageId || !normalized(event.entry) || !billing.times.length ||
+                !festivalTitle.test(billing.title)) continue;
+            const matches = kopis.filter(program => isFestivalProgram(festival, program));
+            if (matches.length !== 1) continue;
+            const [program] = matches;
+            festivalPrograms.push([program.event, event]);
+            removed.add(festival);
+        }
         for (const record of nonUndr.filter(record => record.event.source !== 'kopis')) {
-            const matches = kopis.filter(candidate => samePerformance(record, candidate));
+            const matches = kopis.filter(candidate => !removed.has(candidate) && samePerformance(record, candidate));
             if (matches.length === 1) merge(matches[0], record);
         }
 
@@ -226,6 +258,8 @@ function mergeEventDuplicates(records) {
         for (const [candidate, matches] of undrMatches) {
             if (matches.length === 1) merge(candidate, matches[0]);
         }
+        // A festival booking link can cover several programs. Keep it out of cross-source matching.
+        for (const [program, festival] of festivalPrograms) mergeBookingLinks(program, festival);
     }
     return records.filter(record => !removed.has(record));
 }
