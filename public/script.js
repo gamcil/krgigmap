@@ -1616,9 +1616,9 @@ async function loadMap() {
     const legend = document.getElementById('event-map-legend');
     const densityOption = document.getElementById('show-event-density');
     const preview = new URLSearchParams(location.search);
-    const clusterExperiment = preview.has('clusters');
-    const densityExperiment = preview.has('heatmap') && !clusterExperiment;
-    document.getElementById('event-cluster-key').hidden = !clusterExperiment;
+    const densityExperiment = preview.has('heatmap') && !preview.has('clusters');
+    const showClusters = !densityExperiment;
+    document.getElementById('event-cluster-key').hidden = !showClusters;
     document.getElementById('event-density-option').hidden = !densityExperiment;
     densityOption.checked = densityExperiment;
     const markerKey = document.getElementById('event-marker-key');
@@ -1650,7 +1650,7 @@ async function loadMap() {
             densityRows = rowsByVenue;
             updateDensity();
         }
-        if (clusterExperiment) {
+        if (showClusters) {
             densityRows = rowsByVenue;
             clearClusterMarkers();
             map.getSource('event-clusters')?.setData(eventClusterPoints(geojson.features, rowsByVenue));
@@ -1797,11 +1797,10 @@ async function loadMap() {
         }
         densityOption.addEventListener('change', updateDensityVisibility);
     }
-    if (clusterExperiment) {
+    if (showClusters) {
         const venueLayer = layers.find(layer => layer.id === 'places-active');
         const venueLayout = venueLayer.layout;
         venueLayer.layout = { ...venueLayout, visibility: 'none' };
-        layers.find(layer => layer.id === 'places-inactive').minzoom = clusterMaxZoom + 1;
         layers.push({
             ...venueLayer,
             id: 'event-cluster-venues', source: 'event-clusters', layout: venueLayout,
@@ -1864,7 +1863,7 @@ async function loadMap() {
     }
 
     function addEventListeners() {
-        const activeLayers = clusterExperiment ? ['places-active', 'event-cluster-venues'] : ['places-active'];
+        const activeLayers = showClusters ? ['event-cluster-venues'] : ['places-active'];
         function dismissMapPanels(keepPreview = false) {
             if (eventSheet.mobile.matches) eventSheet.dismiss(keepPreview);
         }
@@ -1923,7 +1922,7 @@ async function loadMap() {
         if (densityExperiment && !map.getSource('event-density')) {
             map.addSource('event-density', { type: 'geojson', data: eventDensityPoints(densityRows) });
         }
-        if (clusterExperiment && !map.getSource('event-clusters')) {
+        if (showClusters && !map.getSource('event-clusters')) {
             map.addSource('event-clusters', {
                 type: 'geojson', data: eventClusterPoints(geojson.features, densityRows),
                 cluster: true, clusterRadius: 58, clusterMaxZoom,
