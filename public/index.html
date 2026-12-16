@@ -21,10 +21,10 @@
 
   <!-- Local CSS-->
   <link rel="stylesheet" href="./icons.lucide.css">
-  <link rel="stylesheet" href="./style.css?v=76">
+  <link rel="stylesheet" href="./style.css?v=86">
 
   <!-- App -->
-  <script type="module" src="./script.js?v=76"></script>
+  <script type="module" src="./script.js?v=86"></script>
 
   <template id="popup-event-template">
     <div class="popup-event">
@@ -81,7 +81,13 @@
   <div id="map">
     <details id="event-map-legend">
       <summary>Legend</summary>
-      <ul id="event-marker-key" aria-label="Map marker key"></ul>
+      <ul id="event-marker-key" aria-label="Map legend">
+        <li id="event-density-option" hidden>
+          <label><input id="show-event-density" type="checkbox"> Density by event type</label>
+          <span>Colors can overlap. Zoom in to see venue pins.</span>
+        </li>
+        <li id="event-cluster-key" hidden>Ring colors show event types. Select a cluster to zoom in.</li>
+      </ul>
     </details>
     <button id="event-info-toggle" class="mobile-only" type="button" aria-label="Open calendar" aria-controls="event-inline-calendar" aria-expanded="false">📅 <span id="calendar-date-label">Calendar</span></button>
     <div id="event-info">

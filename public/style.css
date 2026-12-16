@@ -424,6 +424,41 @@ body,
     flex: none;
 }
 
+#event-marker-key #event-density-option:not([hidden]) {
+    display: grid;
+    border-bottom: 1px solid currentColor;
+    padding-block-end: 6px;
+}
+
+#event-marker-key > [hidden] {
+    display: none;
+}
+
+.event-genre-cluster {
+    display: grid;
+    place-items: center;
+    width: var(--cluster-size);
+    height: var(--cluster-size);
+    border: 1px solid var(--app-surface);
+    border-radius: 50%;
+    padding: 0;
+    box-shadow: 0 1px 5px rgb(0 0 0 / 35%);
+    cursor: pointer;
+}
+
+.event-genre-cluster span {
+    display: grid;
+    place-items: center;
+    width: calc(var(--cluster-size) - 23px);
+    height: calc(var(--cluster-size) - 23px);
+    border-radius: 50%;
+    background: var(--app-surface);
+    color: light-dark(var(--light-color), var(--dark-color));
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 768px) {
     #event-map-legend {
         --legend-bottom: calc(max(var(--event-sheet-height, 0px), env(safe-area-inset-bottom)) + 10px);

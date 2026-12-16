@@ -324,6 +324,71 @@ function updateActiveVenues(geojson, scheduled, rowsByVenue, showInactive) {
     }
 }
 
+function eventDensityPoints(rowsByVenue) {
+    const features = [];
+    for (const [venue, events] of rowsByVenue) {
+        const counts = new Map();
+        for (const { event } of events) {
+            const genre = eventMarkerType(event);
+            counts.set(genre, (counts.get(genre) || 0) + 1);
+        }
+        for (const [genre, count] of counts) {
+            features.push({ type: 'Feature', geometry: venue.geometry, properties: { genre, count } });
+        }
+    }
+    return { type: 'FeatureCollection', features };
+}
+
+const clusterMaxZoom = 14;
+const clusterGenres = Object.entries(eventMarkers).filter(([genre]) => genre !== 'mixed');
+
+function eventClusterPoints(features, rowsByVenue) {
+    return {
+        type: 'FeatureCollection',
+        features: features.flatMap((venue, pinIndex) => {
+            const rows = rowsByVenue.get(venue);
+            if (!rows?.length) return [];
+            const counts = {};
+            for (const { event } of rows) {
+                const genre = eventMarkerType(event);
+                counts[genre] = (counts[genre] || 0) + 1;
+            }
+            return [{
+                type: 'Feature', geometry: venue.geometry,
+                properties: { pinIndex, marker: venue.properties.marker, markerCount: venue.properties.markerCount, ...counts }
+            }];
+        })
+    };
+}
+
+function eventClusterButton(properties) {
+    const genres = clusterGenres.map(([genre, marker]) => ({ ...marker, count: properties[genre] || 0 }))
+        .filter(({ count }) => count > 0).sort((a, b) => b.count - a.count);
+    const total = genres.reduce((sum, { count }) => sum + count, 0);
+    const segments = genres.slice(0, 4);
+    const other = genres.slice(4).reduce((sum, { count }) => sum + count, 0);
+    if (other) segments.push({ color: eventMarkers.mixed.color, count: other });
+    let offset = 0;
+    const stops = segments.map(({ color, count }) => {
+        const start = offset;
+        offset += 100 * count / total;
+        const gap = Math.min(1, (offset - start) / 3);
+        return `${color} ${start}% ${offset - gap}%, var(--app-surface) ${offset - gap}% ${offset}%`;
+    });
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'event-genre-cluster';
+    button.style.background = segments.length === 1 ? segments[0].color : `conic-gradient(${stops.join(', ')})`;
+    button.style.setProperty('--cluster-size', Math.min(64, Math.round(38 + 5 * Math.log2(total))) + 'px');
+    const breakdown = genres.map(({ label, count }) => `${label} ${count}`).join(', ');
+    button.title = `${total} events · ${breakdown}`;
+    button.setAttribute('aria-label', button.title + '. Zoom in');
+    const count = document.createElement('span');
+    count.textContent = total;
+    button.append(count);
+    return button;
+}
+
 function eventCountKind(event) {
     return event.genre === 'exhibition' || event.genre === 'festival' ? event.genre : 'performance';
 }
@@ -958,8 +1023,7 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
         detail.hidden = !showingEvent;
     }
 
-    function keepLocationInView(feature) {
-        const center = feature.geometry?.coordinates || feature.areaCenter;
+    function centerMapLocation(center, zoom) {
         if (!center) return;
         const mapBounds = mapContainer.getBoundingClientRect();
         let offset;
@@ -971,8 +1035,7 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
             offset = [(calendarHome.getBoundingClientRect().right - mapBounds.left) / 2, 0];
         }
         map.easeTo({
-            center, offset,
-            ...(feature.areaCenter && { zoom: feature.areaZoom }),
+            center, offset, zoom,
             duration: reducedMotion.matches ? 0 : 250
         });
     }
@@ -991,7 +1054,7 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
                 label.textContent = event.regionLabel;
                 selectedPin = new maplibregl.Marker({ element: label }).setLngLat(feature.areaCenter).addTo(map);
             }
-            return keepLocationInView(feature);
+            return centerMapLocation(feature.areaCenter, feature.areaZoom);
         }
         const marker = eventMarkers[event ? eventMarkerType(event) : feature.properties.marker];
         const element = document.createElement('div');
@@ -1001,7 +1064,7 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
         element.classList.toggle('event-sheet-selected-pin-inactive', !marker);
         element.setAttribute('aria-hidden', 'true');
         selectedPin.setLngLat(feature.geometry.coordinates).addTo(map);
-        keepLocationInView(feature);
+        centerMapLocation(feature.geometry.coordinates);
     }
 
     function openFlyer(event, url) {
@@ -1376,7 +1439,7 @@ function setUpEventSheet(map, artists, features, areaEvents, today, maximumDate,
     }
 
     return {
-        mobile, update, openBrowser, selectVenue, dismiss,
+        mobile, update, openBrowser, selectVenue, dismiss, centerMapLocation,
         inlineCalendarOpen, setInlineCalendar, calendarCounts: () => ({ counts: countsByDate, kinds: dateCountKinds })
     };
 }
@@ -1536,6 +1599,13 @@ async function loadMap() {
     });
     
     const legend = document.getElementById('event-map-legend');
+    const densityOption = document.getElementById('show-event-density');
+    const preview = new URLSearchParams(location.search);
+    const clusterExperiment = preview.has('clusters');
+    const densityExperiment = preview.has('heatmap') && !clusterExperiment;
+    document.getElementById('event-cluster-key').hidden = !clusterExperiment;
+    document.getElementById('event-density-option').hidden = !densityExperiment;
+    densityOption.checked = densityExperiment;
     const markerKey = document.getElementById('event-marker-key');
     for (const marker of Object.values(eventMarkers)) {
         const item = document.createElement('li');
@@ -1549,12 +1619,26 @@ async function loadMap() {
             legend.querySelector('summary').focus();
         }
     });
+    const clusterMarkers = new Map();
+    let densityRows = new Map();
+    function updateDensity() {
+        map.getSource('event-density')?.setData(eventDensityPoints(densityRows));
+    }
     const eventSheet = setUpEventSheet(map, artists, geojson.features, areaEvents, todayDate, maximumDate, selectDate, (scheduled, rowsByVenue) => {
         updateActiveVenues(geojson, scheduled, rowsByVenue, inactiveOption.checked);
         const places = map.getSource('places');
         if (places) {
             addVenueCountImages();
             places.setData(geojson);
+        }
+        if (densityExperiment) {
+            densityRows = rowsByVenue;
+            updateDensity();
+        }
+        if (clusterExperiment) {
+            densityRows = rowsByVenue;
+            clearClusterMarkers();
+            map.getSource('event-clusters')?.setData(eventClusterPoints(geojson.features, rowsByVenue));
         }
         if (!eventSheet.mobile.matches || eventSheet.inlineCalendarOpen()) redrawCalendar();
     });
@@ -1677,9 +1761,92 @@ async function loadMap() {
             }
         }
     ];
-    
+    if (densityExperiment) {
+        for (const [genre, marker] of Object.entries(eventMarkers)) {
+            if (genre === 'mixed') continue;
+            const rgb = marker.color.slice(1).match(/../g).map(channel => parseInt(channel, 16)).join(', ');
+            layers.unshift({
+                id: 'event-density-' + genre,
+                type: 'heatmap',
+                source: 'event-density',
+                maxzoom: 15,
+                filter: ['==', 'genre', genre],
+                paint: {
+                    'heatmap-weight': ['get', 'count'],
+                    'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 6, 14, 12, 40, 15, 46],
+                    'heatmap-opacity': ['interpolate', ['linear'], ['zoom'], 10, 0.85, 13.5, 0.85, 15, 0],
+                    'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'],
+                        0, `rgba(${rgb}, 0)`, 0.12, `rgba(${rgb}, 0.12)`, 0.4, `rgba(${rgb}, 0.64)`, 1, marker.color]
+                }
+            });
+        }
+        densityOption.addEventListener('change', updateDensityVisibility);
+    }
+    if (clusterExperiment) {
+        const venueLayer = layers.find(layer => layer.id === 'places-active');
+        const venueLayout = venueLayer.layout;
+        venueLayer.layout = { ...venueLayout, visibility: 'none' };
+        layers.find(layer => layer.id === 'places-inactive').minzoom = clusterMaxZoom + 1;
+        layers.push({
+            ...venueLayer,
+            id: 'event-cluster-venues', source: 'event-clusters', layout: venueLayout,
+            filter: ['!', ['has', 'point_count']]
+        }, {
+            id: 'event-cluster-anchors', source: 'event-clusters', type: 'circle',
+            filter: ['has', 'point_count'],
+            paint: { 'circle-radius': 1, 'circle-opacity': 0 }
+        });
+        map.on('render', updateClusterMarkers);
+        map.on('style.load', clearClusterMarkers);
+    }
+
+    function clearClusterMarkers() {
+        for (const marker of clusterMarkers.values()) marker.remove();
+        clusterMarkers.clear();
+    }
+
+    function updateClusterMarkers() {
+        const source = map.getSource('event-clusters');
+        if (!source || !map.getLayer('event-cluster-anchors') || !map.isSourceLoaded('event-clusters')) return;
+        const visible = new Set();
+        for (const { geometry, properties } of map.queryRenderedFeatures({ layers: ['event-cluster-anchors'] })) {
+            const id = properties.cluster_id;
+            if (visible.has(id)) continue;
+            visible.add(id);
+            if (clusterMarkers.has(id)) continue;
+            const button = eventClusterButton(properties);
+            button.addEventListener('click', async event => {
+                event.stopPropagation();
+                try {
+                    const zoom = await source.getClusterExpansionZoom(id);
+                    if (map.getSource('event-clusters') === source && clusterMarkers.has(id)) {
+                        eventSheet.centerMapLocation(geometry.coordinates, zoom);
+                    }
+                } catch {
+                    // The active filter may have replaced the cluster while the request was pending.
+                }
+            });
+            clusterMarkers.set(id, new maplibregl.Marker({ element: button }).setLngLat(geometry.coordinates).addTo(map));
+        }
+        for (const [id, marker] of clusterMarkers) {
+            if (visible.has(id)) continue;
+            marker.remove();
+            clusterMarkers.delete(id);
+        }
+    }
+
+    function updateDensityVisibility() {
+        const enabled = densityOption.checked;
+        for (const layer of layers.filter(layer => layer.source === 'event-density')) {
+            if (map.getLayer(layer.id)) map.setLayoutProperty(layer.id, 'visibility', enabled ? 'visible' : 'none');
+        }
+        for (const id of ['places-active', 'places-inactive']) {
+            if (map.getLayer(id)) map.setLayerZoomRange(id, enabled ? 12.5 : 0, 24);
+        }
+    }
+
     function addEventListeners() {
-        const activeLayers = ['places-active'];
+        const activeLayers = clusterExperiment ? ['places-active', 'event-cluster-venues'] : ['places-active'];
         function dismissMapPanels(keepPreview = false) {
             if (eventSheet.mobile.matches) eventSheet.dismiss(keepPreview);
         }
@@ -1709,7 +1876,7 @@ async function loadMap() {
                 };
                 hit = nearby.sort((a, b) => distance(a) - distance(b))[0] || hit;
             }
-            const feature = geojson.features[hit?.id];
+            const feature = geojson.features[hit?.layer.id === 'event-cluster-venues' ? hit.properties.pinIndex : hit?.id];
             if (!feature || !feature.properties.visible) return dismissMapPanels();
             eventSheet.selectVenue(feature);
         });       
@@ -1735,11 +1902,24 @@ async function loadMap() {
                 map.addSource(source.id, { type: source.type, data: source.data, generateId: true });
             }
         });
+        if (densityExperiment && !map.getSource('event-density')) {
+            map.addSource('event-density', { type: 'geojson', data: eventDensityPoints(densityRows) });
+        }
+        if (clusterExperiment && !map.getSource('event-clusters')) {
+            map.addSource('event-clusters', {
+                type: 'geojson', data: eventClusterPoints(geojson.features, densityRows),
+                cluster: true, clusterRadius: 58, clusterMaxZoom,
+                clusterProperties: Object.fromEntries(clusterGenres.map(([genre]) =>
+                    [genre, ['+', ['coalesce', ['get', genre], 0]]]))
+            });
+        }
+        const firstLabel = map.getStyle().layers.find(layer => layer.type === 'symbol' && layer.source !== 'places')?.id;
         layers.forEach(layer => {
             if (!map.getLayer(layer.id)) {
-                map.addLayer(layer);
+                map.addLayer(layer, layer.source === 'event-density' ? firstLabel : undefined);
             }
         });
+        if (densityExperiment) updateDensityVisibility();
     }
 
     const setTheme = (isDark) => {
