@@ -2,7 +2,7 @@
 
 The daily update reads Showdee, Resident Advisor, undr.live, KOPIS, and Culture Portal. KOPIS supplies popular music, classical, gugak, plays, musicals, dance, circus and magic, and cross-genre performances. The Dance filter includes both KOPIS dance categories. Music genres are enabled by default in the event browser. Venue and stage IDs keep separate performances at the same site distinct.
 
-Set `KOPIS_SERVICE_KEY` and `CULTURE_PORTAL_SERVICE_KEY` as GitHub Actions secrets or local environment variables. Culture Portal supplies exhibitions and festivals. Each category keeps its last published snapshot if a refresh fails.
+Set `KOPIS_SERVICE_KEY` and `CULTURE_PORTAL_SERVICE_KEY` as GitHub Actions secrets or local environment variables. The core feeds fetch concurrently and publish one merged snapshot. If any core feed fails, that snapshot is retained and the update exits with status 2. Culture Portal exhibitions and festivals refresh independently of the core feeds, and each category keeps its last published snapshot if its refresh fails. GitHub Actions publishes any successful refreshes before reporting a core feed failure.
 
 Run the updater with npm install completed.
 

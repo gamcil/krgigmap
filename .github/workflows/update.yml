@@ -38,7 +38,7 @@ jobs:
 
       - name: Install dependencies
         if: ${{ !inputs.benchmark }}
-        run: npm install
+        run: npm ci
 
       - name: Restore KOPIS detail cache
         id: kopis-cache
@@ -50,21 +50,30 @@ jobs:
           key: kopis-details-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: kopis-details-v1-
 
-      - name: Cache Culture Portal event details
+      - name: Restore Culture Portal detail cache
+        id: culture-portal-cache
         if: ${{ !inputs.benchmark }}
         continue-on-error: true
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: scripts/.cache/culture-portal-details.json
           key: culture-portal-details-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: culture-portal-details-v1-
 
       - name: Run update script
+        id: event-update
         if: ${{ !inputs.benchmark }}
         env:
           KOPIS_SERVICE_KEY: ${{ secrets.KOPIS_SERVICE_KEY }}
           CULTURE_PORTAL_SERVICE_KEY: ${{ secrets.CULTURE_PORTAL_SERVICE_KEY }}
-        run: cd scripts && node update.js
+        run: |
+          status=0
+          node scripts/update.js || status=$?
+          if [ "$status" -eq 2 ]; then
+            echo "core_refresh_failed=true" >> "$GITHUB_OUTPUT"
+          else
+            exit "$status"
+          fi
 
       - name: Save KOPIS detail cache
         if: ${{ !cancelled() && steps.kopis-cache.outputs.cache-primary-key != '' && hashFiles('scripts/.cache/kopis-details.json') != '' }}
@@ -73,6 +82,14 @@ jobs:
         with:
           path: scripts/.cache/kopis-details.json
           key: ${{ steps.kopis-cache.outputs.cache-primary-key }}
+
+      - name: Save Culture Portal detail cache
+        if: ${{ !cancelled() && steps.culture-portal-cache.outputs.cache-primary-key != '' && hashFiles('scripts/.cache/culture-portal-details.json') != '' }}
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: scripts/.cache/culture-portal-details.json
+          key: ${{ steps.culture-portal-cache.outputs.cache-primary-key }}
 
       - name: Reuse English title translations
         id: titles
@@ -172,21 +189,18 @@ jobs:
         if: inputs.benchmark && steps.translate.outcome != 'success'
         run: exit 1
 
-      - name: Configure Git
-        if: ${{ !inputs.benchmark }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
       - name: Commit updated files
         if: ${{ !inputs.benchmark }}
         run: |
-          DATE=$(date +'%Y-%m-%d')
-          git add public/metadata.json public/data.json public/unmatched.json public/kopis-posters.json public/artist-review.json scripts/title-translations-v1.jsonl
-          for snapshot in public/exhibitions.json public/festivals.json; do
-            if [[ -f "$snapshot" ]]; then git add "$snapshot"; fi
-          done
+          git add public/{metadata,data,unmatched,kopis-posters,artist-review,exhibitions,festivals}.json scripts/title-translations-v1.jsonl
           if ! git diff --cached --quiet; then
-            git commit -m "update $DATE"
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "update $(TZ=Asia/Seoul date +'%Y-%m-%d')"
             git push
           fi
+
+      - name: Report incomplete core event refresh
+        if: ${{ !cancelled() && steps.event-update.outputs.core_refresh_failed == 'true' }}
+        run: |
+          echo "::error::A core event feed failed. The previous core snapshot is still published."
+          exit 1
