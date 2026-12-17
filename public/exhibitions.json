@@ -1956,8 +1956,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          129.13700898988827,
-          35.16669730783406
+          129.1370273,
+          35.16668716
         ]
       },
       "properties": {
@@ -2178,6 +2178,7 @@
       },
       "properties": {
         "name_ko": "국립김해박물관",
+        "address_ko": "경상남도 김해시 가야의길 190 (구산동)",
         "website": "https://gimhae.museum.go.kr/kr/",
         "culturePlaceId": "11765",
         "events": [
@@ -4322,6 +4323,7 @@
       },
       "properties": {
         "name_ko": "디크레센도",
+        "address_ko": "서울특별시 양천구 곰달래로14길 16-2 (신월동)",
         "culturePlaceId": "10996",
         "events": [
           {
@@ -4650,6 +4652,7 @@
       },
       "properties": {
         "name_ko": "송도문화마루",
+        "address_ko": "인천광역시 연수구 랜드마크로94번길 21 (송도동)",
         "website": "https://www.ysfac.or.kr/user/contents.php?sq=162",
         "culturePlaceId": "13597",
         "events": [
@@ -5643,6 +5646,7 @@
       },
       "properties": {
         "name_ko": "피아크",
+        "address_ko": "부산광역시 영도구 해양로195번길 180 피아크",
         "website": "https://blog.naver.com/busanpark2021",
         "culturePlaceId": "13534",
         "events": [
@@ -5747,6 +5751,36 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/c1607e86f06a49b68c2caaf4d11784e3.png",
             "entry": "무료",
             "title_en": "2026 AI X \"Thousand Hearts\" Series <BLOOM:ING Garden of Emotions>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.981144526694,
+          37.5837344936393
+        ]
+      },
+      "properties": {
+        "name_ko": "호리아트스페이스",
+        "address_ko": "서울특별시 종로구 삼청로7길 11",
+        "website": "http://www.horiartspace.com/",
+        "culturePlaceId": "13091",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "413376",
+            "title": "겨울 속 봄 Ⅱ",
+            "startDate": "2026-12-12",
+            "endDate": "2027-01-09",
+            "eventUrl": "http://www.horiartspace.com/",
+            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/show_2026121221213163047.jpg",
+            "entry": "무료",
+            "title_en": "Winter Within Spring II"
           }
         ]
       }
@@ -5966,6 +6000,65 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          126.959396386305,
+          37.5989391143112
+        ]
+      },
+      "properties": {
+        "name_ko": "두루아트스페이스",
+        "address_ko": "서울특별시 종로구 자하문로45길 5 (홍지동)",
+        "website": "http://www.duruartspace.co.kr/",
+        "culturePlaceId": "13456",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "413718",
+            "title": "Grass Kaleidoscope",
+            "startDate": "2026-12-15",
+            "endDate": "2026-12-29",
+            "eventUrl": "http://www.duruartspace.co.kr/",
+            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/show_2026121521181981862.jpg",
+            "entry": "무료"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.026266371545,
+          37.5218061311101
+        ]
+      },
+      "properties": {
+        "name_ko": "유엠 갤러리",
+        "address_ko": "서울특별시 강남구 도산대로25길 35, 3층",
+        "website": "http://www.umgallery.co.kr/",
+        "culturePlaceId": "12801",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "413342",
+            "title": "이성수 : 진동하다-LOGS in OSCILLATION",
+            "startDate": "2026-12-15",
+            "endDate": "2027-01-13",
+            "eventUrl": "http://www.umgallery.co.kr/",
+            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/show_2026121121281818478.jpg",
+            "entry": "무료",
+            "title_en": "Lee Seong-su: Vibrate - LOGS in Oscillation"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           126.93267494968443,
           37.55347218419314
         ]
@@ -5987,6 +6080,48 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/93f4dfbed7844c3584fa91d344733978.jpg",
             "entry": "-",
             "title_en": "\"The Senses of Reflecting on Scenery\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.7020916,
+          37.87361778
+        ]
+      },
+      "properties": {
+        "name_ko": "KT&G 상상마당 [춘천]",
+        "address_ko": "강원특별자치도 춘천시 스포츠타운길399번길 25 KT＆G 상상마당 춘천",
+        "website": "http://chuncheon.sangsangmadang.com/",
+        "culturePlaceId": "2748",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "413512",
+            "title": "이한나 개인전 《Layer: 두 개의 층위》",
+            "startDate": "2026-12-17",
+            "endDate": "2027-01-02",
+            "eventUrl": "https://archivist.kr/exi?m=gov&i=1797246752",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/570dd5a9110b477bb8923b729a79e48e.png",
+            "entry": "무료",
+            "title_en": "Hanna's Solo Exhibition \"Layer: Two Layers\""
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "413513",
+            "title": "라킷키 개인전 《점을 놓는 방법》",
+            "startDate": "2026-12-17",
+            "endDate": "2027-01-02",
+            "eventUrl": "https://archivist.kr/exi?m=gov&i=1797246881",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/b466a923d25e417dbf75e9d4a7b8ddbb.jpg",
+            "entry": "무료",
+            "title_en": "Lakitki Solo Exhibition \"How to Place Points\""
           }
         ]
       }
