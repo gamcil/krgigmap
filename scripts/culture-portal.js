@@ -49,6 +49,13 @@ function provinceKey(value) {
     return value?.replace(/^(충청|전라|경상)([남북])/, (_, name, direction) => name[0] + direction).slice(0, 2);
 }
 
+function roadAddressKey(address) {
+    const match = text(address).match(/^(\S+)\s+(.+?)\s+([\p{L}\p{N}·.]+(?:로|길))\s+(\d+(?:-\d+)?)(?=[\s(,]|$)/u);
+    if (!match) return '';
+    const [, province, locality, road, number] = match;
+    return JSON.stringify([provinceKey(province), nameKey(locality), nameKey(road), number]);
+}
+
 function festivalRegion(address, region, district) {
     const [province, locality] = address.split(/\s+/);
     if (province && locality && /[시군구]$/.test(locality) && (!region || provinceKey(province) === provinceKey(region))) {
@@ -222,8 +229,9 @@ function matchVenue(listing, detail, registry, genre) {
     if (namedCity && candidate.address && !candidate.address.startsWith(namedCity)) {
         return { candidate, reason: 'Venue and address identify different cities' };
     }
-    if (genre === 'festival' && isFestivalArea(candidate.name)) return { candidate, area: true };
-    if (!point) return { candidate, reason: 'Missing usable coordinates' };
+    if (genre === 'festival' && (isFestivalArea(candidate.name) || (!point && /(?:일원|일대)$/.test(candidate.name)))) {
+        return { candidate, area: true };
+    }
     if (listedPoint && detailPoint && distance(listedPoint, detailPoint) > matchingDistance) {
         return { candidate, reason: 'Listing and detail coordinates disagree' };
     }
@@ -231,11 +239,15 @@ function matchVenue(listing, detail, registry, genre) {
     const name = nameKey(candidate.name);
     const matches = registry.filter(venue => [venue.name, venue.name_ko, ...(venue.alias || [])]
         .some(alias => name && nameKey(alias) === name) && Number.isFinite(venue.lat) && Number.isFinite(venue.lng));
-    const nearby = matches.filter(venue => distance(point, venue) <= matchingDistance);
-    if (nearby.length === 1) {
-        const venue = nearby[0];
-        return { candidate, matched: { name: venue.name_ko || venue.name, coordinates: { lat: venue.lat, lng: venue.lng } } };
+    const address = point ? '' : roadAddressKey(candidate.address);
+    const confirmed = matches.filter(venue => point ? distance(point, venue) <= matchingDistance :
+        address && address === roadAddressKey(venue.address_ko));
+    if (confirmed.length === 1) {
+        const venue = confirmed[0];
+        return { candidate, matched: { name: venue.name_ko || venue.name, address: venue.address_ko, website: venue.website,
+            coordinates: { lat: venue.lat, lng: venue.lng } } };
     }
+    if (!point) return { candidate, reason: 'Missing usable coordinates' };
     if (matches.length) return { candidate, reason: 'Registry name match has conflicting or ambiguous coordinates' };
     if (!candidate.name || !candidate.address || !detailPoint || (!candidate.culturePlaceId && genre !== 'festival')) {
         return { candidate, reason: 'New venue needs a detail record with venue ID, address and coordinates' };
@@ -352,8 +364,8 @@ function buildCultureMap(preview) {
                 geometry: { type: 'Point', coordinates: [lng, lat] },
                 properties: {
                     name_ko: place.name,
-                    address_ko: venue.candidate.address,
-                    website: venue.candidate.website,
+                    address_ko: venue.candidate.address || place.address,
+                    website: venue.candidate.website || place.website,
                     culturePlaceId: venue.candidate.culturePlaceId,
                     events: []
                 }

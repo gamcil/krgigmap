@@ -2893,7 +2893,7 @@
     "lng": 126.99805469999998,
     "website": "https://www.hyatt.com/ko-KR/hotel/south-korea/grand-hyatt-seoul/selrs/dining",
     "googleMaps": "https://maps.google.com/?cid=11881259354384405760",
-    "ra_id": 105806,
+    "ra_id": [105806, 310027],
     "name_ko": "제이제이마호니스",
     "kakaoMaps": "https://place.map.kakao.com/21325397",
     "naverMaps": "https://map.naver.com/p/entry/place/19882507",
@@ -4288,6 +4288,7 @@
   {
     "name": "Papillon Zip",
     "name_ko": "빠삐용Zip",
+    "alias": ["빠삐용Zip 감옥당·영화당 (옛 장흥교도소)"],
     "address_ko": "전남 장흥군 장흥읍 장흥로 98",
     "address_jibun": "전남 장흥군 장흥읍 원도리 191",
     "lat": 34.686442163713,
@@ -14179,6 +14180,7 @@
   },
   {
     "name_ko": "(재) 영화의전당",
+    "alias": ["영화의 전당"],
     "address_ko": "부산광역시 해운대구 수영강변대로 120 (우동)",
     "lat": 35.1711778,
     "lng": 129.12719560000005,
@@ -18139,8 +18141,8 @@
   {
     "name_ko": "KT&G 상상마당 [춘천]",
     "address_ko": "강원도 춘천시 스포츠타운길399번길 25 (삼천동)",
-    "lat": 37.8813153,
-    "lng": 127.72997069999997,
+    "lat": 37.87361778,
+    "lng": 127.7020916,
     "kopis_imported": false,
     "kopis_id": "FC001409",
     "stages": [
@@ -39170,5 +39172,102 @@
     "lng": 126.922785,
     "instagram": "https://www.instagram.com/mwgseoul/",
     "ra_id": 145731
+  },
+  {
+    "name": "H Theater",
+    "name_ko": "에이치씨어터",
+    "alias": ["H씨어터"],
+    "address_ko": "서울특별시 종로구 이화장길 54 (이화동, 이화빌딩 지하 1층)",
+    "lat": 37.577632,
+    "lng": 127.004711,
+    "kopis_id": "FC001804",
+    "stages": [
+      {
+        "name_ko": "익스트림씨어터 2관",
+        "kopis_id": "FC001804-01"
+      }
+    ]
+  },
+  {
+    "name": "Mama Land",
+    "name_ko": "마마랜드",
+    "address_ko": "경기도 안양시 동안구 갈산로 64 (호계동)",
+    "lat": 37.377703,
+    "lng": 126.960471,
+    "kopis_id": "FC005263",
+    "stages": [
+      {
+        "name_ko": "마마랜드",
+        "kopis_id": "FC005263-01"
+      }
+    ]
+  },
+  {
+    "name": "Hori Art Space",
+    "name_ko": "호리아트스페이스",
+    "address_ko": "서울특별시 종로구 삼청로7길 11",
+    "lat": 37.5837344936393,
+    "lng": 126.981144526694,
+    "website": "https://www.horiartspace.com"
+  },
+  {
+    "name": "UM Gallery",
+    "name_ko": "유엠 갤러리",
+    "address_ko": "서울특별시 강남구 도산대로25길 35, 3층",
+    "lat": 37.5218061311101,
+    "lng": 127.026266371545,
+    "website": "https://umgallery.co.kr/"
+  },
+  {
+    "name": "Duru Art Space",
+    "name_ko": "두루아트스페이스",
+    "address_ko": "서울특별시 종로구 자하문로45길 5 (홍지동)",
+    "lat": 37.5989391143112,
+    "lng": 126.959396386305,
+    "website": "https://m.duruartspace.co.kr/"
+  },
+  {
+    "name": "Hwigyeong Happiness Library",
+    "name_ko": "휘경행복도서관",
+    "address_ko": "서울특별시 동대문구 장안벚꽃로 323",
+    "lat": 37.5871742,
+    "lng": 127.069939,
+    "website": "https://www.l4d.or.kr/hgh/index.do"
+  },
+  {
+    "name": "Busan Museum of Art",
+    "name_ko": "부산시립미술관",
+    "alias": ["부산시립미술관 1층 다목적홀"],
+    "address_ko": "부산광역시 해운대구 APEC로 58 (우동)",
+    "lat": 35.16668716,
+    "lng": 129.1370273,
+    "website": "https://art.busan.go.kr/"
+  },
+  {
+    "name": "SETEC",
+    "name_ko": "세텍",
+    "alias": ["SETEC 제3전시실"],
+    "address_ko": "서울특별시 강남구 남부순환로 3104",
+    "lat": 37.49569,
+    "lng": 127.07174,
+    "website": "https://www.setec.or.kr/"
+  },
+  {
+    "name": "Seoul Film Center",
+    "name_ko": "서울영화센터",
+    "alias": ["서울영화센터 4층 시네마라운지", "4층 시네마라운지"],
+    "address_ko": "서울특별시 중구 마른내로 38",
+    "lat": 37.5641616,
+    "lng": 126.9921085,
+    "website": "https://www.seoulfilmcenter.com/"
+  },
+  {
+    "name": "Geumcheon Art Factory",
+    "name_ko": "금천예술공장",
+    "alias": ["금천예술공장 B1 워크숍룸", "B1 워크숍룸"],
+    "address_ko": "서울특별시 금천구 범안로15길 57",
+    "lat": 37.4688299,
+    "lng": 126.8919585,
+    "website": "https://www.sfac.or.kr/artspace/artspace/geumcheon_map.do"
   }
 ]

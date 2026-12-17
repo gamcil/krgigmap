@@ -12,6 +12,20 @@ const listing = {
     place: '박물관', gpsX: '127.01', gpsY: '37.51'
 };
 
+test('a festival with no coordinates needs a venue name and exact street address to get a pin', () => {
+    const venue = { name_ko: '서울영화센터', alias: ['4층 시네마라운지'], lat: 37.5641616, lng: 126.9921085,
+        address_ko: '서울특별시 중구 마른내로 38' };
+    const base = { title: '상영회', startDate: '20261215', endDate: '20261216' };
+    const events = [
+        { ...base, seq: '1', place: '4층 시네마라운지', placeAddr: '서울시 중구 마른내로 38 (초동)' },
+        { ...base, seq: '2', place: '4층 시네마라운지', placeAddr: '서울시 중구 마른내로 38-1' },
+        { ...base, seq: '3', place: '서울영화센터 일원', placeAddr: venue.address_ko, title: '축제' }
+    ];
+    const map = buildCultureMap(buildCulturePreview({ start, end, genre: 'festival', items: events, details: events }, [venue]));
+    assert.deepEqual(map.features.map(feature => feature.properties.events[0].cultureId), ['1']);
+    assert.deepEqual(map.areaEvents.map(event => [event.cultureId, event.locationUnpinned]), [['2', true], ['3', undefined]]);
+});
+
 test('exhibitions keep their full run and rental notices stay out of the preview', () => {
     const listed = (seq, values) => ({...listing, seq, ...values});
     const snapshot = { start, end, items: [
@@ -72,7 +86,7 @@ test('festival query publishes known sites, multi-site events and unpinned locat
     const map = buildCultureMap(buildCulturePreview(snapshot, []));
     assert.deepEqual(map.features.map(pin => pin.properties.events.map(event => event.cultureId)), [['1']]);
     assert.equal(map.features[0].properties.events[0].schedule, '18:00–22:00');
-    assert.deepEqual(map.areaEvents.map(event => [event.cultureId, event.locationUnpinned]), [['2', undefined], ['3', true]]);
+    assert.deepEqual(map.areaEvents.map(event => [event.cultureId, event.locationUnpinned]), [['2', undefined], ['3', undefined]]);
     assert.ok(map.areaEvents.every(event => event.genre === 'festival' && event.endDate === '2026-12-30'));
 });
 
