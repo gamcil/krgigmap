@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { buildCultureMap, buildCulturePreview, fetchCultureSnapshot } = require('./culture-portal');
+const { buildCultureMap, buildCulturePreview, buildCultureVenueReview, fetchCultureSnapshot } = require('./culture-portal');
 
 const start = '2026-12-15';
 const end = '2027-01-14';
@@ -11,6 +11,31 @@ const listing = {
     title: '전시 &lt;색 &amp; 빛&gt;', startDate: '20260601', endDate: '20261231',
     place: '박물관', gpsX: '127.01', gpsY: '37.51'
 };
+
+test('venue review shows both API records for rejected listings only', () => {
+    const snapshot = {
+        start, end, genre: 'festival',
+        items: [
+            { ...listing, seq: '1', place: '목록 공연장' },
+            { ...listing, seq: '2', place: '박물관' },
+            { ...listing, seq: '3', place: '원도심 일원, 의림지 일원' }
+        ],
+        details: [
+            { ...listing, seq: '1', place: '상세 공연장', placeAddr: '서울특별시 중구 마른내로 38',
+                placeSeq: '123', gpsX: '127.02', gpsY: '37.52', contents1: 'omitted' }
+        ]
+    };
+    const preview = buildCulturePreview(snapshot, [{ name_ko: '박물관', lat: 37.51, lng: 127.01 }]);
+    assert.deepEqual(buildCultureVenueReview(snapshot, preview), {
+        start, end, genre: 'festival', listings: [{
+            cultureId: '1', title: '전시 <색 & 빛>', startDate: '2026-06-01', endDate: '2026-12-31',
+            reason: 'Listing and detail coordinates disagree',
+            listing: { name: '목록 공연장', address: null, culturePlaceId: null, latitude: '37.51', longitude: '127.01' },
+            detail: { name: '상세 공연장', address: '서울특별시 중구 마른내로 38', culturePlaceId: '123',
+                latitude: '37.52', longitude: '127.02' }
+        }]
+    });
+});
 
 test('a festival with no coordinates needs a venue name and exact street address to get a pin', () => {
     const venue = { name_ko: '서울영화센터', alias: ['4층 시네마라운지'], lat: 37.5641616, lng: 126.9921085,

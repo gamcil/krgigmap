@@ -2,7 +2,7 @@ const { loadShowdeeEvents } = require('./showdee.js');
 const { fetchRAEvents } = require('./ra.js');
 const { fetchKopisEvents, kopisPosterPath } = require('./kopis.js');
 const { fetchUndrEvents } = require('./undr.js');
-const { fetchCultureSnapshot, buildCulturePreview, buildCultureMap } = require('./culture-portal.js');
+const { fetchCultureSnapshot, buildCulturePreview, buildCultureVenueReview, buildCultureMap } = require('./culture-portal.js');
 const { matchEventsToVenues } = require('./venuematcher.js');
 const { matchEventsToArtists } = require('./artistmatcher.js');
 const fs = require('node:fs');
@@ -106,6 +106,7 @@ async function buildEventData(events, updateDate) {
 async function refreshCultureEvents(start, end) {
     const key = process.env.CULTURE_PORTAL_SERVICE_KEY?.trim();
     if (!key) return;
+    const reviewDirectory = process.env.CULTURE_PORTAL_REVIEW_DIR;
     // Look back for events that started before today and are still running.
     const listingStart = addDays(start, -365);
     for (const genre of ['exhibition', 'festival']) {
@@ -116,6 +117,15 @@ async function refreshCultureEvents(start, end) {
                 maxDetailAgeMs: 14 * 86400000
             });
             const preview = buildCulturePreview(feed);
+            if (reviewDirectory) {
+                try {
+                    const review = buildCultureVenueReview(feed, preview);
+                    fs.mkdirSync(reviewDirectory, { recursive: true });
+                    fs.writeFileSync(path.join(reviewDirectory, genre + 's.json'), JSON.stringify(review, null, 2) + '\n');
+                } catch (error) {
+                    console.warn(`Could not write Culture Portal ${genre} venue review. ${error.message}`);
+                }
+            }
             const snapshot = buildCultureMap(preview);
             const pinned = snapshot.features.reduce((total, pin) => total + pin.properties.events.length, 0);
             writeSnapshots({ [genre + 's']: snapshot });

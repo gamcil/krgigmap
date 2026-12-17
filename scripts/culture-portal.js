@@ -343,6 +343,32 @@ function buildCulturePreview(snapshot, registry = venues) {
     return { start, end, counts, [genre + 's']: events, excluded };
 }
 
+function buildCultureVenueReview(snapshot, preview) {
+    const { start, end, genre = 'exhibition', items, details } = snapshot;
+    const listingsById = new Map(items.map(row => [row.seq, row]));
+    const detailsById = new Map(details.map(row => [row.seq, row]));
+
+    function venueFields(row) {
+        if (!row) return null;
+        return {
+            name: text(row.place) || null,
+            address: text(row.placeAddr) || null,
+            culturePlaceId: text(row.placeSeq) || null,
+            // Keep the supplied values, including coordinates rejected by the matcher.
+            latitude: text(row.gpsY) || null,
+            longitude: text(row.gpsX) || null
+        };
+    }
+
+    const listings = preview[genre + 's'].filter(event => event.venue.reason)
+        .map(({ cultureId, title, startDate, endDate, venue }) => ({
+            cultureId, title, startDate, endDate, reason: venue.reason,
+            listing: venueFields(listingsById.get(cultureId)),
+            detail: venueFields(detailsById.get(cultureId))
+        }));
+    return { start, end, genre, listings };
+}
+
 function buildCultureMap(preview) {
     const features = new Map();
     const areaEvents = [];
@@ -399,4 +425,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { fetchCultureSnapshot, buildCulturePreview, buildCultureMap };
+module.exports = { fetchCultureSnapshot, buildCulturePreview, buildCultureVenueReview, buildCultureMap };

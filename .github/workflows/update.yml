@@ -66,6 +66,7 @@ jobs:
         env:
           KOPIS_SERVICE_KEY: ${{ secrets.KOPIS_SERVICE_KEY }}
           CULTURE_PORTAL_SERVICE_KEY: ${{ secrets.CULTURE_PORTAL_SERVICE_KEY }}
+          CULTURE_PORTAL_REVIEW_DIR: ${{ runner.temp }}/culture-portal-venue-review
         run: |
           status=0
           node scripts/update.js || status=$?
@@ -74,6 +75,15 @@ jobs:
           else
             exit "$status"
           fi
+
+      - name: Upload Culture Portal venue review
+        if: ${{ !cancelled() && !inputs.benchmark }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: culture-portal-venue-review-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/culture-portal-venue-review/*.json
+          if-no-files-found: ignore
 
       - name: Save KOPIS detail cache
         if: ${{ !cancelled() && steps.kopis-cache.outputs.cache-primary-key != '' && hashFiles('scripts/.cache/kopis-details.json') != '' }}
