@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026-12-16",
+  "updateDate": "2026-12-17",
   "features": [
     {
       "type": "Feature",
@@ -3108,6 +3108,18 @@
             "imgSrc": "http://www.culture.go.kr/upload/rdf/26/11/rdf_2026110521172675289.jpg",
             "entry": "무료",
             "title_en": "2026 Gwanak Art Fair <Heartfelt in Art for 3050>"
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "413922",
+            "title": "2026 관악 예술창작 지원사업 <젊은 예술가의 창작노트> 성과공유회",
+            "startDate": "2026-12-08",
+            "endDate": "2026-12-20",
+            "eventUrl": "https://gfac.or.kr/site/main/performance/EXHIBITION/view/357",
+            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026121621262066798.jpg",
+            "entry": "무료",
+            "title_en": "2026 Gwanak Art Creation Support Program <Creative Notes of Young Artists> Outcome Sharing Event"
           }
         ]
       }
@@ -3768,6 +3780,18 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/bb59c5f2929445fe8c1af8b4deedfabc.jpg",
             "entry": "무료",
             "title_en": "Compassion Structure"
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "413917",
+            "title": "2026 인천아트플랫폼 지역연계 프로젝트 <IAP 아트랩> 그리다 스튜디오 《그리다 크리스마스 전시회》",
+            "startDate": "2026-12-15",
+            "endDate": "2026-12-27",
+            "eventUrl": "https://inartplatform.kr/program/view?no=1389",
+            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026121621261630418.jpg",
+            "entry": "무료",
+            "title_en": "2026 Incheon Art Platform Regional Collaboration Project <IAP Art Lab> Greida Studio \"Greida Christmas Exhibition\""
           }
         ]
       }
@@ -4500,6 +4524,36 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          127.001146403518,
+          37.4194742429693
+        ]
+      },
+      "properties": {
+        "name_ko": "호반아트리움",
+        "address_ko": "경기도 과천시 사기막길 71-7 호반아트리움",
+        "website": "https://hobanartrium.co.kr/",
+        "culturePlaceId": "13342",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "413976",
+            "title": "H아트랩 4기 결과보고전 《받침 하나가 놓이면》",
+            "startDate": "2026-12-02",
+            "endDate": "2027-01-31",
+            "eventUrl": "https://hobanartrium.co.kr/",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/61fc3b79e8534d449476b4240108596a.png",
+            "entry": "무료",
+            "title_en": "H Art Lab Batch 4 Results Report: \"When One Final Syllable Fits In\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           129.136663925202,
           35.1628332443588
         ]
@@ -5063,36 +5117,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          126.991642957434,
-          37.5623817630809
-        ]
-      },
-      "properties": {
-        "name_ko": "와이아트갤러리",
-        "address_ko": "서울특별시 중구 퇴계로27길 28 한영빌딩 지하1층 3호 와이아트갤러리",
-        "website": "https://blog.naver.com/gu5658",
-        "culturePlaceId": "13422",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "412348",
-            "title": "와이아트갤러리 기획전 <Latent> 그룹전",
-            "startDate": "2026-12-09",
-            "endDate": "2026-12-16",
-            "eventUrl": "https://blog.naver.com/gu5658/224507331632",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/4e8192b7407049e78484f474fcc7908a.jpg",
-            "entry": "무료",
-            "title_en": "Wiat Gallery Exhibition <Latent> Group Show"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           129.086382076306,
           35.2335553081098
         ]
@@ -5323,36 +5347,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/34cca419131a4764becbf39e58082e94.gif",
             "entry": "무료",
             "title_en": "The Mechanics of Adaptation"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.83536983251538,
-          37.64912928495299
-        ]
-      },
-      "properties": {
-        "name_ko": "고양어울림누리 어울림미술관",
-        "address_ko": "경기도 고양시 덕양구 어울림로 33 고양어울림누리 어울림미술관",
-        "website": "http://www.artgy.or.kr/",
-        "culturePlaceId": "2504",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "413723",
-            "title": "작은 허락, 긴 호흡",
-            "startDate": "2026-12-10",
-            "endDate": "2026-12-16",
-            "eventUrl": "https://www.artgy.or.kr/EH/EH0201V.aspx?showid=0000008572",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026121521182688980.jpg",
-            "entry": "무료",
-            "title_en": "Small Permission, Long Breath"
           }
         ]
       }
@@ -5912,6 +5906,36 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          127.03599370000006,
+          37.559276
+        ]
+      },
+      "properties": {
+        "name_ko": "소월아트홀 (성동문화회관)",
+        "address_ko": "서울특별시 성동구 왕십리로 281 소월아트홀",
+        "website": "https://www.sdfac.or.kr/",
+        "culturePlaceId": "986",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "413914",
+            "title": "2026 성동구 근현대 사진이야기",
+            "startDate": "2026-12-15",
+            "endDate": "2026-12-23",
+            "eventUrl": "https://www.sdfac.or.kr/kor/sdfac/performance/plan_view.do?p_idx=1722&page=1&p_kind=exhibit&s_idx=&pfmIng=1&s_keyword=&_csrf=a8d5775c-deed-4c09-8c9c-4414637e5d9a",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/b517a0731a53412eb52b420f9c81dc85.jpg",
+            "entry": "무료",
+            "title_en": "2026 Seongdong-gu Modern & Contemporary Photography Stories"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           128.618874119575,
           35.882287769978
         ]
@@ -6112,6 +6136,36 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/cf44ba4fd05d4faebd380cbfee3ae20c.jpg",
             "entry": "무료",
             "title_en": "Complete Aura: Looking Your Aura Season 3"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.001288096524,
+          37.5332386145003
+        ]
+      },
+      "properties": {
+        "name_ko": "OMG SEOUL",
+        "address_ko": "서울특별시 용산구 대사관로12길 8 지하층 101호",
+        "website": "https://omg-kr.com/",
+        "culturePlaceId": "13335",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "413944",
+            "title": "박준우, 카피탄 콜라치코프 2인전  《morph(morph(》",
+            "startDate": "2026-12-19",
+            "endDate": "2027-01-09",
+            "eventUrl": "https://omg-kr.com/morphmorph",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/640da6a96095416181260adb25e7df65.gif",
+            "entry": "무료",
+            "title_en": "Park Jun-woo, Kaptan Kolachkov Duet Exhibition  《morph(morph("
           }
         ]
       }

@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026-12-16",
+  "updateDate": "2026-12-17",
   "features": [],
   "areaEvents": [
     {
@@ -178,24 +178,6 @@
     {
       "source": "culture-portal",
       "genre": "festival",
-      "cultureId": "413757",
-      "title": "‘국중박’ 현상의 진단과 미래",
-      "startDate": "2026-12-16",
-      "endDate": "2026-12-16",
-      "eventUrl": "https://www.museum.go.kr/MUSEUM/contents/M0701010000.do?schM=view&catCustomType=united&catId=128&arcId=24167&arcDataType=&cp=1&unitedUse=&sv=",
-      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/fc399fbcd53145a59b4274df6b043477.jpg",
-      "regionLabel": "서울 용산구",
-      "areaCenter": [
-        126.9931075,
-        37.534700199999996
-      ],
-      "location": "국립중앙박물관",
-      "locationUnpinned": true,
-      "title_en": "Diagnosis of the 'Gukjungbak' Phenomenon and Future"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
       "cultureId": "413475",
       "title": "부산공립미술관 세계화 전략수립을 위한 정책토론회",
       "startDate": "2026-12-18",
@@ -210,6 +192,24 @@
       "location": "부산시립미술관 1층 다목적홀",
       "locationUnpinned": true,
       "title_en": "Policy Discussion Meeting for Establishing Global Strategy at Busan Public Art Museum"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "413844",
+      "title": "제1회 서울 액터스 나이트",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-20",
+      "eventUrl": "https://artgram.kr/san_2026/",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/5a2a4d25935644f7bbb9c82c568a88cb.jpg",
+      "regionLabel": "서울 중구",
+      "areaCenter": [
+        126.99125599999999,
+        37.563693
+      ],
+      "location": "서울영화센터 7층, 충무로영상센터 오!재미동, 충무아트센터 충무씨네마",
+      "locationUnpinned": true,
+      "title_en": "The 1st Seoul Actors Night"
     },
     {
       "source": "culture-portal",
@@ -316,23 +316,6 @@
     {
       "source": "culture-portal",
       "genre": "festival",
-      "cultureId": "412174",
-      "title": "제20회 성남동 눈꽃축제",
-      "startDate": "2026-12-24",
-      "endDate": "2026-12-27",
-      "eventUrl": "https://ulsansnow.com/",
-      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/7706ced920754b9ca0df8df5682c19ed.jpg",
-      "regionLabel": "울산 중구",
-      "areaCenter": [
-        129.321958,
-        35.5634452
-      ],
-      "location": "울산 중구 성남동 젊음의거리 일원",
-      "title_en": "The 20th Seongnam-dong Snow Flower Festival"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
       "cultureId": "410582",
       "title": "2026 낙산 크리스마스 마켓&축제 <모두의 크리스마스>",
       "startDate": "2026-12-24",
@@ -347,6 +330,23 @@
       "location": "양양 낙산해변 알바트로스 광장 일원",
       "locationUnpinned": true,
       "title_en": "2026 Naksan Christmas Market & Festival <Everyone's Christmas>"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "412174",
+      "title": "제20회 성남동 눈꽃축제",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-27",
+      "eventUrl": "https://ulsansnow.com/",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/7706ced920754b9ca0df8df5682c19ed.jpg",
+      "regionLabel": "울산 중구",
+      "areaCenter": [
+        129.321958,
+        35.5634452
+      ],
+      "location": "울산 중구 성남동 젊음의거리 일원",
+      "title_en": "The 20th Seongnam-dong Snow Flower Festival"
     },
     {
       "source": "culture-portal",
