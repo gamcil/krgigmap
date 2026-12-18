@@ -255,6 +255,43 @@ function matchVenue(listing, detail, registry, genre) {
     return { candidate, proposed: true };
 }
 
+function reconcileProposedFacilities(events) {
+    const groups = new Map();
+    for (const { venue } of events) {
+        const id = venue.candidate.culturePlaceId;
+        if (!venue.proposed || !id) continue;
+        if (!groups.has(id)) groups.set(id, []);
+        groups.get(id).push(venue);
+    }
+    const addressKey = address => address.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ');
+    for (const group of groups.values()) {
+        if (group.length < 2) continue;
+        const candidates = group.map(venue => venue.candidate);
+        const first = candidates[0];
+        const address = addressKey(first.address);
+        const consistent = candidates.every((candidate, index) => addressKey(candidate.address) === address &&
+            candidates.slice(0, index).every(other => distance(candidate.coordinates, other.coordinates) <= matchingDistance));
+        if (!consistent) {
+            for (const venue of group) {
+                delete venue.proposed;
+                venue.reason = 'Culture Portal venue ID has conflicting addresses or coordinates';
+            }
+            continue;
+        }
+
+        if (candidates.every(candidate => nameKey(candidate.name) === nameKey(first.name))) continue;
+        const names = candidates.map(candidate => candidate.name.split(/\s+/));
+        // Use the shared name for the pin and retain each listed room on its event.
+        const shared = names[0].slice();
+        for (const words of names.slice(1)) {
+            const difference = shared.findIndex((word, index) => nameKey(word) !== nameKey(words[index]));
+            if (difference >= 0) shared.length = difference;
+        }
+        const facility = { ...first, name: shared.join(' ') || first.address };
+        for (const venue of group) venue.facility = facility;
+    }
+}
+
 function buildCulturePreview(snapshot, registry = venues) {
     const {start, end, items, details, genre = 'exhibition'} = snapshot;
     if (!validDate(start) || !validDate(end) || start > end || !Array.isArray(items) || !Array.isArray(details)) {
@@ -317,23 +354,7 @@ function buildCulturePreview(snapshot, registry = venues) {
             venue
         });
     }
-    const candidates = new Map();
-    for (const {venue} of events) {
-        if (!venue.proposed || !venue.candidate.culturePlaceId) continue;
-        const id = venue.candidate.culturePlaceId;
-        if (!candidates.has(id)) candidates.set(id, []);
-        candidates.get(id).push(venue);
-    }
-    for (const group of candidates.values()) {
-        const first = group[0].candidate;
-        if (group.every(({candidate}) => nameKey(candidate.name) === nameKey(first.name) &&
-            nameKey(candidate.address) === nameKey(first.address) &&
-            distance(candidate.coordinates, first.coordinates) <= matchingDistance)) continue;
-        for (const venue of group) {
-            delete venue.proposed;
-            venue.reason = 'Culture Portal venue ID has conflicting names, addresses or coordinates';
-        }
-    }
+    reconcileProposedFacilities(events);
     const counts = {
         listed: items.length, withDetails: details.length, [genre + 's']: events.length, excluded: excluded.length,
         matched: events.filter(event => event.venue.matched).length,
@@ -381,7 +402,7 @@ function buildCultureMap(preview) {
             }
             continue;
         }
-        const place = venue.matched || venue.candidate;
+        const place = venue.matched || venue.facility || venue.candidate;
         const { lng, lat } = place.coordinates;
         const key = !venue.matched && venue.candidate.culturePlaceId || JSON.stringify([place.name, lng, lat]);
         if (!features.has(key)) {
@@ -397,6 +418,7 @@ function buildCultureMap(preview) {
                 }
             });
         }
+        if (venue.facility && nameKey(venue.candidate.name) !== nameKey(place.name)) event.stage = venue.candidate.name;
         features.get(key).properties.events.push(event);
     }
     return { updateDate: preview.start, features: [...features.values()], ...(preview.festivals && { areaEvents }) };

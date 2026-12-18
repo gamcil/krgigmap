@@ -83,12 +83,31 @@ test('exhibitions keep their full run and rental notices stay out of the preview
     assert.equal(map.features[0].properties.events[0].startDate, '2026-06-01');
 });
 
-test('conflicting coordinates for one Culture Portal venue ID require review', () => {
-    const first = {...listing, seq: '1', placeSeq: '99', placeAddr: '서울 전시장 주소'};
-    const second = {...first, seq: '2', gpsY: '37.61'};
-    const preview = buildCulturePreview({start, end, items: [first, second], details: [first, second]}, []);
-    assert.equal(preview.counts.review, 2);
-    assert.equal(preview.counts.proposed, 0);
+test('rooms with the same Culture Portal venue ID, address and coordinates share a pin', () => {
+    const museum = { ...listing, seq: '1', place: '국립중앙박물관', placeSeq: '984',
+        placeAddr: '서울특별시 용산구 서빙고로 137 국립중앙박물관' };
+    const room = { ...museum, seq: '2', place: '국립중앙박물관 대강당' };
+    const secondRoom = { ...museum, seq: '3', place: '국립중앙박물관 상설전시관' };
+    const rows = [room, museum, secondRoom];
+    const preview = buildCulturePreview({ start, end, items: rows, details: rows }, []);
+    const map = buildCultureMap(preview);
+    assert.equal(preview.counts.review, 0);
+    assert.equal(map.features.length, 1);
+    assert.equal(map.features[0].properties.name_ko, museum.place);
+    assert.deepEqual(map.features[0].properties.events.map(({ cultureId, stage }) => [cultureId, stage]),
+        [['2', room.place], ['1', undefined], ['3', secondRoom.place]]);
+});
+
+test('conflicting addresses or coordinates for one Culture Portal venue ID require review', () => {
+    const first = { ...listing, seq: '1', placeSeq: '99', placeAddr: '서울 용산구 서빙고로 137' };
+    const conflicts = [{ gpsY: '37.61' }, { placeAddr: '서울 용산구 서빙고로 137-1' }];
+    for (const conflict of conflicts) {
+        const rows = [first, { ...first, seq: '2', ...conflict }];
+        const preview = buildCulturePreview({ start, end, items: rows, details: rows }, []);
+        assert.equal(preview.counts.review, 2);
+        assert.equal(preview.counts.proposed, 0);
+        assert.equal(buildCultureMap(preview).features.length, 0);
+    }
 });
 
 test('festival query publishes known sites, multi-site events and unpinned locations', async t => {
