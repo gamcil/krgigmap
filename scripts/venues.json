@@ -39269,5 +39269,119 @@
     "lat": 37.4688299,
     "lng": 126.8919585,
     "website": "https://www.sfac.or.kr/artspace/artspace/geumcheon_map.do"
+  },
+  {
+    "name_ko": "샤봉디씨어터",
+    "address_ko": "서울특별시 종로구 창경궁로34길 24-6 (명륜2가) 지하 1층",
+    "lat": 37.583982,
+    "lng": 127.000835,
+    "kopis_imported": true,
+    "kopis_id": "FC004738",
+    "stages": [
+      {
+        "name_ko": "샤봉디씨어터",
+        "kopis_id": "FC004738-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "드림팩토리",
+    "address_ko": "전북특별자치도 전주시 덕진구 오공로 47 (중동)",
+    "lat": 35.83628,
+    "lng": 127.060908,
+    "kopis_imported": true,
+    "kopis_id": "FC002646",
+    "stages": [
+      {
+        "name_ko": "소극장",
+        "kopis_id": "FC002646-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "고개 소극장",
+    "address_ko": "서울특별시 노원구 덕릉로 680 (중계동, 보고프라자)",
+    "lat": 37.6583677,
+    "lng": 127.0754138,
+    "kopis_imported": true,
+    "kopis_id": "FC004671",
+    "stages": [
+      {
+        "name_ko": "고개 소극장",
+        "kopis_id": "FC004671-01"
+      }
+    ]
+  },
+  {
+    "name": "Theater ZONE",
+    "name_ko": "소극장 존(ZONE)",
+    "address_ko": "강원특별자치도 춘천시 세실로 267 (후평동, 세현빌딩 3층)",
+    "lat": 37.880647,
+    "lng": 127.754571,
+    "kopis_imported": true,
+    "kopis_id": "FC001422",
+    "stages": [
+      {
+        "name_ko": "소극장 존(ZONE)",
+        "kopis_id": "FC001422-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "시은소교회",
+    "address_ko": "경기도 수원시 영통구 센트럴타운로100번길 33 (이의동)",
+    "lat": 37.29347,
+    "lng": 127.05122,
+    "kopis_imported": true,
+    "kopis_id": "FC004160",
+    "stages": [
+      {
+        "name_ko": "시은소교회",
+        "kopis_id": "FC004160-01"
+      }
+    ]
+  },
+  {
+    "name": "The Riverside Hotel",
+    "name_ko": "더 리버사이드 호텔",
+    "address_ko": "서울특별시 서초구 강남대로107길 6 (잠원동)",
+    "lat": 37.51847,
+    "lng": 127.01808,
+    "kopis_imported": true,
+    "kopis_id": "FC003206",
+    "stages": [
+      {
+        "name_ko": "노벨라홀",
+        "kopis_id": "FC003206-02"
+      }
+    ]
+  },
+  {
+    "name_ko": "아트홀 봄",
+    "address_ko": "서울특별시 동작구 여의대방로54길 18 (대방동, 서울여성플라자)",
+    "lat": 37.511975,
+    "lng": 126.927113,
+    "kopis_imported": true,
+    "kopis_id": "FC001473",
+    "stages": [
+      {
+        "name_ko": "아트홀 봄",
+        "kopis_id": "FC001473-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "현대백화점 문화홀 [압구정]",
+    "address_ko": "서울특별시 강남구 압구정로29길 21 (압구정동, 컬쳐파크 4층)",
+    "lat": 37.528703,
+    "lng": 127.027866,
+    "kopis_imported": true,
+    "kopis_id": "FC001591",
+    "stages": [
+      {
+        "name_ko": "토파즈홀 (컬처파크 4층)",
+        "kopis_id": "FC001591-01"
+      }
+    ]
   }
 ]
