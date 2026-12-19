@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026-12-18",
+  "updateDate": "2026-12-19",
   "features": [],
   "areaEvents": [
     {
@@ -152,7 +152,7 @@
       "regionLabel": "서울 종로구",
       "areaCenter": [
         127.00133069999993,
-        37.5820588
+        37.5820961
       ],
       "location": "청계천(청계광장-삼일교)",
       "title_en": "2026 Seoul Light Lantern Festival"
@@ -169,7 +169,7 @@
       "regionLabel": "서울 종로구",
       "areaCenter": [
         127.00133069999993,
-        37.5820588
+        37.5820961
       ],
       "location": "서울특별시 중구 청계천 청계광장 일대",
       "title_en": "12th 2026 Light on Cheonggyecheon"
@@ -204,42 +204,6 @@
       "regionLabel": "전남광주통합 함평군",
       "location": "함평엑스포공원 및 읍 시가지 일원",
       "title_en": "Winter Light Festival Hampyeong 2026"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "413475",
-      "title": "부산공립미술관 세계화 전략수립을 위한 정책토론회",
-      "startDate": "2026-12-18",
-      "endDate": "2026-12-18",
-      "eventUrl": "https://art.busan.go.kr/lecetuxre2/view.nm?programno=2277&pagingParms=62f695fc44dc9e7e7901fb6ed7f9f1e10af370af4ad410d3699d50fc7fedc0f2c43831640e5162a08142683e4300e78efdffc309f8568c34ed88bcf9bd3cd70dc43831640e5162a0d205fef3732b872e0820d662c36fca05df2684ad0c1c0821a5623ea8b76bb93d504839b8d4c5023a5ea22a83a47cd3852bc5f0c78182afe53020bdd135d19f21e4eccc024ca67779f465b694124105e0438f7303d649ad76200658667c60188dab263cbadc6c6674dcf307fc6ee83997eb38ec7940398f85141cc56bb2bfdbb19cf9add9d7b27d110f2e8c69e9dfc044cd97a280c61157c395a62d5c4ec835881d9d7ddd5bfdcd5a76f4fb6ab0c7c4e402afb404f880971e68a399f7bf2ef070abc4cba7c1d1c2ed7f3d053dbd916c096959a21348370fb1fc6818793b8a4f22a74509a56d47d81dc83bfc61f0cf1c3c814b9d5b603fbcdda9e3a191e6822fc261ada71dfd38ef91c0bc13c89e3ddb7bb32018253d27287c87e84963a38e40fdeb3a7d4ba805a005b00db3ef34bc7bf07bb3d54ce0385a0ea420bdf0a4fbcf22ae63cf165f14b5a4c05ce633ee7aaf6adc1c9035c37cdf487c4a2653de24b1edf0091c4f77cc0d0d293275f4f62531e366185755779801380f3b206f34457d0bed59e76208b417e8912a1d6ff6b9165e926ff753b1f680c54a0bc00f08249d2a72aaee358d0d7dfb384720be59353131a71e90fc71402d7487aff334216f68f864b868a80280b79139925e2519e9538753b3bd2406c249529f3486db4e043aa55087a24b4ec83b3a749a61cd0314f3d8bef1a1801827d059d18d6451ff536331e82d5070d362bcad36e2e8f2b43f4d247b6729b5ab4132371b7a75a75043bcaaf8d22677d08312cae8dbcb03f7a27e14",
-      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/fad877b5f82042c7b11744d816a3c2bf.png",
-      "regionLabel": "부산 해운대구",
-      "areaCenter": [
-        129.1370273,
-        35.1687032
-      ],
-      "location": "부산시립미술관 1층 다목적홀",
-      "locationUnpinned": true,
-      "title_en": "Policy Discussion Meeting for Establishing Global Strategy at Busan Public Art Museum"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "413226",
-      "title": "[무료행사/사전신청] 마스터피스토크-금천예술공장: 원로예술가 × 입주작가 멘토링 프로그램 '램프'",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-19",
-      "eventUrl": "https://form.everestwebdeals.co/?form=987ba050632a8664e6b48db07455f5a8",
-      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/1b9ea78ce2574612be242ec2eaa4efb4.jpg",
-      "regionLabel": "서울 금천구",
-      "areaCenter": [
-        126.89566919999993,
-        37.4687771
-      ],
-      "location": "B1 워크숍룸",
-      "locationUnpinned": true,
-      "title_en": "[Free Event/Pre-registration] Masterpiece Talk - Geumcheon Art Factory: Senior Artists × Resident Artists Mentoring Program \"Lamp\""
     },
     {
       "source": "culture-portal",
@@ -279,6 +243,24 @@
     {
       "source": "culture-portal",
       "genre": "festival",
+      "cultureId": "413226",
+      "title": "[무료행사/사전신청] 마스터피스토크-금천예술공장: 원로예술가 × 입주작가 멘토링 프로그램 '램프'",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
+      "eventUrl": "https://form.everestwebdeals.co/?form=987ba050632a8664e6b48db07455f5a8",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/1b9ea78ce2574612be242ec2eaa4efb4.jpg",
+      "regionLabel": "서울 금천구",
+      "areaCenter": [
+        126.89566919999993,
+        37.4687771
+      ],
+      "location": "B1 워크숍룸",
+      "locationUnpinned": true,
+      "title_en": "[Free Event/Pre-registration] Masterpiece Talk - Geumcheon Art Factory: Senior Artists × Resident Artists Mentoring Program \"Lamp\""
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
       "cultureId": "410370",
       "title": "2026 소공인 페스타",
       "startDate": "2026-12-22",
@@ -287,7 +269,7 @@
       "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/529348c5df604cfaaa6ede08374d0265.jpg",
       "regionLabel": "서울 강남구",
       "areaCenter": [
-        127.03934633198,
+        127.03878029999998,
         37.5148701
       ],
       "location": "SETEC 제3전시실",
@@ -310,6 +292,23 @@
       ],
       "location": "제천예술의전당 광장 등 원도심 일원, 의림지 일원",
       "title_en": "2026 Jecheon Winter Kingdom Festival Season 2"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "412174",
+      "title": "제20회 성남동 눈꽃축제",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-27",
+      "eventUrl": "https://ulsansnow.com/",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/7706ced920754b9ca0df8df5682c19ed.jpg",
+      "regionLabel": "울산 중구",
+      "areaCenter": [
+        129.321958,
+        35.5634452
+      ],
+      "location": "울산 중구 성남동 젊음의거리 일원",
+      "title_en": "The 20th Seongnam-dong Snow Flower Festival"
     },
     {
       "source": "culture-portal",
@@ -344,23 +343,6 @@
       ],
       "location": "백운계곡 일원",
       "title_en": "The 22nd White Excitement Begins Pocheon Baekun Valley Dragon King Festival"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "412174",
-      "title": "제20회 성남동 눈꽃축제",
-      "startDate": "2026-12-24",
-      "endDate": "2026-12-27",
-      "eventUrl": "https://ulsansnow.com/",
-      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/7706ced920754b9ca0df8df5682c19ed.jpg",
-      "regionLabel": "울산 중구",
-      "areaCenter": [
-        129.321958,
-        35.5634452
-      ],
-      "location": "울산 중구 성남동 젊음의거리 일원",
-      "title_en": "The 20th Seongnam-dong Snow Flower Festival"
     },
     {
       "source": "culture-portal",
