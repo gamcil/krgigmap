@@ -1,25 +1,7 @@
 {
-  "updateDate": "2026-12-19",
+  "updateDate": "2026-12-20",
   "features": [],
   "areaEvents": [
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "394086",
-      "title": "발코니 뮤직쇼 앤 스트릿 페스타",
-      "startDate": "2026-07-25",
-      "endDate": "2026-12-19",
-      "eventUrl": "https://www.visitbusan.net/schedule/view.do?boardId=BBS_0000009&menuCd=DOM_000000204012000000&dataSid=6111",
-      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202608/78e11303d3e045dcb32373284b6b4ed6.png",
-      "entry": "무료",
-      "regionLabel": "부산 중구",
-      "areaCenter": [
-        129.030902,
-        35.1035075
-      ],
-      "location": "부산 중구 광복로 차 없는 거리",
-      "title_en": "Balcony Music Show & Street Festa"
-    },
     {
       "source": "culture-portal",
       "genre": "festival",
@@ -152,7 +134,7 @@
       "regionLabel": "서울 종로구",
       "areaCenter": [
         127.00133069999993,
-        37.5820961
+        37.5820588
       ],
       "location": "청계천(청계광장-삼일교)",
       "title_en": "2026 Seoul Light Lantern Festival"
@@ -169,7 +151,7 @@
       "regionLabel": "서울 종로구",
       "areaCenter": [
         127.00133069999993,
-        37.5820961
+        37.5820588
       ],
       "location": "서울특별시 중구 청계천 청계광장 일대",
       "title_en": "12th 2026 Light on Cheonggyecheon"
@@ -208,59 +190,6 @@
     {
       "source": "culture-portal",
       "genre": "festival",
-      "cultureId": "413351",
-      "title": "[남산골한옥마을] 2026 남산골 세시절기 <동지>",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-19",
-      "eventUrl": "https://hanokmaeul.co.kr/",
-      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/5d73e2969b94497594af5a61c3f70cce.jpg",
-      "regionLabel": "서울 중구",
-      "areaCenter": [
-        126.99125599999999,
-        37.563693
-      ],
-      "location": "남산골한옥마을 일원",
-      "title_en": "[Namsan-gol Hanok Village] 2026 Namsan-gol Seasonal Customs <Dongji>"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "413171",
-      "title": "[전남 장흥] 빠삐용Zip 크리스마스 행사 - 서로살장 장터 · 리스 워크숍 · 마당극 · 하림×패치워크로드 콘서트",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-19",
-      "eventUrl": "https://onoffmix.com/event/354975",
-      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/88e2887e16ba4e2384841361134d7608.jpg",
-      "regionLabel": "전남광주통합 장흥군",
-      "areaCenter": [
-        126.912238820603,
-        34.686442163713
-      ],
-      "location": "빠삐용Zip 감옥당·영화당 (옛 장흥교도소)",
-      "locationUnpinned": true,
-      "title_en": "[Jangheung, Jeonnam] Pappy Yong Zip Christmas Event - Seoro-saljang Market · Reuse Workshop · Ma-danggeuk · Harim × Patchwork Road Concert"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
-      "cultureId": "413226",
-      "title": "[무료행사/사전신청] 마스터피스토크-금천예술공장: 원로예술가 × 입주작가 멘토링 프로그램 '램프'",
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-19",
-      "eventUrl": "https://form.everestwebdeals.co/?form=987ba050632a8664e6b48db07455f5a8",
-      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/1b9ea78ce2574612be242ec2eaa4efb4.jpg",
-      "regionLabel": "서울 금천구",
-      "areaCenter": [
-        126.89566919999993,
-        37.4687771
-      ],
-      "location": "B1 워크숍룸",
-      "locationUnpinned": true,
-      "title_en": "[Free Event/Pre-registration] Masterpiece Talk - Geumcheon Art Factory: Senior Artists × Resident Artists Mentoring Program \"Lamp\""
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
       "cultureId": "410370",
       "title": "2026 소공인 페스타",
       "startDate": "2026-12-22",
@@ -269,7 +198,7 @@
       "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/529348c5df604cfaaa6ede08374d0265.jpg",
       "regionLabel": "서울 강남구",
       "areaCenter": [
-        127.03878029999998,
+        127.03934633198,
         37.5148701
       ],
       "location": "SETEC 제3전시실",
@@ -355,7 +284,7 @@
       "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/cb5f3c1e8262407585c761ad798aeb65.jpg",
       "regionLabel": "충남 공주시",
       "areaCenter": [
-        127.11140380000006,
+        127.1226148,
         36.4641
       ],
       "location": "금강신관공원 및 미르섬 일원",
