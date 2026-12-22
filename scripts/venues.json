@@ -2806,6 +2806,7 @@
     "_dir": "229_서울_인피니티클럽_infinityclub",
     "alias": [
       "인피니티 클럽",
+      "클럽 인피니티",
       "인피티니클럽",
       "1nfinity Club"
     ],
@@ -39387,6 +39388,7 @@
   {
     "name": "Jam Lounge",
     "name_ko": "잼라운지",
+    "undr_id": "ven_7167b93f-4221-49e3-8463-fd56b8a5e576:main",
     "address": "16, Teheran-ro 51-gil, Gangnam-gu, Seoul, Republic of Korea",
     "address_ko": "서울 강남구 테헤란로51길 16",
     "address_jibun": "서울 강남구 역삼동 697-44",
@@ -39400,6 +39402,78 @@
       "잼라운지",
       "잼라운지 (Jam Lounge)",
       "잼라운지"
+    ]
+  },
+  {
+    "name": "House of Blue",
+    "name_ko": "하우스 오브 블루",
+    "address_ko": "서울 종로구 자하문로9길 6",
+    "lat": 37.5795708008767,
+    "lng": 126.970849592819,
+    "undr_id": "ven_3b0f710e-a658-494a-9fbf-bb9ef3e25466:main"
+  },
+  {
+    "name_ko": "글루호텔 블루레인라운지",
+    "address_ko": "서울특별시 종로구 율곡로 228 (이화동, 글루호텔 지하 1층)",
+    "lat": 37.57579,
+    "lng": 127.00398,
+    "kopis_imported": true,
+    "kopis_id": "FC003178",
+    "stages": [{"name_ko": "글루호텔 블루레인라운지", "kopis_id": "FC003178-01"}]
+  },
+  {
+    "name_ko": "진영문화센터 (진영한빛도서관)",
+    "address_ko": "경상남도 김해시 진영읍 김해대로 440",
+    "lat": 35.3044623,
+    "lng": 128.7366435,
+    "kopis_imported": true,
+    "kopis_id": "FC000484",
+    "stages": [{"name_ko": "공연장", "kopis_id": "FC000484-01"}]
+  },
+  {
+    "name_ko": "서초아트센터",
+    "address_ko": "서울특별시 서초구 효령로 349-5 (서초동)",
+    "lat": 37.48703,
+    "lng": 127.022,
+    "kopis_imported": true,
+    "kopis_id": "FC002808",
+    "stages": [{"name_ko": "서초아트홀", "kopis_id": "FC002808-01"}]
+  },
+  {
+    "name_ko": "에스페란자 로스터즈 홍은본점",
+    "address_ko": "서울특별시 서대문구 증가로4길 58-15 (홍은동)",
+    "lat": 37.577488,
+    "lng": 126.928702,
+    "kopis_imported": true,
+    "kopis_id": "FC005271",
+    "stages": [{"name_ko": "에스페란자 로스터즈(1F)", "kopis_id": "FC005271-01"}]
+  },
+  {
+    "name_ko": "소극장 선물",
+    "address_ko": "서울특별시 종로구 대학로12길 61 (동숭동)",
+    "lat": 37.581426,
+    "lng": 127.0040345,
+    "kopis_imported": true,
+    "kopis_id": "FC005270",
+    "stages": [
+      {
+        "name_ko": "소극장 선물(B1)",
+        "kopis_id": "FC005270-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "대학로 마로니에소극장(플레이더씨어터)",
+    "address_ko": "서울특별시 종로구 동숭길 50 (동숭동)",
+    "lat": 37.580566,
+    "lng": 127.0045873,
+    "kopis_imported": true,
+    "kopis_id": "FC000769",
+    "stages": [
+      {
+        "name_ko": "대학로 마로니에소극장(플레이더씨어터)",
+        "kopis_id": "FC000769-01"
+      }
     ]
   },
   {
