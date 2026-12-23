@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026-12-22",
+  "updateDate": "2026-12-23",
   "features": [
     {
       "type": "Feature",
@@ -1736,6 +1736,19 @@
             "entry": "무료",
             "stage": "국립아시아문화전당 문화창조원 복합 2관",
             "title_en": "ACC Integrated Exhibition \"Sounds I Couldn't Hear: Kang Seok-hee\""
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414678",
+            "title": "생활에 깃든 솜씨",
+            "startDate": "2026-12-10",
+            "endDate": "2027-12-31",
+            "eventUrl": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000010422",
+            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_202612222125884501.jpg",
+            "entry": "무료",
+            "stage": "국립아시아문화전당 아시아문화광장",
+            "title_en": "Skill Embedded in Daily Life"
           },
           {
             "source": "culture-portal",
@@ -4540,36 +4553,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          126.980738496133,
-          37.5825613346848
-        ]
-      },
-      "properties": {
-        "name_ko": "갤러리 제이원 서울",
-        "address_ko": "서울특별시 종로구 팔판길 13 GALLERY J.ONE(seoul)",
-        "website": "https://www.galleryjone.com/",
-        "culturePlaceId": "13291",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "410422",
-            "title": "2026 류이섭 RYU ISEUP < from the Nature > 개인전",
-            "startDate": "2026-12-07",
-            "endDate": "2026-12-22",
-            "eventUrl": "https://www.galleryjone.com/",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/6fcc396c221a4a9e80fb4597f073064e.jpg",
-            "entry": "무료",
-            "title_en": "2026 Ryuiseop RYU ISEUP < From the Nature > Solo Exhibition"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           127.062000046367,
           37.5080952698916
         ]
@@ -4941,6 +4924,36 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          127.10094519810869,
+          35.86133135228685
+        ]
+      },
+      "properties": {
+        "name_ko": "팔복예술공장",
+        "address_ko": "전북특별자치도 전주시 덕진구 구렛들1길 46 팔복예술공장",
+        "website": "http://www.palbokart.kr/",
+        "culturePlaceId": "9897",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414724",
+            "title": "2026 탄소예술기획전 '생성의 궤적'",
+            "startDate": "2026-12-10",
+            "endDate": "2027-01-10",
+            "eventUrl": "https://palbokart.kr/main/inner.php?sMenu=B1000&mode=view&no=85",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/d56c717698794b8596ea7a594b41f69a.jpg",
+            "entry": "무료",
+            "title_en": "Carbon Art Project Exhibition 2026 \"Trajectory of Creation\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           127.04291860000001,
           37.5905713
         ]
@@ -5132,36 +5145,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          126.63861656794,
-          37.4009479998168
-        ]
-      },
-      "properties": {
-        "name_ko": "1019 갤러리앤라운지",
-        "address_ko": "인천광역시 연수구 아트센터대로 107 301동 122호",
-        "website": "https://www.instagram.com/1019gallerynlounge/",
-        "culturePlaceId": "13470",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "412445",
-            "title": "《Time Difference》 이성희 개인전",
-            "startDate": "2026-12-12",
-            "endDate": "2026-12-22",
-            "eventUrl": "https://1019art.com/invite/time-difference",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/e49b3059d6c44b8ba3215728bb6696f8.png",
-            "entry": "무료",
-            "title_en": "\"Time Difference\" Lee Seong-hee Solo Exhibition"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           127.013504028268,
           37.481137954971
         ]
@@ -5183,6 +5166,36 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/c1607e86f06a49b68c2caaf4d11784e3.png",
             "entry": "무료",
             "title_en": "2026 AI X \"Thousand Hearts\" Series <BLOOM:ING Garden of Emotions>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.93542254170613,
+          37.33436306090244
+        ]
+      },
+      "properties": {
+        "name_ko": "원주한지테마파크",
+        "address_ko": "강원특별자치도 원주시 한지공원길 151 원주한지테마파크",
+        "website": "http://www.hanjipark.com/main.php",
+        "culturePlaceId": "4726",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414682",
+            "title": "유네스코 등재 축하 기념 회원전 《울림》",
+            "startDate": "2026-12-12",
+            "endDate": "2026-12-27",
+            "eventUrl": "https://www.hanjipark.com/board/board.php?cmd=view&num=217&b_id=junsi",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/08bf91a5487549639ed33f9d65a7930f.jpg",
+            "entry": "무료",
+            "title_en": "Celebration Exhibition of UNESCO Recognition: \"Resonance\""
           }
         ]
       }
@@ -5452,6 +5465,48 @@
             "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026121821174262735.jpg",
             "entry": "무료",
             "title_en": "[ArtCode Gallery] The Gift Left by Santa"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.83847679394061,
+          37.57221395864607
+        ]
+      },
+      "properties": {
+        "name_ko": "겸재정선미술관",
+        "address_ko": "서울특별시 강서구 양천로47길 36 겸재정선미술관",
+        "website": "http://www.gjjs.or.kr/",
+        "culturePlaceId": "2325",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414684",
+            "title": "정오경, 복을 쌓다",
+            "startDate": "2026-12-17",
+            "endDate": "2026-12-27",
+            "eventUrl": "https://culture.gangseo.seoul.kr/gsfc/culture/kgallery/display/view.do?menuNo=800067&cultureSn=274",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/1fc9547fba164fc6b5a22908b847bbeb.jpg",
+            "entry": "성인 1,000원 / 청소년 및 군경 500원",
+            "title_en": "Zongokyeong, Accumulating Blessings"
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414685",
+            "title": "진희란, 山路(산로)",
+            "startDate": "2026-12-17",
+            "endDate": "2026-12-27",
+            "eventUrl": "https://www.gangseo.seoul.kr/munhwa/mh010101/view?showSn=417&curPage=&srchKey=&srchText=&srchBeginDt=&srchEndDt=",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/4b896fc2485c4e88827e2dfe3432cfdf.jpg",
+            "entry": "성인 1,000원 / 청소년 및 군경 500원",
+            "title_en": "Jinhee-ran, Mountain Path"
           }
         ]
       }
@@ -5877,6 +5932,78 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/929230cbe32a4b118454dbc7f10f1d9b.png",
             "entry": "무료 전시",
             "title_en": "Yoon Ji-hee Solo Exhibition <Passing By, Remaining>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.89539740770556,
+          37.7716434754304
+        ]
+      },
+      "properties": {
+        "name_ko": "강릉아트센터 제2전시실",
+        "address_ko": "강원특별자치도 강릉시 종합운동장길 84 강릉아트센터",
+        "website": "https://www.gn.go.kr/artscenter/index.do",
+        "culturePlaceId": "6511",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414688",
+            "title": "강릉예술축전 시화전",
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-25",
+            "eventUrl": "https://www.gn.go.kr/artscenter/webSelectUnitySchdulView.do?key=5732&schdulTy=dspy&schdulNo=9698",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/e8b08d2fb48e4752b6490be1b35578d3.jpg",
+            "entry": "무료",
+            "title_en": "Gangneung Arts Festival Painting Exhibition"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.4869596346555,
+          36.63508289706297
+        ]
+      },
+      "properties": {
+        "name_ko": "CGV청주(서문) 갤러리원 1층",
+        "address_ko": "충청북도 청주시 상당구 상당로81번길 63 CGV청주(서문)",
+        "website": "http://www.cgv.co.kr/",
+        "culturePlaceId": "2895",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414488",
+            "title": "[청주 갤러리 원] B관 김윤정 개인전 \"﻿지난 날들의 기억에 대한 사유 展\"",
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-27",
+            "eventUrl": "https://www.instagram.com/cheongju_gallery_one/",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/a405a78c29ca43598479c17d571cbcf7.jpg",
+            "entry": "무료",
+            "title_en": "Cheongju Gallery One: Kim Yun-jeong Solo Exhibition \"Reflections on Memories of the Past\""
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414489",
+            "title": "[청주 갤러리 원] A관 세담회 정기회원전",
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-27",
+            "eventUrl": "https://www.instagram.com/cheongju_gallery_one/",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/d41ef85217dd4b67b78b7a616e304e6f.jpg",
+            "entry": "무료",
+            "title_en": "Cheongju Gallery Won: Regular Member Exhibition - Hall A"
           }
         ]
       }

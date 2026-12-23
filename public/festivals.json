@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026-12-22",
+  "updateDate": "2026-12-23",
   "features": [],
   "areaEvents": [
     {
@@ -107,23 +107,6 @@
     {
       "source": "culture-portal",
       "genre": "festival",
-      "cultureId": "409620",
-      "title": "2026 서울빛초롱축제",
-      "startDate": "2026-12-11",
-      "endDate": "2027-01-31",
-      "eventUrl": "https://www.instagram.com/seoullanternfestival/",
-      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/7d81bc6c059f42e28e91c81c7666fa5f.png",
-      "regionLabel": "서울 종로구",
-      "areaCenter": [
-        127.00133069999993,
-        37.5820588
-      ],
-      "location": "청계천(청계광장-삼일교)",
-      "title_en": "2026 Seoul Light Lantern Festival"
-    },
-    {
-      "source": "culture-portal",
-      "genre": "festival",
       "cultureId": "407806",
       "title": "12회 2026 청계천의 빛",
       "startDate": "2026-12-11",
@@ -132,11 +115,28 @@
       "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/c718b6b44efc46cc913f339e8f933938.png",
       "regionLabel": "서울 종로구",
       "areaCenter": [
-        127.00133069999993,
-        37.5820588
+        127.00164489999997,
+        37.582042
       ],
       "location": "서울특별시 중구 청계천 청계광장 일대",
       "title_en": "12th 2026 Light on Cheonggyecheon"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "409620",
+      "title": "2026 서울빛초롱축제",
+      "startDate": "2026-12-11",
+      "endDate": "2027-01-31",
+      "eventUrl": "https://www.instagram.com/seoullanternfestival/",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/7d81bc6c059f42e28e91c81c7666fa5f.png",
+      "regionLabel": "서울 종로구",
+      "areaCenter": [
+        127.00164489999997,
+        37.582042
+      ],
+      "location": "청계천(청계광장-삼일교)",
+      "title_en": "2026 Seoul Light Lantern Festival"
     },
     {
       "source": "culture-portal",
@@ -150,6 +150,24 @@
       "regionLabel": "전남광주통합 함평군",
       "location": "함평엑스포공원 및 읍 시가지 일원",
       "title_en": "Winter Light Festival Hampyeong 2026"
+    },
+    {
+      "source": "culture-portal",
+      "genre": "festival",
+      "cultureId": "414506",
+      "title": "진도 차없는거리 삼락문화로 「삼락판」",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-26",
+      "eventUrl": "https://jindoccc.kr/",
+      "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/375108e6538343a78ac36cc8cfdb75b1.jpg",
+      "regionLabel": "전남광주통합 진도군",
+      "areaCenter": [
+        126.263675,
+        34.4796876090688
+      ],
+      "location": "진도읍 옥주길 1~29 일대 / 옥주골창작소 맞은편 주차장 및 수협 맞은편 주차장",
+      "locationUnpinned": true,
+      "title_en": "Jindo No-Stop Street: Samrak Culture Edition \"Samrak Pan\""
     },
     {
       "source": "culture-portal",
@@ -248,8 +266,8 @@
       "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/0725291b31004cdd9ddfa5efea6bae6d.png",
       "regionLabel": "서울 종로구",
       "areaCenter": [
-        127.00133069999993,
-        37.5820588
+        127.00164489999997,
+        37.582042
       ],
       "location": "국립경찰박물관 4층 폴리스홀",
       "locationUnpinned": true,
