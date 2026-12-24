@@ -39449,6 +39449,52 @@
     "stages": [{"name_ko": "에스페란자 로스터즈(1F)", "kopis_id": "FC005271-01"}]
   },
   {
+    "name": "Commonz Field Chuncheon",
+    "name_ko": "커먼즈필드 춘천",
+    "address_ko": "강원특별자치도 춘천시 공지로 255 (효자동)",
+    "lat": 37.86462543,
+    "lng": 127.73542283,
+    "website": "https://commonzfield.kr/",
+    "kopis_imported": true,
+    "kopis_id": "FC003163",
+    "stages": [
+      {
+        "name_ko": "안녕하우스",
+        "kopis_id": "FC003163-01"
+      }
+    ]
+  },
+  {
+    "name": "JK HALL",
+    "name_ko": "제이케이홀(JK HALL)",
+    "address_ko": "부산광역시 사상구 낙동대로1530번길 7 (삼락동)",
+    "lat": 35.194383,
+    "lng": 128.985716,
+    "website": "https://jkhall.com/",
+    "kopis_imported": true,
+    "kopis_id": "FC005272",
+    "stages": [
+      {
+        "name_ko": "제이케이홀(JK HALL)",
+        "kopis_id": "FC005272-01"
+      }
+    ]
+  },
+  {
+    "name_ko": "구리행정복지센터",
+    "address_ko": "경기도 구리시 체육관로 74 (수택동)",
+    "lat": 37.59152053,
+    "lng": 127.1386677,
+    "kopis_imported": true,
+    "kopis_id": "FC000639",
+    "stages": [
+      {
+        "name_ko": "공연장",
+        "kopis_id": "FC000639-01"
+      }
+    ]
+  },
+  {
     "name_ko": "소극장 선물",
     "address_ko": "서울특별시 종로구 대학로12길 61 (동숭동)",
     "lat": 37.581426,
@@ -39573,5 +39619,33 @@
         "kopis_id": "FC003448-01"
       }
     ]
+  },
+  {
+    "name": "MOS",
+    "name_ko": "모스",
+    "ra_id": 309565,
+    "address": "29, Usadan-ro 14-gil, Yongsan-gu, Seoul, Republic of Korea",
+    "address_ko": "서울 용산구 우사단로14길 29",
+    "address_jibun": "서울 용산구 한남동 736-48",
+    "lat": 37.53444511786782,
+    "lng": 126.99716467115553,
+    "instagram": "https://www.instagram.com/mos.kr/",
+    "kakaoMaps": "https://map.kakao.com/place/979206525",
+    "alias": [
+      "홍어아저씨",
+      "우사단로 14길 29"
+    ]
+  },
+  {
+    "name": "omoh",
+    "name_ko": "omoh",
+    "ra_id": 309248,
+    "address": "2F, 21, Usadan-ro 14-gil, Yongsan-gu, Seoul, Republic of Korea",
+    "address_ko": "서울 용산구 우사단로14길 21 2층",
+    "address_jibun": "서울 용산구 이태원동 126-1 2층",
+    "lat": 37.5343811383454,
+    "lng": 126.996832037517,
+    "instagram": "https://www.instagram.com/omoh.seoul",
+    "alias": []
   }
 ]
