@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026-12-24",
+  "updateDate": "2026-12-25",
   "features": [
     {
       "type": "Feature",
@@ -4193,36 +4193,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          126.85268219928,
-          35.568331529975
-        ]
-      },
-      "properties": {
-        "name_ko": "MG정읍새마을금고 본점 우리동네 MG갤러리",
-        "address_ko": "전북특별자치도 정읍시 중앙1길 76 4층",
-        "website": "https://mggallery.kr/",
-        "culturePlaceId": "13437",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "408894",
-            "title": "[우리동네 MG갤러리] 오미숙 작가 《마음과 마음을 - 이음》",
-            "startDate": "2026-12-02",
-            "endDate": "2026-12-24",
-            "eventUrl": "https://mggallery.kr/",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/5346c8cad9a14462835ee7d6b041746a.jpg",
-            "entry": "무료",
-            "title_en": "[Our Neighborhood MG Gallery] Artist Oh Mi-sook \"Hearts and Hearts - Connection\""
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           127.034970463533,
           37.5227599286117
         ]
@@ -5187,36 +5157,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          127.013504028268,
-          37.481137954971
-        ]
-      },
-      "properties": {
-        "name_ko": "서리풀청년아트갤러리",
-        "address_ko": "서울특별시 서초구 남부순환로323길 1 예술의전당 앞 지하보도",
-        "website": "http://seoripulgallery.com/",
-        "culturePlaceId": "6174",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "413201",
-            "title": "2026 AI X 「천 개의 마음」 시리즈 〈BLOOM:ING 감정의 정원〉",
-            "startDate": "2026-12-12",
-            "endDate": "2026-12-24",
-            "eventUrl": "https://seoripulgallery.com/exhibition",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/c1607e86f06a49b68c2caaf4d11784e3.png",
-            "entry": "무료",
-            "title_en": "2026 AI X \"Thousand Hearts\" Series <BLOOM:ING Garden of Emotions>"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           127.93542254170613,
           37.33436306090244
         ]
@@ -5761,6 +5701,36 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          127.129543286097,
+          37.4012056586716
+        ]
+      },
+      "properties": {
+        "name_ko": "성남큐브미술관",
+        "address_ko": "경기도 성남시 분당구 성남대로 808 성남큐브미술관",
+        "website": "http://www.snab.or.kr/",
+        "culturePlaceId": "7611",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414877",
+            "title": "2026 성남큐브미술관 <짐 아비뇽 특별전: 희망으로 그리는 21세기>",
+            "startDate": "2026-12-18",
+            "endDate": "2027-03-21",
+            "eventUrl": "https://www.snart.or.kr/main/prex/exhibit/view.do?prfr_exhb_sn=100034&search=NkNiS0pQWGdrVjRkZVFURDVxR1BTcURGSGVOVU56YXBrcGllUDRSRU5ST1d6RUh5ZzU4Wm1Cd3dLS0d5MWUvSHpBVjl4UGRUNm8yNk5ocTR5QUNaNXBobHkxZ3ZPazRrNSt2alNXM3NqQk9RK3ZiMXdGUmZrUmd4K2x5bHJVUlhMWkNzb2FUd0d1cGhGME1tZkVGQlJ3PT0=",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/7844a6e9dc39492199d0dce2bf76f2de.jpg",
+            "entry": "성인 12,000원 / 청소년 10,000원 / 어린이 8,000원 / 36개월 무료",
+            "title_en": "2026 Seongnam Cube Museum <Jim Abillon Special Exhibition: Drawing in the 21st Century with Hope>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           126.97055200780038,
           37.57054807685902
         ]
@@ -5791,36 +5761,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          127.07043097641657,
-          37.53779974779631
-        ]
-      },
-      "properties": {
-        "name_ko": "나루아트센터 갤러리(전시실)",
-        "address_ko": "서울특별시 광진구 능동로 76 나루아트센터",
-        "website": "http://www.naruart.or.kr/",
-        "culturePlaceId": "1588",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "412756",
-            "title": "완전한 아우라 Looking Your Aura Season3",
-            "startDate": "2026-12-19",
-            "endDate": "2026-12-24",
-            "eventUrl": "https://tlent.imweb.me/",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/cf44ba4fd05d4faebd380cbfee3ae20c.jpg",
-            "entry": "무료",
-            "title_en": "Complete Aura: Looking Your Aura Season 3"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           127.001288096524,
           37.5332386145003
         ]
@@ -5842,48 +5782,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/640da6a96095416181260adb25e7df65.gif",
             "entry": "무료",
             "title_en": "Park Jun-woo, Kaptan Kolachkov Duet Exhibition  《morph(morph("
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          127.422870350103,
-          36.3279462175106
-        ]
-      },
-      "properties": {
-        "name_ko": "대전광역시 서예진흥원",
-        "address_ko": "대전광역시 중구 중앙로 119 7층",
-        "website": "https://www.daejeon.go.kr/djseoye",
-        "culturePlaceId": "13250",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "413411",
-            "title": "대전광역시 서예진흥원 <2026 전통서예교육프로그램 수강생 작품전>",
-            "startDate": "2026-12-21",
-            "endDate": "2026-12-24",
-            "eventUrl": "https://www.daejeon.go.kr/djseoye",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/fdea3069015f4381b02f91c4db3d5ca2.jpg",
-            "entry": "무료",
-            "title_en": "Daejeon Metropolitan City Calligraphy Promotion Center <2026 Traditional Calligraphy Education Program Student Works Exhibition>"
-          },
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "414387",
-            "title": "대전광역시 서예진흥원 <서예교육 전문인력 양성과정 제4기 작품전>",
-            "startDate": "2026-12-28",
-            "endDate": "2026-12-31",
-            "eventUrl": "https://www.daejeon.go.kr/djseoye",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/c95ecdf4994543f7b4e2c0f417fb287e.jpg",
-            "entry": "무료",
-            "title_en": "Daejeon Metropolitan City Calligraphy Promotion Center <Calligraphy Education Professional Training Program 4th Batch Exhibition>"
           }
         ]
       }
@@ -6046,6 +5944,48 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/d41ef85217dd4b67b78b7a616e304e6f.jpg",
             "entry": "무료",
             "title_en": "Cheongju Gallery Won: Regular Member Exhibition - Hall A"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.13124349999998,
+          37.4027309
+        ]
+      },
+      "properties": {
+        "name_ko": "성남아트센터",
+        "address_ko": "경기도 성남시 분당구 성남대로 808 성남아트센터",
+        "website": "http://www.snart.or.kr/",
+        "culturePlaceId": "1045",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414876",
+            "title": "제27회 대한민국 문인화대전",
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-30",
+            "eventUrl": "https://www.snart.or.kr/main/prex/exhibit/view.do?prfr_exhb_sn=100096&search=NkNiS0pQWGdrVjRkZVFURDVxR1BTcURGSGVOVU56YXBrcGllUDRSRU5ST1d6RUh5ZzU4Wm1Cd3dLS0d5MWUvSHpBVjl4UGRUNm8yNk5ocTR5QUNaNXBobHkxZ3ZPazRrNSt2alNXM3NqQk9RK3ZiMXdGUmZrUmd4K2x5bHJVUlhMWkNzb2FUd0d1cGhGME1tZkVGQlJ3PT0=",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/c6b1e023b0534c3aa5802f590c694909.jpg",
+            "entry": "무료",
+            "title_en": "The 27th Korea Artists' Painting Competition"
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414875",
+            "title": "제7회 하이라이트 정기전시회  ﻿HIGHLIGHT",
+            "startDate": "2027-01-09",
+            "endDate": "2027-01-16",
+            "eventUrl": "https://www.snart.or.kr/main/prex/exhibit/view.do?prfr_exhb_sn=100908&search=NkNiS0pQWGdrVjRkZVFURDVxR1BTcURGSGVOVU56YXBrcGllUDRSRU5ST1d6RUh5ZzU4Wm1Cd3dLS0d5MWUvSHpBVjl4UGRUNm8yNk5ocTR5QUNaNXBobHkxZ3ZPazRrNSt2alNXM3NqQk9RK3ZiMXdGUmZrUmd4K2x5bHJVUlhMWkNzb2FUd0d1cGhGME1tZkVGQlJ3PT0=",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/b0438731a05e44098b754da11f43b6b3.jpg",
+            "entry": "무료",
+            "title_en": "7th HIGHLIGHT Biennial Exhibition"
           }
         ]
       }
@@ -6265,6 +6205,36 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          127.13044816121455,
+          35.82751033178331
+        ]
+      },
+      "properties": {
+        "name_ko": "우진문화공간 갤러리",
+        "address_ko": "전북특별자치도 전주시 덕진구 전주천동로 376 우진문화공간",
+        "website": "http://www.woojin.or.kr/",
+        "culturePlaceId": "2542",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414862",
+            "title": "김분임 제17회 개인전 《숲-경계를 넘어(Forest – Out of Boundary)》",
+            "startDate": "2026-12-24",
+            "endDate": "2027-01-06",
+            "eventUrl": "http://www.woojin.or.kr/sub/03_sub_05.html?class_name=4&action=read&bbs_seq=263&div=&page=1",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/64f874aa23094db1b38ce43c54a78256.jpg",
+            "entry": "무료",
+            "title_en": "Kim Bun-im's 17th Solo Exhibition \"Forest – Beyond Boundaries\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           129.087552083552,
           35.237097900583
         ]
@@ -6295,6 +6265,36 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          126.63861656794,
+          37.4009479998168
+        ]
+      },
+      "properties": {
+        "name_ko": "1019 갤러리앤라운지",
+        "address_ko": "인천광역시 연수구 아트센터대로 107 301동 122호",
+        "website": "https://www.instagram.com/1019gallerynlounge/",
+        "culturePlaceId": "13470",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414878",
+            "title": "《달믐》 손원희·임준혁 도자 2인전",
+            "startDate": "2026-12-26",
+            "endDate": "2027-01-05",
+            "eventUrl": "https://1019art.com/invite/dalmeum",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/ca6e3b84975f4fc682c392f2827bf4ca.png",
+            "entry": "무료",
+            "title_en": "\"Dalmim\" Son Won-hee & Im Jun-hyeok Ceramic Solo Exhibition"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           127.05486679355324,
           37.54820779081117
         ]
@@ -6316,6 +6316,36 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/d9598c6fca464f80a95477ec3c587e42.jpg",
             "entry": "무료",
             "title_en": "Photographic: The Spot Where a Year's Light Is Captured"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.422870350103,
+          36.3279462175106
+        ]
+      },
+      "properties": {
+        "name_ko": "대전광역시 서예진흥원",
+        "address_ko": "대전광역시 중구 중앙로 119 7층",
+        "website": "https://www.daejeon.go.kr/djseoye",
+        "culturePlaceId": "13250",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414387",
+            "title": "대전광역시 서예진흥원 <서예교육 전문인력 양성과정 제4기 작품전>",
+            "startDate": "2026-12-28",
+            "endDate": "2026-12-31",
+            "eventUrl": "https://www.daejeon.go.kr/djseoye",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/c95ecdf4994543f7b4e2c0f417fb287e.jpg",
+            "entry": "무료",
+            "title_en": "Daejeon Metropolitan City Calligraphy Promotion Center <Calligraphy Education Professional Training Program 4th Batch Exhibition>"
           }
         ]
       }
@@ -6376,6 +6406,36 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/7e6c11753a1541bc9a2c93c46c02e89b.jpg",
             "entry": "무료",
             "title_en": "[Our Neighborhood MG Gallery] Artist Jeon So-yeon \"Deviated from the Path\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.63176896895585,
+          36.62249440945799
+        ]
+      },
+      "properties": {
+        "name_ko": "고암 이응노생가기념관",
+        "address_ko": "충청남도 홍성군 홍북읍 이응노로 61-7 고암 이응노 생가 기념관",
+        "website": "https://www.instagram.com/goamhouse/",
+        "culturePlaceId": "3711",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "414874",
+            "title": "고암이응노생가기념관 소장품 기획전시 《보는 것, 그리는 것》",
+            "startDate": "2026-12-29",
+            "endDate": "2027-04-18",
+            "eventUrl": "https://www.hongseong.go.kr/prog/display/02/leeungno/sub04_02/view.do?cntNo=15512029&status=03",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/3a33b230eaed4a97af7786c6a5e10b72.jpg",
+            "entry": "성인 1,000원 / 어린이, 청소년, 군인 500원",
+            "title_en": "Exhibition Planed in the Goam I Eunno Memorial Hall Collection: \"Seeing and Drawing\""
           }
         ]
       }
