@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026-12-25",
+  "updateDate": "2026-12-26",
   "features": [
     {
       "type": "Feature",
@@ -586,48 +586,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/rdf/25/12/rdf_2025120321264951150.jpg",
             "entry": "무료",
             "title_en": "[Immersive Media Art Experience Exhibition Renewal] NEW! The Gyeongju; History of Gyeongju"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          127.3870435321152,
-          36.36687454730784
-        ]
-      },
-      "properties": {
-        "name_ko": "대전 이응노미술관",
-        "address_ko": "대전광역시 서구 둔산대로 157 이응노미술관",
-        "website": "https://www.leeungnomuseum.or.kr/",
-        "culturePlaceId": "1151",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "365902",
-            "title": "2026 소장품 상설전 《시대와 함께한 예술가, 이응노》",
-            "startDate": "2026-01-16",
-            "endDate": "2026-12-25",
-            "eventUrl": "https://www.leeungnomuseum.or.kr/bbs/bbsView.do?bbsId=exhibit&seqno=7684&pageIndex=1&searchDisplayYn=Y&en=",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202601/e2a43c3526364478bfef1005b53b7bba.jpg",
-            "entry": "성인 1,000원 / 청소년, 어린이 600원",
-            "title_en": "2026 Permanent Collection Exhibition \"Artist Who Walked with the Times: Lee Eung-no\""
-          },
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "413000",
-            "title": "2026 지역작가 전시프로젝트 《아트랩 플러스》",
-            "startDate": "2026-12-08",
-            "endDate": "2026-12-25",
-            "eventUrl": "https://www.leeungnomuseum.or.kr/bbs/bbsView.do?bbsId=exhibit&seqno=7901&pageIndex=1&searchDisplayYn=R&en=",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/5eac03cbe8424059a52762e0bcac8638.jpg",
-            "entry": "성인 1,000원 / 청소년, 어린이 600원",
-            "title_en": "2026 Regional Artists Exhibition Project \"ArtLab Plus\""
           }
         ]
       }
@@ -3535,36 +3493,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          127.48911021035644,
-          36.64452691560438
-        ]
-      },
-      "properties": {
-        "name_ko": "우민아트센터",
-        "address_ko": "충청북도 청주시 상당구 사북로 164 지하 1층 우민아트센터",
-        "website": "http://www.wuminartcenter.org/",
-        "culturePlaceId": "3757",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "408835",
-            "title": "2026 프로젝트스페이스 우민 구윤지 《ONYX》",
-            "startDate": "2026-11-16",
-            "endDate": "2026-12-25",
-            "eventUrl": "https://www.cbfc.or.kr/home/sub.php?menukey=6444&mod=view&no=2515957",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/b0e46855df884b97bbfd80ca075ed1a6.jpg",
-            "entry": "무료",
-            "title_en": "2026 Project Space Woo Min Go Yun-ji \"ONYX\""
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           127.47829194581672,
           36.63471250225671
         ]
@@ -5842,36 +5770,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/929230cbe32a4b118454dbc7f10f1d9b.png",
             "entry": "무료 전시",
             "title_en": "Yoon Ji-hee Solo Exhibition <Passing By, Remaining>"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          128.89539740770556,
-          37.7716434754304
-        ]
-      },
-      "properties": {
-        "name_ko": "강릉아트센터 제2전시실",
-        "address_ko": "강원특별자치도 강릉시 종합운동장길 84 강릉아트센터",
-        "website": "https://www.gn.go.kr/artscenter/index.do",
-        "culturePlaceId": "6511",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "414688",
-            "title": "강릉예술축전 시화전",
-            "startDate": "2026-12-22",
-            "endDate": "2026-12-25",
-            "eventUrl": "https://www.gn.go.kr/artscenter/webSelectUnitySchdulView.do?key=5732&schdulTy=dspy&schdulNo=9698",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/e8b08d2fb48e4752b6490be1b35578d3.jpg",
-            "entry": "무료",
-            "title_en": "Gangneung Arts Festival Painting Exhibition"
           }
         ]
       }
