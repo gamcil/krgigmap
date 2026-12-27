@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026-12-26",
+  "updateDate": "2026-12-27",
   "features": [
     {
       "type": "Feature",
@@ -2678,47 +2678,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          127.068856899319,
-          37.3521134184033
-        ]
-      },
-      "properties": {
-        "name_ko": "갤러리위",
-        "address_ko": "경기도 용인시 수지구 호수로52번길 25-17 경기 용인시 수지구 호수로52번길 25-17",
-        "website": "http://www.gallerywe.com/",
-        "culturePlaceId": "10494",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "405231",
-            "title": "Beloved-사랑받은 존재들",
-            "startDate": "2026-10-27",
-            "endDate": "2026-12-26",
-            "eventUrl": "http://www.gallerywe.com/",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/10/show_2026102721191998472.jpg",
-            "entry": "무료",
-            "title_en": "Beloved - Beloved Entities"
-          },
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "412184",
-            "title": "2026 YOUNG ARTIST CONTEST",
-            "startDate": "2026-12-23",
-            "endDate": "2027-01-16",
-            "eventUrl": "http://www.gallerywe.com/",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/show_202612052118194753.jpg",
-            "entry": "무료"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           126.97483443877712,
           37.57662627764461
         ]
@@ -4121,36 +4080,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          127.034970463533,
-          37.5227599286117
-        ]
-      },
-      "properties": {
-        "name_ko": "갤러리나우",
-        "address_ko": "서울특별시 강남구 언주로152길 16 갤러리나우",
-        "website": "https://gallery-now.com/",
-        "culturePlaceId": "13225",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "410344",
-            "title": "풍경을 사유하다 Meditations on the Mindscape",
-            "startDate": "2026-12-02",
-            "endDate": "2026-12-26",
-            "eventUrl": "http://www.gallery-now.com/",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/show_2026120121184528054.jpg",
-            "entry": "무료",
-            "title_en": "Meditations on the Mindscape"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           127.057250899584,
           37.5128320848839
         ]
@@ -4232,36 +4161,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/rdf/26/11/show_2026112621172144896.jpg",
             "entry": "무료",
             "title_en": "Gift for Me: Blue to White"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          129.174625549182,
-          35.1597545813062
-        ]
-      },
-      "properties": {
-        "name_ko": "갤러리 조이",
-        "address_ko": "부산광역시 해운대구 달맞이길65번길 56 부산 해운대구 달맞이길65번길 56",
-        "website": "http://www.galleryjoy.com/",
-        "culturePlaceId": "10475",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "409898",
-            "title": "몸 없는 몸들 : Touch Me More",
-            "startDate": "2026-12-04",
-            "endDate": "2026-12-26",
-            "eventUrl": "http://www.galleryjoy.com/",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/11/show_2026112821175370164.jpg",
-            "entry": "무료",
-            "title_en": "Bodyless Bodies: Touch Me More"
           }
         ]
       }
@@ -5779,36 +5678,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          127.056507384332,
-          37.5393125320155
-        ]
-      },
-      "properties": {
-        "name_ko": "뎁센드1 갤러리",
-        "address_ko": "서울특별시 성동구 뚝섬로9길 11-1 B1",
-        "website": "https://www.depthend-gallery.com/",
-        "culturePlaceId": "13622",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "414744",
-            "title": "뜻은 붓보다 먼저",
-            "startDate": "2026-12-22",
-            "endDate": "2026-12-26",
-            "eventUrl": "https://www.depthend-gallery.com/archive/198",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/6ad8269ecc8f476ba34ed980aa6e2f4a.jpg",
-            "entry": "무료",
-            "title_en": "Meaning Before the Brush"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           127.4869596346555,
           36.63508289706297
         ]
@@ -5953,27 +5822,26 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          127.43429124487511,
-          37.2714212959404
+          127.068856899319,
+          37.3521134184033
         ]
       },
       "properties": {
-        "name_ko": "이천아트홀 아트갤러리",
-        "address_ko": "경기도 이천시 부악로 40 이천아트홀",
-        "website": "https://www.artic.or.kr/base/contents/view?contentsNo=5&menuLevel=3&menuNo=11",
-        "culturePlaceId": "1556",
+        "name_ko": "갤러리위",
+        "address_ko": "경기도 용인시 수지구 호수로52번길 25-17 경기 용인시 수지구 호수로52번길 25-17",
+        "website": "http://www.gallerywe.com/",
+        "culturePlaceId": "10494",
         "events": [
           {
             "source": "culture-portal",
             "genre": "exhibition",
-            "cultureId": "414775",
-            "title": "제3회 박채영 개인전",
+            "cultureId": "412184",
+            "title": "2026 YOUNG ARTIST CONTEST",
             "startDate": "2026-12-23",
-            "endDate": "2026-12-26",
-            "eventUrl": "https://www.artic.or.kr/base/nrr/performance/read?performanceNo=2251&menuLevel=3&menuNo=19",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026122321172311767.jpg",
-            "entry": "무료",
-            "title_en": "The 3rd Park Chae-young Solo Exhibition"
+            "endDate": "2027-01-16",
+            "eventUrl": "http://www.gallerywe.com/",
+            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/show_202612052118194753.jpg",
+            "entry": "무료"
           }
         ]
       }
