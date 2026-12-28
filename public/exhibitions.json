@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026-12-27",
+  "updateDate": "2026-12-28",
   "features": [
     {
       "type": "Feature",
@@ -105,6 +105,18 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202609/5140e219993140be811b2547d12abb06.jpg",
             "entry": "무료",
             "title_en": "Hanam History Museum Iseongsanseong Immersive Hall <Iseongsanseong: Dominating the Han River>"
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415047",
+            "title": "그림 속으로 들어온 자연",
+            "startDate": "2026-12-23",
+            "endDate": "2027-03-28",
+            "eventUrl": "https://www.hnart.or.kr/museum/showView.do?key=254&programId=museum&shNo=3506&cal=3",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/db67ec28b0624987aa30cb436801b474.jpg",
+            "entry": "무료",
+            "title_en": "Nature Entering the Painting"
           }
         ]
       }
@@ -424,36 +436,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/2e9ba9328aef4d72b0cae149eb56e173.jpg",
             "entry": "무료",
             "title_en": "Song Soo-reon Collection Donation Exhibition \"Observation - Abstraction\""
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.988895845689,
-          37.5831462276504
-        ]
-      },
-      "properties": {
-        "name_ko": "종로구립 고희동미술관",
-        "address_ko": "서울특별시 종로구 창덕궁5길 40 종로구립 고희동미술관",
-        "website": "https://www.jfac.or.kr/site/main/content/gohd01",
-        "culturePlaceId": "7597",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "366684",
-            "title": "고희동미술관 재개관 6주년기념전시  「만고상청萬古常靑: 군자의 품격」",
-            "startDate": "2025-09-05",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://www.jfac.or.kr/site/main/program/perf_exhi_list_view?pgIdx=2506",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202601/603582085b0141128b2e8a9fb5319ba1.jpg",
-            "entry": "무료",
-            "title_en": "Reopening 6th Anniversary Exhibition at Go Hee-dong Museum: \"Eternal Verdancy: The Elegance of a Chivalrous Person\""
           }
         ]
       }
@@ -2678,36 +2660,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          126.97483443877712,
-          37.57662627764461
-        ]
-      },
-      "properties": {
-        "name_ko": "국립고궁박물관",
-        "address_ko": "서울특별시 종로구 효자로 12 국립고궁박물관",
-        "website": "http://www.gogung.go.kr/",
-        "culturePlaceId": "186",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "405966",
-            "title": "독대 獨對 안중근이 남긴 여덟 글자",
-            "startDate": "2026-10-27",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://www.gogung.go.kr/gogung/bbs/BMSR00002/view.do?boardId=7019&nextBoardId=&preBoardId=&menuNo=800040&gubunCd=&pageIndex=1",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/e64b534667274619a77771c7e7bb4bb4.jpg",
-            "entry": "무료",
-            "title_en": "One-on-one meeting: The eight characters left by Ahn Jung-geun"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           126.62192184679296,
           34.76089207892455
         ]
@@ -2963,36 +2915,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/9a8ab47468034b2c84fdd73cccb0aead.jpg",
             "entry": "무료",
             "title_en": "Ancient Tree Stories Told by Conservation Scientists"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.92576674328893,
-          37.4841088279231
-        ]
-      },
-      "properties": {
-        "name_ko": "관천로 문화플랫폼 S1472",
-        "address_ko": "서울특별시 관악구 관천로 53 관천로 문화플랫폼 S1472",
-        "website": "https://gfac.or.kr/site/main/home",
-        "culturePlaceId": "6717",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "406393",
-            "title": "2026 관악아트페어 <미술에 진심 3050>",
-            "startDate": "2026-11-04",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://gfac.or.kr/site/main/performance/EXHIBITION/view/354",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/11/rdf_2026110521172675289.jpg",
-            "entry": "무료",
-            "title_en": "2026 Gwanak Art Fair <Heartfelt in Art for 3050>"
           }
         ]
       }
@@ -3296,36 +3218,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          127.0075476,
-          35.9678089
-        ]
-      },
-      "properties": {
-        "name_ko": "익산시공설운동장",
-        "address_ko": "전북특별자치도 익산시 무왕로 1397 익산시공설운동장",
-        "website": "https://www.culture.go.kr/space/facilityView.do?seq=9373&prfplcSn=0&sido=",
-        "culturePlaceId": "9373",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "408403",
-            "title": "2026 보석박물관 순회展 <행운을 부르는 보석, 탄생석>",
-            "startDate": "2026-11-13",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://www.jewelmuseum.go.kr/board/view.iksan?boardId=BBS_0000002&menuCd=DOM_000000102005000000&orderBy=TMP_FIELD4%20DESC&paging=ok&startPage=1&dataSid=35482",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/11/rdf_202611132123603397.jpg",
-            "entry": "무료",
-            "title_en": "Gem Museum Tour Exhibition 2026 <Gems That Call Luck, Birth Stones>"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           129.432766326538,
           35.4809043004597
         ]
@@ -3605,18 +3497,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/8c18427213914f0dbece29984ce84e9d.jpg",
             "entry": "무료",
             "title_en": "Incheon Art Platform Project: Commemorative Exhibition on the 140th Anniversary of Diplomatic Relations between Korea and France, \"Bio Fresco – Between Matter and Life\""
-          },
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "413917",
-            "title": "2026 인천아트플랫폼 지역연계 프로젝트 <IAP 아트랩> 그리다 스튜디오 《그리다 크리스마스 전시회》",
-            "startDate": "2026-12-15",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://inartplatform.kr/program/view?no=1389",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026121621261630418.jpg",
-            "entry": "무료",
-            "title_en": "2026 Incheon Art Platform Regional Collaboration Project <IAP Art Lab> Greida Studio \"Greida Christmas Exhibition\""
           }
         ]
       }
@@ -3716,51 +3596,27 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          128.6908488376953,
-          35.23946151632929
+          127.42759169799739,
+          37.27497773689135
         ]
       },
       "properties": {
-        "name_ko": "경남도립미술관",
-        "address_ko": "경상남도 창원시 의창구 용지로 296 경남도립미술관",
-        "website": "http://www.gyeongnam.go.kr/gam/index.gyeong",
-        "culturePlaceId": "3734",
+        "name_ko": "이천시립박물관",
+        "address_ko": "경기도 이천시 경충대로2697번길 172 이천시립박물관",
+        "website": "https://www.artic.or.kr/icmus/main/view",
+        "culturePlaceId": "1526",
         "events": [
           {
             "source": "culture-portal",
             "genre": "exhibition",
-            "cultureId": "409465",
-            "title": "경남도립미술관 × 비바프 협력 스크리닝 《환영들: 렌즈, 눈, 스크린》",
-            "startDate": "2026-11-25",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://www.gyeongnam.go.kr/gam/index.gyeong?menuCd=DOM_000003401001000000&pageIndex=1&exhibitKey=1587",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/4f02284503aa4ef9986615b834463013.jpg",
-            "entry": "성인 1,000원 / 청소년, 군인 700원",
-            "title_en": "Gyeongnam Provincial Museum × VivaF Collaboration Screening \"Welcomes: Lens, Eye, Screen\""
-          },
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "409442",
-            "title": "《기계 인간 유령》",
-            "startDate": "2026-11-25",
-            "endDate": "2027-02-14",
-            "eventUrl": "https://www.gyeongnam.go.kr/gam/index.gyeong?menuCd=DOM_000003401001000000&pageIndex=1&exhibitKey=1586",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/7a1c86fada4f4eb0a4b908bf501e6d13.png",
-            "entry": "성인 1,000원 / 청소년, 군인 700원",
-            "title_en": "Machine Human Ghost"
-          },
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "409463",
-            "title": "의미는 그렇게 만들어진다",
-            "startDate": "2026-11-25",
-            "endDate": "2027-02-14",
-            "eventUrl": "https://www.gyeongnam.go.kr/gam/index.gyeong?menuCd=DOM_000003401001000000&pageIndex=1&exhibitKey=1585",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/98273fae97024bfb822d49d14995726a.png",
-            "entry": "성인 1,000원 / 청소년, 군인 700원",
-            "title_en": "Meaning is created that way"
+            "cultureId": "415046",
+            "title": "《이천 근현대도예 人, 品》 * 조세연 명장",
+            "startDate": "2026-11-24",
+            "endDate": "2027-05-23",
+            "eventUrl": "https://www.artic.or.kr/icmus/board/read?boardManagementNo=29&boardNo=4044&searchCategory=&page=1&searchType=&searchWord=&menuLevel=2&menuNo=48",
+            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026122421245724379.jpg",
+            "entry": "무료",
+            "title_en": "\"People & Works of Contemporary Ceramics in 2000s – Jo Se-yeon Master\""
           }
         ]
       }
@@ -3820,6 +3676,48 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/b67ed833d69946ff8d26c19c6bfb1740.jpg",
             "entry": "무료",
             "title_en": "2026 K-Museum Regional Tour Exhibition & Tour Support Program <Space: The Way Space Composes What Is Not Visible II>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.6908488376953,
+          35.23946151632929
+        ]
+      },
+      "properties": {
+        "name_ko": "경남도립미술관",
+        "address_ko": "경상남도 창원시 의창구 용지로 296 경남도립미술관",
+        "website": "http://www.gyeongnam.go.kr/gam/index.gyeong",
+        "culturePlaceId": "3734",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "409442",
+            "title": "《기계 인간 유령》",
+            "startDate": "2026-11-25",
+            "endDate": "2027-02-14",
+            "eventUrl": "https://www.gyeongnam.go.kr/gam/index.gyeong?menuCd=DOM_000003401001000000&pageIndex=1&exhibitKey=1586",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/7a1c86fada4f4eb0a4b908bf501e6d13.png",
+            "entry": "성인 1,000원 / 청소년, 군인 700원",
+            "title_en": "Machine Human Ghost"
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "409463",
+            "title": "의미는 그렇게 만들어진다",
+            "startDate": "2026-11-25",
+            "endDate": "2027-02-14",
+            "eventUrl": "https://www.gyeongnam.go.kr/gam/index.gyeong?menuCd=DOM_000003401001000000&pageIndex=1&exhibitKey=1585",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/98273fae97024bfb822d49d14995726a.png",
+            "entry": "성인 1,000원 / 청소년, 군인 700원",
+            "title_en": "Meaning is created that way"
           }
         ]
       }
@@ -3982,6 +3880,18 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/951ece4b18fe41d4a6c775c826aca9f1.jpg",
             "entry": "무료",
             "title_en": "[Our Neighborhood MG Gallery] Artist Moon Se-hee, \"Inside the Water - Inside the Watwer\""
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415139",
+            "title": "[우리동네 MG갤러리] 이예지 작가 《Mr. Dancheong》",
+            "startDate": "2027-01-07",
+            "endDate": "2027-02-04",
+            "eventUrl": "https://mggallery.kr/",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/5dc837bbd8b9488a9a275fee1cf4118f.jpg",
+            "entry": "무료",
+            "title_en": "[Our Neighborhood MG Gallery] Artist Lee Ye-ji: \"Mr. Dancheong\""
           }
         ]
       }
@@ -4041,6 +3951,36 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/8dff6ecec2dc4d348fef6427b12f1748.png",
             "entry": "무료",
             "title_en": "Starfall to Us | Korean Children & Youth Art Association Regular Member Exhibition"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.044705546448,
+          37.5249920319161
+        ]
+      },
+      "properties": {
+        "name_ko": "갤러리508",
+        "address_ko": "서울특별시 강남구 도산대로67길 14 청담동 95-3",
+        "website": "https://www.gallery-508.com/",
+        "culturePlaceId": "13148",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415053",
+            "title": "박생광 개인전 《색채의 기억》",
+            "startDate": "2026-12-01",
+            "endDate": "2027-01-30",
+            "eventUrl": "https://archivist.kr/exi?m=gov&i=1797751478",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/3dfd72f47a124fdb87f9a495875f4b95.jpg",
+            "entry": "무료",
+            "title_en": "Personal Exhibition by Park Seang-gwang: \"Memory of Color\""
           }
         ]
       }
@@ -4170,36 +4110,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          126.617483,
-          37.41618
-        ]
-      },
-      "properties": {
-        "name_ko": "송도문화마루",
-        "address_ko": "인천광역시 연수구 랜드마크로94번길 21 (송도동)",
-        "website": "https://www.ysfac.or.kr/user/contents.php?sq=162",
-        "culturePlaceId": "13597",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "412715",
-            "title": "송도문화마루 개관기념 인터랙티브 미디어아트 전시 <목소리 음악대>",
-            "startDate": "2026-12-04",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://www.ysfac.or.kr/user/cultural/events_view.php?sq=424&search=YToxOntzOjEwOiJldmVudF9jb2RlIjtzOjk6IjAwMjAwMjAwMyI7fQ==",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026120821222147263.jpg",
-            "entry": "무료",
-            "title_en": "Songdo Cultural Maru Opening Celebration Interactive Media Art Exhibition <Voice Music Ensemble>"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           127.029158344853,
           37.5232493093031
         ]
@@ -4221,36 +4131,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/rdf/26/11/show_2026111721171689091.jpg",
             "entry": "무료",
             "title_en": "Suzy Reinhardt: More Familiar and Much Stranger"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.62340498771852,
-          37.48568535890849
-        ]
-      },
-      "properties": {
-        "name_ko": "우리미술관",
-        "address_ko": "인천광역시 제물포구 화도진로186번길 10 우리미술관",
-        "website": "http://www.wooriart.co.kr/sub/map.php?mn=info&fn=map&bn=board_8",
-        "culturePlaceId": "5068",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "413352",
-            "title": "김태희 개인전 《망각의 서 Histories of Oblivion》",
-            "startDate": "2026-12-05",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://archivist.kr/exi?m=gov&i=1796555980",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/0d020904f027468f9fc777d7958a20e9.jpg",
-            "entry": "무료",
-            "title_en": "Kim Tae-hee Solo Exhibition \"Histories of Oblivion\""
           }
         ]
       }
@@ -4545,36 +4425,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/c7dc026afa9f4bae8a7690b6b6408729.jpg",
             "entry": "강화박물관 통합권 3,000원",
             "title_en": "Old-Timey Animal Story"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.998842453489,
-          37.5633707166453
-        ]
-      },
-      "properties": {
-        "name_ko": "16아카이브",
-        "address_ko": "서울특별시 중구 퇴계로45길 31-15 2층 16아카이브",
-        "website": "https://www.instagram.com/16akaiv/",
-        "culturePlaceId": "13090",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "412770",
-            "title": "김주원, 심다은, 이연미 <사실의 말투 According to>",
-            "startDate": "2026-12-09",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://16akaiv.com/exhibitions/according-to",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/3c0d37fbb1324e2f9bb37039f82580b6.png",
-            "entry": "무료",
-            "title_en": "Kim Joo-won, Shim Da-eun, Lee Yeon-mi <The Way of Facts According to>"
           }
         ]
       }
@@ -4984,36 +4834,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          127.93542254170613,
-          37.33436306090244
-        ]
-      },
-      "properties": {
-        "name_ko": "원주한지테마파크",
-        "address_ko": "강원특별자치도 원주시 한지공원길 151 원주한지테마파크",
-        "website": "http://www.hanjipark.com/main.php",
-        "culturePlaceId": "4726",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "414682",
-            "title": "유네스코 등재 축하 기념 회원전 《울림》",
-            "startDate": "2026-12-12",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://www.hanjipark.com/board/board.php?cmd=view&num=217&b_id=junsi",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/08bf91a5487549639ed33f9d65a7930f.jpg",
-            "entry": "무료",
-            "title_en": "Celebration Exhibition of UNESCO Recognition: \"Resonance\""
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           126.981144526694,
           37.5837344936393
         ]
@@ -5035,36 +4855,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/show_2026121221213163047.jpg",
             "entry": "무료",
             "title_en": "Winter Within Spring II"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          127.69192476486958,
-          37.89302159155976
-        ]
-      },
-      "properties": {
-        "name_ko": "애니메이션박물관",
-        "address_ko": "강원특별자치도 춘천시 서면 박사로 854 애니메이션박물관",
-        "website": "https://www.gica.or.kr/Ani/index",
-        "culturePlaceId": "7433",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "414141",
-            "title": "진행 메콩강의 끝자락, 껀터-오치민여행 <길·걷다 여행스케치>",
-            "startDate": "2026-12-15",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://www.gica.or.kr/Ani/M20000/M20300/boardView?board_key=12720&page=1",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026121721271720818.jpg",
-            "entry": "무료",
-            "title_en": "Execution: At the End of the Mekong River, Quang Tri - O Chimin Tour <Path · Walking Travel Sketch>"
           }
         ]
       }
@@ -5244,48 +5034,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026121821174262735.jpg",
             "entry": "무료",
             "title_en": "[ArtCode Gallery] The Gift Left by Santa"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.83847679394061,
-          37.57221395864607
-        ]
-      },
-      "properties": {
-        "name_ko": "겸재정선미술관",
-        "address_ko": "서울특별시 강서구 양천로47길 36 겸재정선미술관",
-        "website": "http://www.gjjs.or.kr/",
-        "culturePlaceId": "2325",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "414684",
-            "title": "정오경, 복을 쌓다",
-            "startDate": "2026-12-17",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://culture.gangseo.seoul.kr/gsfc/culture/kgallery/display/view.do?menuNo=800067&cultureSn=274",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/1fc9547fba164fc6b5a22908b847bbeb.jpg",
-            "entry": "성인 1,000원 / 청소년 및 군경 500원",
-            "title_en": "Zongokyeong, Accumulating Blessings"
-          },
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "414685",
-            "title": "진희란, 山路(산로)",
-            "startDate": "2026-12-17",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://www.gangseo.seoul.kr/munhwa/mh010101/view?showSn=417&curPage=&srchKey=&srchText=&srchBeginDt=&srchEndDt=",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/4b896fc2485c4e88827e2dfe3432cfdf.jpg",
-            "entry": "성인 1,000원 / 청소년 및 군경 500원",
-            "title_en": "Jinhee-ran, Mountain Path"
           }
         ]
       }
@@ -5678,39 +5426,27 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          127.4869596346555,
-          36.63508289706297
+          127.009089447244,
+          37.5772195722771
         ]
       },
       "properties": {
-        "name_ko": "CGV청주(서문) 갤러리원 1층",
-        "address_ko": "충청북도 청주시 상당구 상당로81번길 63 CGV청주(서문)",
-        "website": "http://www.cgv.co.kr/",
-        "culturePlaceId": "2895",
+        "name_ko": "주석모음집",
+        "address_ko": "서울특별시 종로구 낙산성곽동길 53 1층",
+        "website": "https://archivist.kr/exi?m=gov&i=1778555809",
+        "culturePlaceId": "13199",
         "events": [
           {
             "source": "culture-portal",
             "genre": "exhibition",
-            "cultureId": "414488",
-            "title": "[청주 갤러리 원] B관 김윤정 개인전 \"﻿지난 날들의 기억에 대한 사유 展\"",
+            "cultureId": "415058",
+            "title": "《전시라고 하긴》",
             "startDate": "2026-12-22",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://www.instagram.com/cheongju_gallery_one/",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/a405a78c29ca43598479c17d571cbcf7.jpg",
+            "endDate": "2026-12-30",
+            "eventUrl": "https://archivist.kr/exi?m=gov&i=1798266886",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/07c15b571ddf4b6596faae8137717be0.jpg",
             "entry": "무료",
-            "title_en": "Cheongju Gallery One: Kim Yun-jeong Solo Exhibition \"Reflections on Memories of the Past\""
-          },
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "414489",
-            "title": "[청주 갤러리 원] A관 세담회 정기회원전",
-            "startDate": "2026-12-22",
-            "endDate": "2026-12-27",
-            "eventUrl": "https://www.instagram.com/cheongju_gallery_one/",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/d41ef85217dd4b67b78b7a616e304e6f.jpg",
-            "entry": "무료",
-            "title_en": "Cheongju Gallery Won: Regular Member Exhibition - Hall A"
+            "title_en": "\"Call It an Exhibition\""
           }
         ]
       }
@@ -5813,6 +5549,66 @@
             "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026122321172567287.jpg",
             "entry": "무료",
             "title_en": "Sleeping on the Hill: Baekje"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.981945857423,
+          37.5800389234192
+        ]
+      },
+      "properties": {
+        "name_ko": "CN갤러리",
+        "address_ko": "서울특별시 종로구 북촌로5길 56-7 (소격동 117-1, 정독도서관 앞)",
+        "website": "https://cngallery.kr/",
+        "culturePlaceId": "13427",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415057",
+            "title": "김수진 개인전 《보이지 않는 시간들 The Unseen Hours》",
+            "startDate": "2026-12-23",
+            "endDate": "2027-01-03",
+            "eventUrl": "https://archivist.kr/exi?m=gov&i=1797799574",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/cb18826f9b0d43478768b076e0e2d853.jpg",
+            "entry": "무료",
+            "title_en": "Kim Su-jin Solo Exhibition \"The Unseen Hours\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.1298681540379,
+          37.59556846388577
+        ]
+      },
+      "properties": {
+        "name_ko": "구리아트홀 갤러리",
+        "address_ko": "경기도 구리시 아차산로 453 구리아트홀",
+        "website": "http://www.guriart.or.kr/",
+        "culturePlaceId": "2206",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415050",
+            "title": "시민참여형 갤러리 이음 - 고광준 초청전 <생명의 숨결, 자연의 노래>",
+            "startDate": "2026-12-23",
+            "endDate": "2027-01-10",
+            "eventUrl": "https://www.guriart.or.kr/main/show/view.do?show_type=exhib&viewType=bbs&sch_kind=1&sch_place=&SHOW_IDX=1603&menuNo=030000&subMenuNo=030100&thirdMenuNo=",
+            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_202612242125369826.jpg",
+            "entry": "무료",
+            "title_en": "Citizen-Engaged Gallery I-eum - Invitation Exhibition by Go Kwang-jun <Breaths of Life, Songs of Nature>"
           }
         ]
       }
@@ -6082,6 +5878,18 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/d9598c6fca464f80a95477ec3c587e42.jpg",
             "entry": "무료",
             "title_en": "Photographic: The Spot Where a Year's Light Is Captured"
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415056",
+            "title": "순간 MOMENT",
+            "startDate": "2027-01-01",
+            "endDate": "2027-01-05",
+            "eventUrl": "https://www.depthend-gallery.com/archive/201",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/1c9e20e5916f41b0ab2eeec1a7537428.jpg",
+            "entry": "무료",
+            "title_en": "MOMENT"
           }
         ]
       }
@@ -6137,7 +5945,7 @@
             "cultureId": "414384",
             "title": "[우리동네 MG갤러리] 박명희 작가 《여백의 여운》",
             "startDate": "2026-12-29",
-            "endDate": "2026-12-29",
+            "endDate": "2027-01-29",
             "eventUrl": "https://mggallery.kr/",
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/a070357f178c4e31a37ad2db44f005f7.jpg",
             "entry": "무료",
@@ -6202,6 +6010,66 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/3a33b230eaed4a97af7786c6a5e10b72.jpg",
             "entry": "성인 1,000원 / 어린이, 청소년, 군인 500원",
             "title_en": "Exhibition Planed in the Goam I Eunno Memorial Hall Collection: \"Seeing and Drawing\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.026914460572,
+          37.4966333557707
+        ]
+      },
+      "properties": {
+        "name_ko": "UNAW Gallery",
+        "address_ko": "서울특별시 서초구 서초대로74길 11 B1, UNAW Gallery",
+        "website": "https://unawgallery.com/",
+        "culturePlaceId": "13505",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415121",
+            "title": "[UNAW Gallery} 문소정 개인전 <As Falling Takes Shape>",
+            "startDate": "2026-12-30",
+            "endDate": "2027-02-13",
+            "eventUrl": "https://unawgallery.com/",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/2227dba97bb645888c47d4923b8299a2.jpg",
+            "entry": "무료",
+            "title_en": "[UNAW Gallery] Moon So-jeong Solo Exhibition <As Falling Takes Shape>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.85268219928,
+          35.568331529975
+        ]
+      },
+      "properties": {
+        "name_ko": "MG정읍새마을금고 본점 우리동네 MG갤러리",
+        "address_ko": "전북특별자치도 정읍시 중앙1길 76 4층",
+        "website": "https://mggallery.kr/",
+        "culturePlaceId": "13437",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415076",
+            "title": "[우리동네 MG갤러리] 송기원 작가 《바람의 노래》",
+            "startDate": "2027-01-05",
+            "endDate": "2027-02-02",
+            "eventUrl": "https://mggallery.kr/",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/6c8eb51883a54afe83b81d50a1b8bf81.jpg",
+            "entry": "무료",
+            "title_en": "[Our Neighborhood MG Gallery] Artist Song Gi-won, \"Song of the Wind\""
           }
         ]
       }
