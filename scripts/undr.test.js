@@ -48,6 +48,20 @@ test('invalid undr feeds fail the update', async t => {
     await assert.rejects(fetchUndrEvents(date, date), /Invalid undr.live feed: events.ko.json/);
 });
 
+test('undr events missing venue or location IDs remain in the unmatched report', async t => {
+    const rows = [
+        { id: 'missing-venue', venue_id: null, venue_location_id: 'main', venue_handle: 'bottler.kr' },
+        { id: 'missing-location', venue_id: entry55, venue_location_id: null }
+    ].map(row => ({ ...row, title: 'Jazz', datetime: '2026-12-19T11:00:00Z', source_url: announcement }));
+    mockFeeds(t, { 'events.ko.json': rows });
+    const events = await fetchUndrEvents(date, date);
+    const { unmatched } = await matchEventsToVenues(events);
+    assert.equal(unmatched.length, 2);
+    assert.deepEqual(unmatched.map(event => event.undrId), ['missing-venue', 'missing-location']);
+    assert.ok(unmatched.every(event => event.unmatchedReason === 'undr.live venue or location ID is missing'));
+    assert.equal(unmatched[0].location, 'bottler.kr');
+});
+
 test('undr retries only the JSON request that fails temporarily', async t => {
     mockFeeds(t);
     const fetchFeeds = globalThis.fetch;

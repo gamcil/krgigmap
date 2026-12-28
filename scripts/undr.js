@@ -64,8 +64,7 @@ async function fetchUndrEvents(start, end) {
         if (date < start || date > end) continue;
         const title = typeof row.title === 'string' && row.title.trim();
         const eventUrl = httpUrl(row.source_url);
-        if (!title || !eventUrl || typeof row.venue_id !== 'string' || !row.venue_id ||
-            typeof row.venue_location_id !== 'string' || !row.venue_location_id) {
+        if (!title || !eventUrl) {
             throw new Error('Missing required undr.live event fields for ' + row.id);
         }
         const venue = venuesById.get(row.venue_id);
@@ -78,7 +77,7 @@ async function fetchUndrEvents(start, end) {
             ? locations.filter(loc => bookingPage(loc.booking_link) === booking) : [];
         const branch = locations.find(loc => loc.location_id === row.venue_location_id) ||
             (bookingMatches.length === 1 ? bookingMatches[0] : undefined);
-        const branchUnspecified = !branch && mainWithoutLocation && locations.length > 1;
+        const branchUnspecified = Boolean(row.venue_id) && !branch && mainWithoutLocation && locations.length > 1;
         const point = branch || (!locations.length && row.venue_location_id === 'main' ? venue : undefined);
         const englishTitle = englishTitles.get(row.id);
         const titleEn = typeof englishTitle === 'string' && englishTitle.trim();

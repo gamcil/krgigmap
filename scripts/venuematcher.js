@@ -252,6 +252,9 @@ async function matchEventsToVenues(events) {
             return unresolved('KOPIS venue ID is unmapped or ambiguous');
         }
         if (event.source === 'undr') {
+            if (!event.undrVenueId || !event.undrLocationId) {
+                return unresolved('undr.live venue or location ID is missing');
+            }
             if (event.branchUnspecified) return { event: { ...event }, area: true };
             const match = undrVenues.get(event.undrVenueId + ':' + event.undrLocationId);
             if (!match) return unresolved('undr.live venue and location ID pair is unmapped or ambiguous');
