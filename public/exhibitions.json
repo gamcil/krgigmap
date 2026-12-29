@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026-12-28",
+  "updateDate": "2026-12-29",
   "features": [
     {
       "type": "Feature",
@@ -4242,6 +4242,36 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          126.97483443877712,
+          37.57662627764461
+        ]
+      },
+      "properties": {
+        "name_ko": "국립고궁박물관",
+        "address_ko": "서울특별시 종로구 효자로 12 국립고궁박물관",
+        "website": "http://www.gogung.go.kr/",
+        "culturePlaceId": "186",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415097",
+            "title": "2026년 국립고궁박물관 특별전 '만국박람회, 세계 앞에 선 조선과 대한제국'",
+            "startDate": "2026-12-05",
+            "endDate": "2027-02-21",
+            "eventUrl": "https://www.gogung.go.kr/gogung/bbs/BMSR00002/view.do?boardId=7041&nextBoardId=&preBoardId=&menuNo=800040&gubunCd=&pageIndex=1",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/84743dacefb84ed990440b9b25f2dc7c.png",
+            "entry": "무료",
+            "title_en": "Special Exhibition at National Gogong Museum 2026: The World's Fair - Joseon and the Empire of Korea Before the World"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           126.8945399,
           37.5155168
         ]
@@ -4425,35 +4455,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/c7dc026afa9f4bae8a7690b6b6408729.jpg",
             "entry": "강화박물관 통합권 3,000원",
             "title_en": "Old-Timey Animal Story"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.98617806610517,
-          37.57421348535665
-        ]
-      },
-      "properties": {
-        "name_ko": "갤러리 그림손",
-        "address_ko": "서울특별시 종로구 인사동10길 22 갤러리 그림손",
-        "website": "http://grimson.co.kr/",
-        "culturePlaceId": "5069",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "412548",
-            "title": "Anonymity",
-            "startDate": "2026-12-09",
-            "endDate": "2026-12-28",
-            "eventUrl": "http://www.grimson.co.kr/",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/show_2026120721293081808.jpg",
-            "entry": "무료"
           }
         ]
       }
@@ -4983,36 +4984,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          126.98460180735796,
-          37.57384613490149
-        ]
-      },
-      "properties": {
-        "name_ko": "인사아트센터",
-        "address_ko": "서울특별시 종로구 인사동길 41-1 인사아트센터",
-        "website": "http://www.insaartcenter.com/",
-        "culturePlaceId": "1553",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "414140",
-            "title": "조성호 개인전 “반풍경 - 들판을 위에 두다”",
-            "startDate": "2026-12-16",
-            "endDate": "2026-12-28",
-            "eventUrl": "https://gjartmuse.jeonnam-gwangju.go.kr/pj/pjExhibit.php?pageID=artmuse0209000000&action=view&exhiCd=004&exhiTp=N&lang=KOR&eSeq=965",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026121721271737656.jpg",
-            "entry": "무료",
-            "title_en": "Joseong Ho Solo Exhibition \"Baan Pungyeong - Placing Fields Above\""
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           127.03676705476903,
           37.51483271722348
         ]
@@ -5118,6 +5089,36 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/b466a923d25e417dbf75e9d4a7b8ddbb.jpg",
             "entry": "무료",
             "title_en": "Lakitki Solo Exhibition \"How to Place Points\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.98460180735796,
+          37.57384613490149
+        ]
+      },
+      "properties": {
+        "name_ko": "인사아트센터",
+        "address_ko": "서울특별시 종로구 인사동길 41-1 인사아트센터",
+        "website": "http://www.insaartcenter.com/",
+        "culturePlaceId": "1553",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415270",
+            "title": "심건 개인전 《너는 잠시, 산이었다가》",
+            "startDate": "2026-12-17",
+            "endDate": "2027-01-04",
+            "eventUrl": "https://archivist.kr/exi?m=gov&i=1797797726",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/c75b217a98e047b189255faac202f029.jpg",
+            "entry": "무료",
+            "title_en": "Sinhon Solo Exhibition \"You Were Once a Mountain\""
           }
         ]
       }
@@ -5417,6 +5418,18 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/929230cbe32a4b118454dbc7f10f1d9b.png",
             "entry": "무료 전시",
             "title_en": "Yoon Ji-hee Solo Exhibition <Passing By, Remaining>"
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415202",
+            "title": "김수민 초대전 《감정의 잔상》",
+            "startDate": "2027-01-04",
+            "endDate": "2027-01-16",
+            "eventUrl": "https://becoming-gallery.web.app/",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/1d8876b28ca6461ea5b86dd8e4c24db8.jpg",
+            "entry": "무료",
+            "title_en": "Kim Su-min Solo Exhibition \"Shadows of Emotion\""
           }
         ]
       }
@@ -5579,6 +5592,36 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/cb18826f9b0d43478768b076e0e2d853.jpg",
             "entry": "무료",
             "title_en": "Kim Su-jin Solo Exhibition \"The Unseen Hours\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.0607993117676,
+          37.60735514765923
+        ]
+      },
+      "properties": {
+        "name_ko": "K-Arts Space",
+        "address_ko": "서울특별시 성북구 돌곶이로 34 현승빌딩 2-3층",
+        "website": "https://www.karts.ac.kr/usr/shw/exh/selectUsrShowList.do",
+        "culturePlaceId": "12942",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415098",
+            "title": "《본 커터》 𝘉𝘰𝘯𝘦 𝘊𝘶𝘵𝘵𝘦𝘳",
+            "startDate": "2026-12-23",
+            "endDate": "2027-01-05",
+            "eventUrl": "https://www.instagram.com/p/DhO0nm3Bl-i/",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/e391ef75e66b4729a948ef91b133811e.png",
+            "entry": "무료",
+            "title_en": "\"Bone Cutter\" 𝘉𝘰𝘯𝘦 𝘊𝘶𝘵𝘵𝘦𝘳"
           }
         ]
       }
@@ -6040,6 +6083,36 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/2227dba97bb645888c47d4923b8299a2.jpg",
             "entry": "무료",
             "title_en": "[UNAW Gallery] Moon So-jeong Solo Exhibition <As Falling Takes Shape>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.062000046367,
+          37.5080952698916
+        ]
+      },
+      "properties": {
+        "name_ko": "슈페리어갤러리",
+        "address_ko": "서울특별시 강남구 테헤란로 528 슈페리어갤러리",
+        "website": "https://www.instagram.com/superior_gallery/",
+        "culturePlaceId": "6508",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415083",
+            "title": "《내가 바라보는 대로》 展",
+            "startDate": "2027-01-05",
+            "endDate": "2027-01-26",
+            "eventUrl": "https://blog.naver.com/gallery3366",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/98e2976dc8f54cee884b1bb7c5a68ca2.jpg",
+            "entry": "무료",
+            "title_en": "\"As I See It\" Exhibition"
           }
         ]
       }
