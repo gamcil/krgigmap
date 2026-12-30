@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026-12-29",
+  "updateDate": "2026-12-30",
   "features": [
     {
       "type": "Feature",
@@ -3859,48 +3859,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          126.945482221937,
-          37.2275447168791
-        ]
-      },
-      "properties": {
-        "name_ko": "MG화성새마을금고 우리동네 MG갤러리",
-        "address_ko": "경기도 화성시 효행구 봉담읍 상리중심상가길 28-18 4층",
-        "website": "https://mggallery.kr/",
-        "culturePlaceId": "13434",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "408872",
-            "title": "[우리동네 MG갤러리] 문세희 작가 《물의 안쪽 - Inside the Watwer》",
-            "startDate": "2026-11-30",
-            "endDate": "2026-12-29",
-            "eventUrl": "https://mggallery.kr/",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/951ece4b18fe41d4a6c775c826aca9f1.jpg",
-            "entry": "무료",
-            "title_en": "[Our Neighborhood MG Gallery] Artist Moon Se-hee, \"Inside the Water - Inside the Watwer\""
-          },
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "415139",
-            "title": "[우리동네 MG갤러리] 이예지 작가 《Mr. Dancheong》",
-            "startDate": "2027-01-07",
-            "endDate": "2027-02-04",
-            "eventUrl": "https://mggallery.kr/",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/5dc837bbd8b9488a9a275fee1cf4118f.jpg",
-            "entry": "무료",
-            "title_en": "[Our Neighborhood MG Gallery] Artist Lee Ye-ji: \"Mr. Dancheong\""
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           126.42957612320845,
           34.7946688364308
         ]
@@ -4140,36 +4098,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          126.981522249333,
-          37.5868052278531
-        ]
-      },
-      "properties": {
-        "name_ko": "갤러리 일호",
-        "address_ko": "서울특별시 종로구 삼청로 127-2 서울 종로구 삼청로 127-2",
-        "website": "http://www.galleryilho.com/",
-        "culturePlaceId": "10483",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "412225",
-            "title": "자연의 숨결, 흔적의 미학展",
-            "startDate": "2026-12-05",
-            "endDate": "2026-12-29",
-            "eventUrl": "http://www.galleryilho.com/",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/show_2026120421175890485.jpg",
-            "entry": "무료",
-            "title_en": "Breath of Nature: The Aesthetics of Traces Exhibition"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           127.148619561174,
           35.8167793887697
         ]
@@ -4263,36 +4191,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/84743dacefb84ed990440b9b25f2dc7c.png",
             "entry": "무료",
             "title_en": "Special Exhibition at National Gogong Museum 2026: The World's Fair - Joseon and the Empire of Korea Before the World"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.8945399,
-          37.5155168
-        ]
-      },
-      "properties": {
-        "name_ko": "아케이드서울 [문래]",
-        "address_ko": "서울특별시 영등포구 도림로128길 23 (문래동3가) 1층",
-        "website": "https://www.instagram.com/arcade.seoul",
-        "culturePlaceId": "10423",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "413514",
-            "title": "성지윤·정주원 《JOY COY BOY TOY》",
-            "startDate": "2026-12-06",
-            "endDate": "2026-12-29",
-            "eventUrl": "https://archivist.kr/exi?m=gov&i=1797246990",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/ba592efff5c343549e7c9caffa35a4b6.jpg",
-            "entry": "무료",
-            "title_en": "Seong Ji-yoon · Jeong Ju-won \"JOY COY BOY TOY\""
           }
         ]
       }
@@ -4856,65 +4754,6 @@
             "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/show_2026121221213163047.jpg",
             "entry": "무료",
             "title_en": "Winter Within Spring II"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          128.618874119575,
-          35.882287769978
-        ]
-      },
-      "properties": {
-        "name_ko": "소요 갤러리",
-        "address_ko": "대구광역시 동구 아양로 43 3층 소요갤러리",
-        "website": "https://soyogallery.kr/",
-        "culturePlaceId": "13511",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "409624",
-            "title": "INFINITE COORDINATE - 무한 좌표",
-            "startDate": "2026-12-15",
-            "endDate": "2026-12-29",
-            "eventUrl": "https://soyogallery.kr/",
-            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/ff9fdaeb058b49f9bfdcdff9f255c3b9.jpg",
-            "entry": "무료",
-            "title_en": "INFINITE COORDINATE - Infinite Coordinates"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          126.959396386305,
-          37.5989391143112
-        ]
-      },
-      "properties": {
-        "name_ko": "두루아트스페이스",
-        "address_ko": "서울특별시 종로구 자하문로45길 5 (홍지동)",
-        "website": "http://www.duruartspace.co.kr/",
-        "culturePlaceId": "13456",
-        "events": [
-          {
-            "source": "culture-portal",
-            "genre": "exhibition",
-            "cultureId": "413718",
-            "title": "Grass Kaleidoscope",
-            "startDate": "2026-12-15",
-            "endDate": "2026-12-29",
-            "eventUrl": "http://www.duruartspace.co.kr/",
-            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/show_2026121521181981862.jpg",
-            "entry": "무료"
           }
         ]
       }
@@ -5972,6 +5811,48 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          127.4869596346555,
+          36.63508289706297
+        ]
+      },
+      "properties": {
+        "name_ko": "CGV청주(서문) 갤러리원 1층",
+        "address_ko": "충청북도 청주시 상당구 상당로81번길 63 CGV청주(서문)",
+        "website": "http://www.cgv.co.kr/",
+        "culturePlaceId": "2895",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415306",
+            "title": "[청주 갤러리 원] A관 홀씨 개인전 \"네 어깨에 얼굴을 묻는다\"",
+            "startDate": "2026-12-29",
+            "endDate": "2027-01-01",
+            "eventUrl": "https://www.instagram.com/cheongju_gallery_one/",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/c25d04397cba4be4b5bcb56fd37ca1da.jpg",
+            "entry": "무료",
+            "title_en": "[Cherong Gallery 1] Hallssi Solo Exhibition \"Tearing Faces onto Your Shoulders\""
+          },
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415330",
+            "title": "[청주 갤러리 원] B관 곽멜 개인전 \"﻿별과 칼의 날갯짓 : Heart&Celebrate\"",
+            "startDate": "2026-12-29",
+            "endDate": "2027-01-10",
+            "eventUrl": "https://www.instagram.com/cheongju_gallery_one/",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/b830652e660b40048d7e2088065c07d0.jpg",
+            "entry": "무료",
+            "title_en": "Cheongju Gallery One: Kwak Mel Solo Exhibition \"Stars and Swords' Fluttering Wings: Heart & Celebrate\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           129.053483079556,
           35.178652742064
         ]
@@ -6143,6 +6024,36 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/6c8eb51883a54afe83b81d50a1b8bf81.jpg",
             "entry": "무료",
             "title_en": "[Our Neighborhood MG Gallery] Artist Song Gi-won, \"Song of the Wind\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.945482221937,
+          37.2275447168791
+        ]
+      },
+      "properties": {
+        "name_ko": "MG화성새마을금고 우리동네 MG갤러리",
+        "address_ko": "경기도 화성시 효행구 봉담읍 상리중심상가길 28-18 4층",
+        "website": "https://mggallery.kr/",
+        "culturePlaceId": "13434",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415139",
+            "title": "[우리동네 MG갤러리] 이예지 작가 《Mr. Dancheong》",
+            "startDate": "2027-01-07",
+            "endDate": "2027-02-04",
+            "eventUrl": "https://mggallery.kr/",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/5dc837bbd8b9488a9a275fee1cf4118f.jpg",
+            "entry": "무료",
+            "title_en": "[Our Neighborhood MG Gallery] Artist Lee Ye-ji: \"Mr. Dancheong\""
           }
         ]
       }
