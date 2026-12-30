@@ -232,6 +232,7 @@ async function matchEventsToVenues(events) {
     }
     const raVenues = indexIds([...facilities, ...stages], 'ra_id');
     const undrVenues = indexIds([...facilities, ...stages], 'undr_id');
+    const undrHandles = indexIds(facilities, 'undr_handle');
     const showdeeOverrides = indexIds([...facilities, ...stages], 'showdee_event_ids');
     const kopisFacilities = indexIds(facilities, 'kopis_id');
     const kopisStages = indexIds(stages, 'kopis_id');
@@ -252,6 +253,10 @@ async function matchEventsToVenues(events) {
             return unresolved('KOPIS venue ID is unmapped or ambiguous');
         }
         if (event.source === 'undr') {
+            if (!event.undrVenueId && event.undrLocationId === 'main') {
+                const match = undrHandles.get(event.undrVenueHandle || event.location);
+                if (match) return resolved(match);
+            }
             if (!event.undrVenueId || !event.undrLocationId) {
                 return unresolved('undr.live venue or location ID is missing');
             }

@@ -89,6 +89,7 @@ async function fetchUndrEvents(start, end) {
             undrId: row.id,
             undrVenueId: row.venue_id,
             undrLocationId: branch?.location_id || row.venue_location_id,
+            ...(row.venue_handle && { undrVenueHandle: row.venue_handle }),
             ...(branchUnspecified && { branchUnspecified }),
             title,
             ...(titleEn && titleEn !== title && { title_en: titleEn }),

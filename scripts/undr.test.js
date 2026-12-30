@@ -50,7 +50,7 @@ test('invalid undr feeds fail the update', async t => {
 
 test('undr events missing venue or location IDs remain in the unmatched report', async t => {
     const rows = [
-        { id: 'missing-venue', venue_id: null, venue_location_id: 'main', venue_handle: 'bottler.kr' },
+        { id: 'missing-venue', venue_id: null, venue_location_id: 'main', venue_handle: 'unknown-venue' },
         { id: 'missing-location', venue_id: entry55, venue_location_id: null }
     ].map(row => ({ ...row, title: 'Jazz', datetime: '2026-12-19T11:00:00Z', source_url: announcement }));
     mockFeeds(t, { 'events.ko.json': rows });
@@ -59,7 +59,22 @@ test('undr events missing venue or location IDs remain in the unmatched report',
     assert.equal(unmatched.length, 2);
     assert.deepEqual(unmatched.map(event => event.undrId), ['missing-venue', 'missing-location']);
     assert.ok(unmatched.every(event => event.unmatchedReason === 'undr.live venue or location ID is missing'));
-    assert.equal(unmatched[0].location, 'bottler.kr');
+    assert.equal(unmatched[0].location, 'unknown-venue');
+});
+
+test('an explicit undr handle resolves a venue without a feed venue ID', async t => {
+    mockFeeds(t, {
+        'events.ko.json': [{
+            id: 'bottler-event', venue_id: null, venue_location_id: 'main', venue_handle: 'bottler.kr',
+            title: 'Jazz', datetime: '2026-12-19T11:00:00Z', source_url: announcement
+        }]
+    });
+    const events = await fetchUndrEvents(date, date);
+    const { geojson, unmatched } = await matchEventsToVenues(events);
+    assert.equal(unmatched.length, 0);
+    assert.equal(geojson.features.find(pin => pin.properties.events.length).properties.name_ko, '보틀러');
+    const missingBranch = await matchEventsToVenues([{ ...events[0], undrLocationId: null }]);
+    assert.equal(missingBranch.unmatched.length, 1);
 });
 
 test('undr retries only the JSON request that fails temporarily', async t => {
