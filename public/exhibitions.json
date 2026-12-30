@@ -5350,6 +5350,36 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          127.99040919301225,
+          38.12225793257665
+        ]
+      },
+      "properties": {
+        "name_ko": "양구근현대사박물관",
+        "address_ko": "강원특별자치도 양구군 양구읍 금강산로 439-51 양구근현대사박물관",
+        "website": "http://www.much.go.kr/cooperation/net/akk.do",
+        "culturePlaceId": "3447",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415359",
+            "title": "2026년 양구지역 역사·문화자료 아카이빙 사업 결과전 「그때의 양구, 오늘의 당신에게」",
+            "startDate": "2026-12-22",
+            "endDate": "2027-02-28",
+            "eventUrl": "http://www.ygpm.or.kr/Home/H20000/H20400/boardView?board_key=419&page=1",
+            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026122921172153020.jpg",
+            "entry": "3,000원",
+            "title_en": "2026 Yanggu Area History & Cultural Material Archiving Project Results Exhibition \"Yanggu Back Then, For You Today\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           127.42090503480348,
           36.32681776150722
         ]
@@ -5853,6 +5883,36 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          129.0941378,
+          35.2459085
+        ]
+      },
+      "properties": {
+        "name_ko": "금정문화회관",
+        "address_ko": "부산광역시 금정구 체육공원로 7 금정문화회관",
+        "website": "http://art.geumjeong.go.kr/",
+        "culturePlaceId": "1104",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415358",
+            "title": "2026년 문화예술아카데미 작품 전시",
+            "startDate": "2026-12-29",
+            "endDate": "2027-01-08",
+            "eventUrl": "https://art.geumjeong.go.kr/sub/template.asp?midx=30&mode=view&intnum=713&mode2=list",
+            "imgSrc": "http://www.culture.go.kr/upload/rdf/26/12/rdf_2026122921172072890.jpg",
+            "entry": "무료",
+            "title_en": "Art Exhibition at the 2026 Cultural Arts Academy"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           129.053483079556,
           35.178652742064
         ]
@@ -6054,6 +6114,36 @@
             "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/5dc837bbd8b9488a9a275fee1cf4118f.jpg",
             "entry": "무료",
             "title_en": "[Our Neighborhood MG Gallery] Artist Lee Ye-ji: \"Mr. Dancheong\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.991642957434,
+          37.5623817630809
+        ]
+      },
+      "properties": {
+        "name_ko": "와이아트갤러리",
+        "address_ko": "서울특별시 중구 퇴계로27길 28 한영빌딩 지하1층 3호 와이아트갤러리",
+        "website": "https://blog.naver.com/gu5658",
+        "culturePlaceId": "13422",
+        "events": [
+          {
+            "source": "culture-portal",
+            "genre": "exhibition",
+            "cultureId": "415388",
+            "title": "와이아트갤러리 2027 신진작가 기획전  <Still>",
+            "startDate": "2027-01-09",
+            "endDate": "2027-02-04",
+            "eventUrl": "https://blog.naver.com/gu5658/224536634529",
+            "imgSrc": "http://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/47b64856f39b4a8b8c943f5fa313b420.png",
+            "entry": "무료",
+            "title_en": "Wiat Gallery 2027 Emerging Artists Exhibition <Still>"
           }
         ]
       }
