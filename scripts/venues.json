@@ -39665,6 +39665,13 @@
     "name": "Seongsuyul Music",
     "name_ko": "성수율 뮤직",
     "ra_id": 287758,
+    "kopis_id": "FC005278",
+    "stages": [
+      {
+        "name_ko": "성수율 뮤직",
+        "kopis_id": "FC005278-01"
+      }
+    ],
     "address": "31, Seongsui-ro 16-gil, Seongdong-gu, Seoul, Republic of Korea",
     "address_ko": "서울특별시 성동구 성수이로16길 31 3층",
     "address_jibun": "서울특별시 성동구 성수동2가 269-212 3층",
@@ -39678,6 +39685,21 @@
     "alias": [
       "성수율 뮤직",
       "성수율 뮤직"
+    ]
+  },
+  {
+    "name_ko": "(재)정효문화재단",
+    "address_ko": "서울특별시 서초구 사임당로18길 52-2 (서초동)",
+    "lat": 37.487579,
+    "lng": 127.0196203,
+    "website": "http://www.jeonghyo.or.kr/",
+    "kopis_imported": true,
+    "kopis_id": "FC002093",
+    "stages": [
+      {
+        "name_ko": "정효아트홀",
+        "kopis_id": "FC002093-01"
+      }
     ]
   },
   {
